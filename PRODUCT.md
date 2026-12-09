@@ -73,7 +73,9 @@ TFT is the first game, not the product. The site speaks about strategy games.
   is not good enough.
 - No pills, badges or tags as decoration.
 - The site must not look unfinished: no "coming soon" placeholders, no greyed-out games.
-- No game art.
+- No game art on the marketing pages or the overlay. The solver shows champion and item
+  portraits under Riot's fan-content policy, with Riot's notice on the page (decided 2026-12-09).
+  That policy also limits charging for content built on Riot's IP; check it before pricing.
 - Look: the founder's mood board (retro hardware and arcade colour, futuristic dot-matrix type). Editorial light pages and dry monochrome were rejected.
 
 ## Evidence on Hand

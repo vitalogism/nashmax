@@ -50,8 +50,9 @@ rhythm. There is no light-mode switch.
   `src/styles/nashmax.css`): a tool page, so colour carries two teams. Cyan is your board and pink
   the opponent (player one and two); coin yellow is the winning play (its button, its arrows,
   3-star units); mint is win rate gained; orange flags a doubtful read. Win odds are Doto readouts
-  over a meter of lit dots. Units are LED clusters, a disc of cost-coloured dots with a monogram,
-  and stars are bright dots.
+  over a meter of lit dots. Units keep their champion portraits inside the team-coloured ring,
+  and stars are bright dots; a unit without a portrait becomes a disc of cost-coloured dots with a
+  monogram.
 
 ## Rules
 

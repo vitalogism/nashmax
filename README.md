@@ -38,7 +38,7 @@ links stay locked for three rounds.
 ## Updating the solver
 
 `docs/solvers/` is built, not hand-written. Its source is the `tft-fight-lab` repo, whose
-`nashmax` mode swaps in this site's header, palette and type and leaves out the game art. From a
+`nashmax` mode swaps in this site's header, palette and type and adds Riot's fan-content notice. From a
 `tft-fight-lab` checkout next to this one:
 
 ```bash
