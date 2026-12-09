@@ -3,3 +3,5 @@
 .impeccable/mocks/
 .impeccable/questions/
 .impeccable/config.local.json
+/.vercel/
+/.env.local
