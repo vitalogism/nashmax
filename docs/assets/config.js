@@ -17,7 +17,7 @@
 window.NASHMAX_CONFIG = {
   twitchClientId: "2m9lovxlqenw6tbklf6xctkenff23h",
   apiBase: "",
-  feedBase: "",
+  feedBase: "https://feed.nashmax.com",
   botLogin: "nashmaxbot",
   displayHost: "nashmax.com",
 };
