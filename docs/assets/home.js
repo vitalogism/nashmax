@@ -23,29 +23,6 @@
     dot: 1.1, grain: 0.3, probs: S[2].probs,
   }, 30);
 
-  /* Watch: the sample stream with the overlay and chat reading the same frame. */
-  var ledEl = document.querySelector("[data-led]");
-  var led = ledEl ? NMLed.create(ledEl, { units: S[1].units, pitch: 8, pad: 0.55 }) : null;
-  var nmoEl = document.querySelector("[data-nmo]");
-  if (nmoEl) {
-    var nmo = NMOverlay.mount(nmoEl, { compact: true });
-    // on phones the overlay sits under the sample stream instead of covering it
-    var screen = nmoEl.closest(".screen"), narrow = matchMedia("(max-width: 560px)");
-    var place = function () { if (narrow.matches) screen.after(nmoEl); else if (nmoEl.parentNode !== screen) screen.appendChild(nmoEl); };
-    place(); narrow.addEventListener("change", place);
-    var replies = document.querySelectorAll("[data-chat-reply]");
-    NMOverlay.feed({
-      every: 4600,
-      onState: function (s) { nmo.state(s); },
-      onFrame: function (f) {
-        nmo.render(f);
-        if (led) led.set(f.units);
-        var line = "[" + f.stage + "] AVP " + f.avp.toFixed(2) + " | Top 4 " + f.top4 + "% | 1st " + f.first + "%";
-        replies.forEach(function (r) { r.textContent = line; });
-      },
-    });
-  }
-
   /* The OBS tile shows the overlay itself, holding one sample frame. */
   var still = document.querySelector("[data-nmo-static]");
   if (still) { var o = NMOverlay.mount(still); o.state("sample"); o.render(S[2]); }
