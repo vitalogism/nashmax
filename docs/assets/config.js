@@ -8,11 +8,16 @@
                    "https://api.nashmax.com". The watch page reads live odds from
                    <apiBase>/ws/overlay/<channel>. While empty, the overlay plays labelled sample odds.
                    A visitor can also pass ?api=<address> on the watch page.
+   feedBase        Address of the NashMax fight feed on the harvest server, for example
+                   "https://feed.nashmax.com". The Solvers page loads the newest pro fights from
+                   <feedBase>/api/fights and adds new ones live from <feedBase>/api/fights/stream.
+                   While empty, it shows the published docs/solvers/data/pro_presets.json.
    botLogin        Twitch login of the bot account that streamers mod.
    displayHost     The address shown in "nashmax.com/<channel>". */
 window.NASHMAX_CONFIG = {
   twitchClientId: "2m9lovxlqenw6tbklf6xctkenff23h",
   apiBase: "",
+  feedBase: "",
   botLogin: "nashmaxbot",
   displayHost: "nashmax.com",
 };
