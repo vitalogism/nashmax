@@ -4,7 +4,8 @@
 
    Dune.field(canvas, opts, fps)      -> animates a dune field. opts is plain data (a preset name and
                                          numbers), so the drawing runs in a Web Worker on an
-                                         OffscreenCanvas and never competes with scrolling.
+                                         OffscreenCanvas and keeps moving while the page scrolls
+                                         without taking time from it.
    Dune.run(canvas, frame, fps)       -> main-thread loop with a custom frame(ctx, W, H, t); used by
                                          the design studies.
    Dune.terrain(ctx, W, H, t, opts)   -> draws the layered ridges
@@ -144,15 +145,6 @@
 
   /* ---------- main thread ---------- */
 
-  // Scrolling wins: while the page scrolls, fields hold their frame and resume right after.
-  var scrolling = false, scrollTimer = 0;
-  if (HAS_DOM) {
-    root.addEventListener("scroll", function () {
-      scrolling = true; clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { scrolling = false; }, 140);
-    }, { passive: true });
-  }
-
   function canvasSize(canvas) {
     var r = canvas.getBoundingClientRect();
     // the dots are a few px wide, so a modest backing store looks the same and costs far less
@@ -172,7 +164,7 @@
     }
     function loop(now) {
       raf = requestAnimationFrame(loop);
-      if (!visible || scrolling || document.hidden || now - last < step) return;
+      if (!visible || document.hidden || now - last < step) return;
       last = now;
       draw(now);
     }
@@ -198,9 +190,8 @@
     if (!worker) return run(canvas, function (ctx, W, H, t) { drawField(ctx, W, H, t, opts); }, fps);
     var send = function (m) { worker.postMessage(m); };
     new ResizeObserver(function () { var s = canvasSize(canvas); send({ type: "size", W: s.W, H: s.H, dpr: s.dpr }); }).observe(canvas);
-    var vis = true, pause = function () { send({ type: "run", on: vis && !scrolling && !document.hidden }); };
+    var vis = true, pause = function () { send({ type: "run", on: vis && !document.hidden }); };
     new IntersectionObserver(function (e) { vis = e[0].isIntersecting; pause(); }).observe(canvas);
-    root.addEventListener("scroll", function () { send({ type: "run", on: false }); clearTimeout(canvas._t); canvas._t = setTimeout(pause, 160); }, { passive: true });
     document.addEventListener("visibilitychange", pause);
     return { worker: worker };
   }
