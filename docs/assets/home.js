@@ -10,7 +10,7 @@
       var tall = H > W * 1.1;
       Dune.terrain(x, W, H, t, {
         horizon: tall ? 0.6 : 0.55, bottom: 1.1, ridges: tall ? 60 : 84, step: tall ? 2.6 : 3, amp: tall ? 0.15 : 0.2,
-        lift: 0.55, speed: 0.06, dot: 1.05, grain: 0.6, probs: S[1].probs, ground: Dune.arcade.ground, crest: Dune.arcade.crest,
+        lift: 0.55, speed: 0.42, swell: 0.16, dot: 1.05, grain: 0.6, probs: S[1].probs, ground: Dune.arcade.ground, crest: Dune.arcade.crest,
       });
     });
   }
@@ -29,7 +29,7 @@
       g.addColorStop(0, "rgba(255,61,139,.45)"); g.addColorStop(0.45, "rgba(180,92,255,.12)"); g.addColorStop(1, "rgba(255,61,139,0)");
       x.fillStyle = g; x.fillRect(0, 0, W, H);
       Dune.terrain(x, W, H, t, {
-        horizon: 0.74, bottom: 1.15, ridges: 34, step: 3, amp: 0.12, lift: 0.4, speed: 0.04, dot: 1.1, grain: 0.3, probs: S[2].probs,
+        horizon: 0.74, bottom: 1.15, ridges: 34, step: 3, amp: 0.12, lift: 0.4, speed: 0.3, swell: 0.14, dot: 1.1, grain: 0.3, probs: S[2].probs,
         ground: Dune.backlit.ground, crest: Dune.backlit.crest,
       });
     }, 24);

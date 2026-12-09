@@ -15,7 +15,7 @@
     Dune.run(cv, function (x, W, H, t) {
       var tall = H > W * 1.1;
       Dune.terrain(x, W, H, t, {
-        horizon: tall ? 0.58 : 0.52, bottom: 1.1, ridges: tall ? 56 : 76, step: 3, amp: 0.18, lift: 0.55, speed: 0.06, dot: 1.05, grain: 0.5,
+        horizon: tall ? 0.58 : 0.52, bottom: 1.1, ridges: tall ? 56 : 76, step: 3, amp: 0.18, lift: 0.55, speed: 0.42, swell: 0.16, dot: 1.05, grain: 0.5,
         probs: NM_SAMPLE[1].probs, ground: Dune.arcade.ground, crest: Dune.arcade.crest,
       });
     });
@@ -34,7 +34,7 @@
   // pretty address: nashmax.com/<channel> (the 404 page routes it back here on reload)
   if (!NM.LOCAL && params.get("c")) {
     // relative links would break once the address changes, so pin them first
-    document.querySelectorAll("a[href]").forEach(function (a) { a.setAttribute("href", a.href); });
+    document.querySelectorAll("a[href], link[rel~='icon'], link[rel='apple-touch-icon']").forEach(function (a) { a.setAttribute("href", a.href); });
     document.querySelectorAll("use[href]").forEach(function (u) { u.setAttribute("href", new URL(u.getAttribute("href"), location.href).href); });
     var keep = new URLSearchParams(location.search); keep.delete("c");
     var q = keep.toString();

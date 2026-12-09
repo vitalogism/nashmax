@@ -48,7 +48,7 @@
 <script>
   if (document.documentElement.className !== "routing") {
     Dune.run(document.querySelector("[data-dunes]"), function (x, W, H, t) {
-      Dune.terrain(x, W, H, t, { horizon: 0.6, bottom: 1.1, ridges: 60, step: 3, amp: 0.14, lift: 0.3, speed: 0.05, dot: 1.05, grain: 0.4,
+      Dune.terrain(x, W, H, t, { horizon: 0.6, bottom: 1.1, ridges: 60, step: 3, amp: 0.14, lift: 0.3, speed: 0.36, swell: 0.14, dot: 1.05, grain: 0.4,
         probs: NM_SAMPLE[0].probs, ground: Dune.arcade.ground, crest: Dune.arcade.crest });
     });
   }

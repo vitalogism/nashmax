@@ -22,7 +22,7 @@
   function run(canvas, frame, fps) {
     var ctx = canvas.getContext("2d");
     var W = 0, H = 0, dpr = 1, raf = 0, last = 0, start = performance.now(), visible = true;
-    var step = 1000 / (fps || 30);
+    var step = 1000 / (fps || 40);
     function size() {
       var r = canvas.getBoundingClientRect();
       dpr = Math.min(root.devicePixelRatio || 1, 2);
@@ -56,7 +56,8 @@
      amp               near-ridge amplitude (0..1 of H)
      probs             placement odds that lift the terrain
      lift              how much the odds lift the near ridges (0..1)
-     speed             drift speed
+     speed             sideways drift speed (radians of the base wave per second)
+     swell, swellSpeed  height of the rolling swell (0..1) and how fast it travels
      crest(u, z, light) -> [r, g, b, a]   colour of a crest dot
      ground(z)         -> css colour that fills under a ridge (hides what is behind)
      grain             0..1 density of sand dots under each crest */
@@ -71,6 +72,8 @@
       var persp = Math.pow(z, 1.7);
       var base = y0 + (y1 - y0) * persp;
       var amp = H * (o.amp || 0.16) * (0.06 + 0.94 * persp);
+      // a swell rolls from the horizon toward the viewer: each ridge rises a beat after the one behind it
+      amp *= 1 + (o.swell || 0) * Math.sin(t * (o.swellSpeed || 0.9) - k * 0.22);
       var drift = t * (o.speed || 0.05);
       var seed = k * 0.37;
       var prev = 0;
