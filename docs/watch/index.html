@@ -42,7 +42,10 @@
   <div class="watch" data-watch hidden>
     <section class="watch__stage" data-stage aria-label="Stream">
       <div class="watch__player" data-player></div>
-      <aside class="watch__nmo" data-nmo aria-label="NashMax overlay"></aside>
+      <div class="nmo-frame watch__nmo" data-frame tabindex="0" role="group" aria-label="NashMax overlay. Drag to move it and drag its corner to resize. When focused, arrow keys move it and plus or minus resize it." title="Drag to move · drag the corner to resize · double-click to reset">
+        <aside data-nmo></aside>
+        <span class="grip" data-grip aria-hidden="true"></span>
+      </div>
     </section>
     <aside class="watch__chat" data-chat aria-label="Twitch chat"></aside>
     <div class="watch__status">

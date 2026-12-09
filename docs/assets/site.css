@@ -191,6 +191,30 @@ input { caret-color: var(--ember); }
 .nmo--compact .nmo__col b { font-size: 8.5px; margin-top: 2px; }
 .nmo--compact .nmo__foot { margin-top: 8px; padding-top: 7px; }
 .nmo--compact .nmo__foot svg { height: 7px; }
+/* A resizable overlay: the frame sets the width, the readout scales with it (cqi = 1% of the
+   frame's width) and sheds detail as it narrows: first the 1-8 bars, then Top 4 / 1st, then
+   everything but the average placement. Used on the watch page and in OBS. */
+.nmo-frame { container: nmo / inline-size; width: 212px; }
+.nmo-frame > .nmo { width: 100%; }
+.nmo-frame .nmo--compact { padding: clamp(7px, 5.4cqi, 18px) clamp(9px, 6.2cqi, 20px) clamp(7px, 4.8cqi, 16px); border-radius: clamp(12px, 8.5cqi, 26px); }
+.nmo-frame .nmo--compact .nmo__top .lbl { font-size: clamp(8px, 4.7cqi, 13px); }
+.nmo-frame .nmo--compact .nmo__avp { margin-top: clamp(3px, 2.8cqi, 10px); gap: clamp(4px, 3.8cqi, 12px); }
+.nmo-frame .nmo--compact .nmo__avp .dotnum { font-size: clamp(28px, 21.7cqi, 84px); }
+.nmo-frame .nmo--compact .nmo__delta { font-size: clamp(10px, 5.7cqi, 17px); }
+.nmo-frame .nmo--compact > .lbl { font-size: clamp(8px, 4.5cqi, 12px); }
+.nmo-frame .nmo--compact .nmo__odds { margin: clamp(5px, 4.2cqi, 14px) 0 clamp(4px, 3.8cqi, 12px); padding-top: clamp(4px, 3.8cqi, 12px); }
+.nmo-frame .nmo--compact .nmo__odds .dotnum { font-size: clamp(12px, 8cqi, 28px); }
+.nmo-frame .nmo--compact .nmo__odds .lbl { font-size: clamp(8px, 4.5cqi, 12px); }
+.nmo-frame .nmo--compact .nmo__dist { gap: clamp(2px, 1.4cqi, 6px); }
+.nmo-frame .nmo--compact .nmo__col { gap: clamp(2px, 1cqi, 4px); }
+.nmo-frame .nmo--compact .nmo__col i { width: clamp(3px, 1.9cqi, 7px); height: clamp(3px, 1.9cqi, 7px); }
+.nmo-frame .nmo--compact .nmo__col b { font-size: clamp(7px, 4cqi, 11px); }
+.nmo-frame .nmo--compact .nmo__foot { margin-top: clamp(5px, 3.8cqi, 12px); padding-top: clamp(4px, 3.3cqi, 10px); }
+.nmo-frame .nmo--compact .nmo__foot svg { height: clamp(6px, 3.3cqi, 11px); }
+@container nmo (max-width: 189px) { .nmo__dist, .nmo__foot { display: none; } }
+@container nmo (max-width: 149px) { .nmo__odds, .nmo > .lbl, .nmo__delta { display: none; } }
+@container nmo (max-width: 164px) { .nmo [data-k="stage"] { display: none; } }
+
 .nmo--wait .nmo__avp .dotnum { color: #3b2d78; text-shadow: none; }
 
 @keyframes blink { 50% { opacity: .35; } }
