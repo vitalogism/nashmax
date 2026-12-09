@@ -14,6 +14,7 @@ build step.
 | `/<channel>` | Watch any Twitch channel with the NashMax overlay on top. Swap `twitch.tv` for the NashMax address. `404.html` routes these to the watch page |
 | `/watch/?c=<channel>` | The same watch page, addressed directly |
 | `/streamers/` | Sign in with Twitch, mod the bot, add the OBS overlay |
+| `/solvers/` | The positioning solver: simulate a Teamfight Tactics fight in the browser with the Rust combat engine (WebAssembly), then search the repositions, item swaps and upgrades that would have won it. Build output; see below |
 | `/overlay/?c=<channel>` | Transparent OBS browser source (240 × 280). It stays blank until the model sends a live reading; `&demo=1` plays sample odds |
 | `/explorations/` | The design studies behind the site |
 
@@ -34,11 +35,24 @@ Two values in [`docs/assets/config.js`](docs/assets/config.js) connect the site 
 Riot's rules bind what the overlay shows: placement odds only, never what to play, and board
 links stay locked for three rounds.
 
+## Updating the solver
+
+`docs/solvers/` is built, not hand-written. Its source is the `tft-fight-lab` repo, whose
+`nashmax` mode swaps in this site's header, palette and type and leaves out the game art. From a
+`tft-fight-lab` checkout next to this one:
+
+```bash
+npm ci
+npm run build:nashmax   # writes ../nashmax-site/docs/solvers (or $NASHMAX_OUT)
+```
+
+Rebuild and commit after each engine or schema update there.
+
 ## Preview locally
 
 ```bash
 cd docs && python3 -m http.server 8765
-# open http://localhost:8765/ and http://localhost:8765/watch/?c=<channel>
+# open http://localhost:8765/, http://localhost:8765/watch/?c=<channel> and http://localhost:8765/solvers/
 ```
 
 ## Design

@@ -5,7 +5,7 @@
   var CFG = root.NASHMAX_CONFIG || {};
   var ROOT = new URL(root.NM_ROOT || "/", location.origin).href;     // e.g. https://x.github.io/nashmax/
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
-  var RESERVED = ["watch", "streamers", "overlay", "assets", "explorations", "index", "404"];
+  var RESERVED = ["watch", "streamers", "solvers", "overlay", "assets", "explorations", "index", "404"];
 
   function store(kind) {
     try { return kind === "local" ? root.localStorage : root.sessionStorage; } catch (e) { return null; }

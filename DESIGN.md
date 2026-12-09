@@ -46,6 +46,12 @@ rhythm. There is no light-mode switch.
   page, the OBS source and the streamer preview.
 - **Widget tiles** (`.tile--k/w/r/y/c/o`, `.tile--round`): rounded squares and circles in the
   role colours, from the Nothing widget sheet and the tape-deck grid.
+- **Positioning solver** (`solvers/`, built from `tft-fight-lab` with `--mode nashmax`; its
+  `src/styles/nashmax.css`): a tool page, so colour carries two teams. Cyan is your board and pink
+  the opponent (player one and two); coin yellow is the winning play (its button, its arrows,
+  3-star units); mint is win rate gained; orange flags a doubtful read. Win odds are Doto readouts
+  over a meter of lit dots. Units are LED clusters, a disc of cost-coloured dots with a monogram,
+  and stars are bright dots.
 
 ## Rules
 

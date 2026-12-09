@@ -26,13 +26,17 @@ Pages as-is and any page can be opened from disk.
 NashMax is a brand for playing strategy games like a pro. Its first product is a Teamfight
 Tactics analyzer and tutor. The headline is "Play like a pro" (confirmed 2026-12-09).
 
-Three things exist or are being built:
+Four things exist or are being built:
 
 1. **Watch**: swap `twitch.tv/<channel>` for `nashmax.com/<channel>` and watch the same stream with
    the NashMax overlay on top, the model running behind it.
 2. **Overlay and chat bot for streamers**: sign in with Twitch, add NashMax to the channel.
    Viewers type `!avp` and get the current spot's projected placement.
 3. **Tutor**: after the game, a review of the decisions that moved the result.
+4. **Solvers** (`/solvers/`): the positioning solver simulates a fight between two boards with the
+   Rust combat engine in the browser and searches the repositions, item swaps and upgrades that
+   would have won it. Boards come from pro VOD fights, a screenshot or by hand; it reads no live
+   game.
 
 ## Positioning
 
