@@ -15,7 +15,7 @@
    botLogin        Twitch login of the bot account that streamers mod.
    displayHost     The address shown in "nashmax.com/<channel>". */
 window.NASHMAX_CONFIG = {
-  twitchClientId: "2m9lovxlqenw6tbklf6xctkenff23h",
+  twitchClientId: "cnx9e8dm11n5wtz0dvs862qng5h018",
   apiBase: "",
   feedBase: "https://feed.nashmax.com",
   botLogin: "nashmaxbot",
