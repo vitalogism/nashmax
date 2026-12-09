@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashMax · Study 2 · Power On</title>
+<link rel="stylesheet" href="../mb.css">
+<style>
+  body { background: var(--black); color: var(--white); }
+  .hero { position: relative; height: 100vh; min-height: 760px; overflow: hidden; background: radial-gradient(80% 70% at 50% 110%, #2a1710, var(--black) 70%); }
+  /* the device edge: a matte shell lit from inside along its rim */
+  .shell { position: absolute; left: -12%; right: -12%; top: 54%; height: 120%; border-radius: 48% 48% 0 0 / 34% 34% 0 0;
+    background: linear-gradient(#232326, #121214 40%); box-shadow: inset 0 2px 0 #3a3a3f, 0 -2px 60px 10px rgb(255 79 31 / .55), 0 -1px 14px 2px #ff8a4c; }
+  .grain { position: absolute; inset: 0; opacity: .13; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  header { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 26px 44px; }
+  .wm { display: flex; align-items: center; gap: 10px; font: 800 26px "Doto"; letter-spacing: .04em; }
+  nav { display: flex; align-items: center; gap: 36px; font-weight: 500; color: #c9c9cc; }
+  nav .cta { color: var(--white); border: 1px solid #3a3a3f; padding: 12px 20px; border-radius: 999px; background: #161618; }
+  h1 { position: relative; text-align: center; font: 800 112px/0.88 "Doto"; text-transform: uppercase; margin-top: 70px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--ember); text-shadow: 0 0 28px rgb(255 79 31 / .7); }
+  .swap { position: relative; margin: 44px auto 0; width: 600px; height: 76px; border-radius: 999px; background: linear-gradient(#202023, #141416); display: flex; align-items: center; padding: 8px 8px 8px 30px;
+    box-shadow: inset 0 1px 0 #3a3a3f, 0 20px 40px rgb(0 0 0 / .6); }
+  .swap span { color: var(--mid); font-size: 21px; } .swap input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; color: var(--white); font: 600 21px "Geist"; }
+  .power { width: 60px; height: 60px; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 40%, #2a2a2d, #18181a); display: grid; place-items: center; box-shadow: inset 0 1px 0 #444; }
+  .power svg { filter: drop-shadow(0 0 6px #ff4f1f) drop-shadow(0 0 16px #ff4f1f); }
+  .widget { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); display: flex; gap: 46px; align-items: flex-end; }
+  .widget b { display: block; font: 800 72px/1 "Doto"; } .widget b.e { color: var(--ember-hi); text-shadow: 0 0 20px rgb(255 79 31 / .6); }
+  .lbl { font: 500 12px "Geist Mono"; letter-spacing: .08em; text-transform: uppercase; color: #a3a3a8; }
+  .led { position: absolute; left: 50%; bottom: 176px; width: 560px; height: 190px; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="shell"></div>
+  <div class="grain"></div>
+  <header>
+    <a class="wm" href="#"><svg class="mark" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 19.5 20.5 4.5"/><path d="M3.5 5.5c5 0 10.5 3.6 17 13.5"/><circle cx="12.25" cy="11.85" r="2.8" fill="#ff4f1f" stroke="none"/></svg>NASHMAX</a>
+    <nav><a href="#">Watch</a><a href="#">Tutor</a><a href="#">Streamers</a><a class="cta" href="#">Sign in with Twitch</a></nav>
+  </header>
+  <h1>Play strategy games <em>like a pro</em></h1>
+  <form class="swap" onsubmit="return false"><span>nashmax.gg/</span><input value="yourchannel" aria-label="Twitch channel">
+    <button class="power" aria-label="Watch"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd2b8" stroke-width="2.6" stroke-linecap="round"><path d="M8 5.6A8 8 0 1 0 16 5.6"/><path d="M12 3v8"/></svg></button></form>
+  <div class="led"><canvas id="led" aria-hidden="true"></canvas></div>
+  <div class="widget">
+    <div><b class="e">3.40</b><span class="lbl">Avg placement · sample</span></div>
+    <div><b>70%</b><span class="lbl">Top 4</span></div>
+    <div><b>22%</b><span class="lbl">1st</span></div>
+  </div>
+</section>
+<script src="../../assets/led.js"></script>
+<script>NMLed.create(document.getElementById("led"), { units: NMLed.GAME[1].units, pitch: 7, pad: 0.2 });</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
+<title>NashMax · Play like a pro</title>
+<meta name="description" content="NashMax reads the game live and shows the placement odds over the stream. Teamfight Tactics first.">
+<meta name="theme-color" content="#140c2e">
+<meta property="og:title" content="NashMax · Play like a pro">
+<meta property="og:description" content="Live placement odds over any Teamfight Tactics stream. Swap twitch.tv for nashmax.com.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-top>
+  <div class="wrap top__bar">
+    <a class="logo" href="./" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="assets/brand/sprite.svg#wordmark"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a href="watch/">Watch</a>
+      <a href="#tutor">Tutor</a>
+      <a href="streamers/">Streamers</a>
+    </nav>
+    <a class="signin" href="streamers/" data-signin><svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-twitch"/></svg>Sign in with Twitch</a>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-menu"/></svg></summary>
+      <div class="menu__sheet">
+        <a href="watch/">Watch</a>
+        <a href="#tutor">Tutor</a>
+        <a href="streamers/">Streamers</a>
+        <a href="streamers/" data-signin>Sign in with Twitch</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <!-- The first screen: a dotted dune field, one ember ridge, the headline and the way in. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero__dunes" data-dunes aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap hero__lead">
+      <h1 class="display" id="hero-title"><span class="play" data-hatch>Play</span> <em>like a pro</em></h1>
+      <form class="swap" data-swap novalidate>
+        <label><span class="swap__host" data-host>nashmax.com/</span><input name="channel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourchannel" aria-label="Twitch channel to watch"></label>
+        <button type="submit">Watch</button>
+        <p class="swap__err" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Watch: change one word of the link, get the stream with the odds on it. -->
+  <section class="sec" id="watch" aria-labelledby="watch-title">
+    <div class="wrap">
+      <h2 class="h2 sec__head" id="watch-title">Swap <s class="was"><span class="nw">twitch<span class="pt"></span>tv</span></s> for <em><span class="nw">nashmax<span class="pt"></span>com</span></em></h2>
+
+      <div class="addr" aria-hidden="true">
+        <span class="addr__lock"><svg class="ico"><use href="assets/brand/sprite.svg#i-shield"/></svg></span>
+        <span class="addr__swap"><span class="addr__a">twitch.tv</span><span class="addr__b" data-host-bare>nashmax.com</span></span><span class="addr__path">/yourstreamer</span>
+      </div>
+
+      <div class="cast">
+        <div class="screen">
+          <div class="screen__feed">
+            <canvas data-led aria-hidden="true"></canvas>
+            <span class="screen__live lbl"><i></i>Sample stream</span>
+          </div>
+          <aside class="screen__nmo" data-nmo aria-label="NashMax overlay, sample odds"></aside>
+        </div>
+        <div class="chatlog" aria-label="Stream chat, sample">
+          <p class="lbl chatlog__head">Stream chat</p>
+          <ol class="chatlog__lines" data-chat>
+            <li><b class="c2">lategame_lou</b> he's been rolling all game</li>
+            <li><b class="c3">rollergirl</b> 4-2 already?</li>
+            <li><b class="c1">hexcore</b> !avp</li>
+            <li class="is-bot"><b>NashMax</b> <span data-chat-reply>[4-2] AVP 3.40 | Top 4 70% | 1st 22%</span></li>
+            <li><b class="c4">benchwarmer</b> top 4 lock</li>
+            <li><b class="c2">lategame_lou</b> that board is cooking</li>
+            <li><b class="c3">rollergirl</b> !spot</li>
+            <li class="is-bot"><b>NashMax</b> <span data-chat-reply>[4-2] AVP 3.40 | Top 4 70% | 1st 22%</span></li>
+            <li><b class="c5">pixelpenguin</b> 22% to win is huge</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The rule: odds during the game, lessons after it. -->
+  <section class="sec sec--paper" id="rules" aria-labelledby="rules-title">
+    <div class="wrap">
+      <h2 class="h2 sec__head" id="rules-title"><span class="line">Odds while you <span class="nw">play<span class="pt"></span></span></span> <span class="line">Lessons <span class="nw">after<span class="pt"></span></span></span></h2>
+      <div class="tiles rules">
+        <article class="tile tile--k rules__live">
+          <p class="lbl rules__tag"><i class="rec"></i>During the game</p>
+          <div class="rules__avp"><span class="dotnum lit">3<span class="pt"></span>40</span><span class="lbl">Average placement</span></div>
+          <div class="rules__odds">
+            <div><span class="dotnum">70%</span><span class="lbl">Top 4</span></div>
+            <div><span class="dotnum">22%</span><span class="lbl">1st</span></div>
+          </div>
+          <div class="nmo__dist rules__dist" data-dist="22,21,15,12,11,9,6,4" aria-hidden="true"></div>
+        </article>
+
+        <article class="tile tile--w rules__after">
+          <p class="lbl">After the game</p>
+          <ol class="moves">
+            <li><span class="lbl">3-5</span><span class="moves__what">Rolled to 20 gold at level 7</span><span class="moves__d good">−0<span class="pt"></span>96</span></li>
+            <li><span class="lbl">4-2</span><span class="moves__what">Put the second item on early</span><span class="moves__d good">−0<span class="pt"></span>31</span></li>
+            <li><span class="lbl">2-5</span><span class="moves__what">Sold a pair to hit interest</span><span class="moves__d bad">+0<span class="pt"></span>18</span></li>
+          </ol>
+          <p class="lbl rules__note">Sample review · change in average placement</p>
+        </article>
+
+        <article class="tile tile--r tile--round rules__never">
+          <div><svg class="ico big" aria-hidden="true"><use href="assets/brand/sprite.svg#i-noadvice"/></svg><p class="rules__never-t">No move advice</p><span class="lbl">Live</span></div>
+        </article>
+
+        <article class="tile tile--y tile--round rules__dial">
+          <div><svg viewBox="0 0 120 120" class="dial" data-dial="70" aria-hidden="true"></svg><span class="lbl">Top 4 · 70%</span></div>
+        </article>
+
+        <article class="tile tile--o rules__delay">
+          <svg class="ico big" aria-hidden="true"><use href="assets/brand/sprite.svg#i-clock"/></svg>
+          <p class="rules__delay-t">Board links open three rounds later</p>
+          <span class="lbl">No live scouting</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutor: the game, reviewed after it ends. -->
+  <section class="sec" id="tutor" aria-labelledby="tutor-title">
+    <div class="wrap">
+      <h2 class="h2 sec__head" id="tutor-title">Every game <em>reviewed</em></h2>
+      <figure class="tile tile--s review">
+        <div class="review__head">
+          <span class="lbl">Sample game · average placement by round</span>
+          <span class="review__final"><span class="lbl">Finished</span><span class="dotnum">2nd</span></span>
+        </div>
+        <svg class="review__chart" data-review viewBox="0 0 1200 360" preserveAspectRatio="none" role="img" aria-label="Average placement fell from 4.9 at round 2-1 to 1.9 by round 5-5, with three marked decisions."></svg>
+        <ol class="review__moments">
+          <li><span class="review__n">1</span><span class="lbl">2-5</span><p>Sold a pair to hit interest</p><b class="bad">+0<span class="pt"></span>18</b></li>
+          <li><span class="review__n">2</span><span class="lbl">3-5</span><p>Rolled to 20 gold at level 7</p><b class="good">−0<span class="pt"></span>96</b></li>
+          <li><span class="review__n">3</span><span class="lbl">4-2</span><p>Put the second item on early</p><b class="good">−0<span class="pt"></span>31</b></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Streamers: the bot and the overlay on your own channel. -->
+  <section class="sec sec--paper" id="streamers" aria-labelledby="streamers-title">
+    <div class="wrap">
+      <h2 class="h2 sec__head" id="streamers-title">Add NashMax to your channel</h2>
+      <div class="tiles crew">
+        <article class="tile tile--k crew__chat">
+          <p class="lbl">Your chat</p>
+          <ol class="chatlog__lines">
+            <li><b class="c4">benchwarmer</b> gl today!</li>
+            <li><b class="c1">firstcarousel</b> !avp</li>
+            <li class="is-bot"><b>NashMax</b> [3-2] AVP 4.62 | Top 4 47% | 1st 9%</li>
+            <li><b class="c5">pixelpenguin</b> coinflip lobby</li>
+            <li><b class="c2">mod_marisol</b> !nashmax cooldown 30</li>
+            <li class="is-bot"><b>NashMax</b> Cooldown set to 30 s.</li>
+            <li><b class="c3">augment_andy</b> !nash</li>
+            <li class="is-bot"><b>NashMax</b> [4-2] AVP 3.40 | Top 4 70% | 1st 22%</li>
+            <li><b class="c1">firstcarousel</b> climbing</li>
+            <li><b class="c4">benchwarmer</b> !avp</li>
+            <li class="is-bot"><b>NashMax</b> [5-1] AVP 2.18 | Top 4 88% | 1st 41%</li>
+            <li><b class="c5">pixelpenguin</b> 41% LETS GO</li>
+          </ol>
+        </article>
+
+        <article class="tile tile--w crew__obs">
+          <p class="lbl"><svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-layers"/></svg>Overlay for OBS</p>
+          <div class="crew__obs-frame"><div data-nmo-static></div></div>
+        </article>
+
+        <article class="tile tile--c crew__cmds">
+          <p class="lbl"><svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-chat"/></svg>Commands</p>
+          <dl class="cmds">
+            <div><dt>!avp</dt><dd>Odds for the board on screen</dd></div>
+            <div><dt>!nashmax status</dt><dd>What the bot sees</dd></div>
+            <div><dt>!nashmax cooldown</dt><dd>Seconds between replies</dd></div>
+            <div><dt>!nashmax watch</dt><dd>Overlay on or off</dd></div>
+          </dl>
+        </article>
+
+        <article class="tile tile--k crew__go">
+          <a class="signin signin--lg" href="streamers/" data-signin><svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-twitch"/></svg>Sign in with Twitch</a>
+          <a class="crew__hand" href="streamers/#by-hand">Set it up by hand<svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Close: the mark, the promise, the way in again. -->
+  <section class="close" aria-labelledby="close-title">
+    <canvas class="close__dunes" data-dunes-close aria-hidden="true"></canvas>
+    <div class="wrap close__in">
+      <svg class="close__mark" viewBox="0 0 50 70" aria-hidden="true">
+        <g fill="currentColor"><circle cx="5" cy="5" r="3.7"/><circle cx="45" cy="5" r="3.7"/><circle cx="5" cy="15" r="3.7"/><circle cx="45" cy="15" r="3.7"/><circle cx="15" cy="25" r="3.7"/><circle cx="35" cy="25" r="3.7"/><circle cx="15" cy="45" r="3.7"/><circle cx="35" cy="45" r="3.7"/><circle cx="5" cy="55" r="3.7"/><circle cx="45" cy="55" r="3.7"/><circle cx="5" cy="65" r="3.7"/><circle cx="45" cy="65" r="3.7"/></g>
+        <circle class="close__lit" cx="25" cy="35" r="3.7"/>
+      </svg>
+      <h2 class="h2" id="close-title"><em>Teamfight Tactics</em> is just the start</h2>
+      <form class="swap" data-swap novalidate>
+        <label><span class="swap__host" data-host>nashmax.com/</span><input name="channel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourchannel" aria-label="Twitch channel to watch"></label>
+        <button type="submit">Watch</button>
+        <p class="swap__err" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__row">
+      <a class="logo" href="./" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="assets/brand/sprite.svg#wordmark"/></svg></a>
+      <span>© 2026 NashMax</span>
+      <nav class="foot__links" aria-label="Footer"><a href="watch/">Watch</a><a href="#tutor">Tutor</a><a href="streamers/">Streamers</a><a href="explorations/">Design studies</a></nav>
+    </div>
+    <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. Numbers marked sample are demonstrations, not real games.</p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/sample.js"></script>
+<script src="assets/dune.js"></script>
+<script src="assets/hatch.js"></script>
+<script src="assets/led.js"></script>
+<script src="assets/overlay.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

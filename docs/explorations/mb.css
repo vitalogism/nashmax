@@ -1,0 +1,33 @@
+/* Shared ground for the five mood-board studies: matte hardware, dot-matrix readouts, one ember light. */
+@font-face { font-family: "Doto"; src: url(../assets/fonts/doto.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist"; src: url(../assets/fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(../assets/fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --black: #0a0a0b;
+  --graphite: #141416;
+  --graphite-2: #1d1d20;
+  --line: #2b2b30;
+  --white: #f3f3f1;
+  --paper: #e3e6ea;
+  --mid: #8b8b92;
+  --ember: #ff4f1f;
+  --ember-hi: #ff8a4c;
+  --red: #e2232b;
+  --led-off: #1c1c1f; --led-edge: #3c3c42;
+  --led-u1: #8b8b92; --led-u2: #d9d9d6; --led-u3: #ffffff; --led-u4: #ff8a4c; --led-u5: #ff4f1f; --led-star: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body { font: 500 16px/1.4 "Geist", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.dot { font-family: "Doto", monospace; font-weight: 800; }
+.mono { font-family: "Geist Mono", monospace; }
+.mark { display: block; }
+canvas { display: block; width: 100%; height: 100%; }
+
+/* Doto with round dots, like a device's glyph display */
+.dot, h1.dot { font-variation-settings: "ROND" 100; }
+/* Doto's full stop is a cross; draw a single round dot instead */
+.pt { display: inline-block; width: .26em; height: 1em; vertical-align: baseline; position: relative; }
+.pt::after { content: ""; position: absolute; left: 50%; bottom: .02em; width: .115em; height: .115em; margin-left: -.0575em; border-radius: 50%; background: currentColor; }

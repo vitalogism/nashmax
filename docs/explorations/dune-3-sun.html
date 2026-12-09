@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashMax · Dune 3 · Sun</title>
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="dune.css">
+<style>
+  /* A dot-matrix sun sets behind the dunes; the reading lives inside it. */
+  .hero { background: radial-gradient(50% 40% at 70% 52%, rgb(255 79 31 / .2), transparent 70%), var(--black); }
+  .lead { position: absolute; left: 40px; top: 150px; width: 640px; }
+  .swap { margin-top: 36px; }
+  .sunread { position: absolute; left: 70%; top: 31%; transform: translate(-50%, -50%); text-align: center; color: #1a0702; z-index: 1; }
+  .sunread .num { font-size: 104px; color: #1a0702; text-shadow: none; }
+  .sunread .lbl { color: rgb(26 7 2 / .78); font-weight: 600; }
+  .read { position: absolute; right: 40px; bottom: 36px; display: flex; gap: 48px; }
+  .read .num { font-size: 44px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas id="c" aria-hidden="true"></canvas><div class="grain"></div>
+  <header>
+    <a class="wm" href="#"><svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 19.5 20.5 4.5"/><path d="M3.5 5.5c5 0 10.5 3.6 17 13.5"/><circle cx="12.25" cy="11.85" r="2.8" fill="#ff4f1f" stroke="none"/></svg>NASHMAX</a>
+    <nav><a href="#">Watch</a><a href="#">Tutor</a><a href="#">Streamers</a><a class="cta" href="#">Sign in with Twitch</a></nav>
+  </header>
+  <div class="lead">
+    <h1>Play strategy games <em>like a pro</em></h1>
+    <form class="swap" onsubmit="return false"><span>nashmax.gg/</span><input value="yourchannel" aria-label="Twitch channel"><button class="ember">Watch</button></form>
+  </div>
+  <div class="sunread"><div class="num">3<span class="pt"></span>40</div><span class="lbl">Avg placement · sample</span></div>
+  <div class="read">
+    <div><div class="num">70%</div><span class="lbl">Top 4</span></div>
+    <div><div class="num">22%</div><span class="lbl">1st</span></div>
+  </div>
+</section>
+<script src="../assets/dune.js"></script>
+<script>
+  const silver = [214, 212, 206], ember = [255, 112, 60];
+  Dune.run(document.getElementById("c"), (x, W, H, t) => {
+    // the sun: a disc of dots with horizontal bands, sinking a little over time
+    const cx = W * 0.7, cy = H * 0.31 + Math.sin(t * 0.2) * 4, R = Math.min(W, H) * 0.25, p = 7;
+    for (let y = cy - R; y <= cy + R; y += p) {
+      const band = (y - (cy - R)) / (2 * R);
+      if (band > 0.55 && Math.floor((y - cy) / p) % 3 === 0) continue;
+      for (let xx = cx - R; xx <= cx + R; xx += p) {
+        const d = Math.hypot(xx - cx, y - cy);
+        if (d > R) continue;
+        x.fillStyle = `rgb(255,${80 + 70 * (1 - band) | 0},${30 + 40 * (1 - band) | 0})`;
+        x.beginPath(); x.arc(xx, y, 2.5, 0, 6.283); x.fill();
+      }
+    }
+    x.save(); x.globalCompositeOperation = "lighter"; x.filter = "blur(40px)"; x.globalAlpha = 0.35;
+    x.fillStyle = "#ff4f1f"; x.beginPath(); x.arc(cx, cy, R * 0.9, 0, 6.283); x.fill(); x.restore();
+    Dune.terrain(x, W, H, t, {
+      horizon: 0.52, bottom: 1.1, ridges: 60, step: 3, amp: 0.17, lift: 0.5, speed: 0.05, dot: 1, grain: 0.45,
+      ground: (z) => `rgb(${10 + 9 * (1 - z) | 0},${10 + 7 * (1 - z) | 0},${11 + 6 * (1 - z) | 0})`,
+      crest: (u, z, l) => {
+        const glow = Math.max(0, 1 - Math.abs(u - 0.7) * 2.4) * Math.pow(1 - z, 1.2);
+        const c = Dune.mix(silver, ember, Math.min(1, glow * 1.8));
+        return [c[0], c[1], c[2], (0.12 + 0.8 * z) * (0.3 + 0.7 * l) + glow * 0.6];
+      },
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
+<title>Watch · NashMax</title>
+<meta name="description" content="Watch any Twitch stream with NashMax's live placement odds on top.">
+<meta name="theme-color" content="#140c2e">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/watch.css">
+</head>
+<body class="is-watch">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top is-solid" data-top data-solid>
+  <div class="wbar">
+    <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="../assets/brand/sprite.svg#wordmark"/></svg></a>
+    <form class="swap swap--bar" data-swap novalidate>
+      <label><span class="swap__host" data-host>nashmax.com/</span><input name="channel" data-channel-input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourchannel" aria-label="Twitch channel to watch"></label>
+      <button type="submit">Watch</button>
+      <p class="swap__err" role="alert" hidden></p>
+    </form>
+    <a class="wbar__link" data-twitch-link href="https://www.twitch.tv/" target="_blank" rel="noopener" hidden><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-out"/></svg><span>Open on Twitch</span></a>
+    <a class="signin" href="../streamers/" data-signin><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-twitch"/></svg>Sign in with Twitch</a>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-menu"/></svg></summary>
+      <div class="menu__sheet">
+        <a href="../">Home</a>
+        <a href="../#tutor">Tutor</a>
+        <a href="../streamers/">Streamers</a>
+        <a href="../streamers/" data-signin>Sign in with Twitch</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <!-- With a channel: the stream, the overlay on it, the chat beside it. -->
+  <div class="watch" data-watch hidden>
+    <section class="watch__stage" data-stage aria-label="Stream">
+      <div class="watch__player" data-player></div>
+      <aside class="watch__nmo" data-nmo aria-label="NashMax overlay"></aside>
+    </section>
+    <aside class="watch__chat" data-chat aria-label="Twitch chat"></aside>
+    <div class="watch__status">
+      <span class="watch__state"><i data-status-dot></i><span data-status>Connecting to NashMax</span></span>
+      <span class="watch__tools">
+        <button type="button" class="tool" data-toggle-overlay aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-eye"/></svg><span>Overlay</span></button>
+        <button type="button" class="tool" data-fullscreen><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-full"/></svg><span>Full screen</span></button>
+      </span>
+      <span class="lbl watch__rule"><svg class="ico sm" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-noadvice"/></svg>Odds only · no move advice</span>
+    </div>
+  </div>
+
+  <!-- Without a channel: pick one. -->
+  <section class="pick" data-empty hidden aria-labelledby="pick-title">
+    <canvas class="pick__dunes" data-dunes aria-hidden="true"></canvas>
+    <div class="wrap pick__in">
+      <h1 class="display" id="pick-title">Pick a <em>stream</em></h1>
+      <form class="swap" data-swap novalidate>
+        <label><span class="swap__host" data-host>nashmax.com/</span><input name="channel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourchannel" aria-label="Twitch channel to watch"></label>
+        <button type="submit">Watch</button>
+        <p class="swap__err" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/sample.js"></script>
+<script src="../assets/dune.js"></script>
+<script src="../assets/overlay.js"></script>
+<script src="../assets/watch.js"></script>
+</body>
+</html>

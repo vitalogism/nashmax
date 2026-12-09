@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashMax · Dune 4 · Silk</title>
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="dune.css">
+<style>
+  /* The wallpaper's folded silk: a ribbon of dotted lines twisting across the screen.
+     The ribbon is thickest over 1st place and thins toward 8th. */
+  .lead { position: absolute; left: 40px; bottom: 60px; }
+  .swap { margin-top: 32px; }
+  .read { position: absolute; right: 40px; top: 120px; text-align: right; display: grid; gap: 18px; }
+  .read .big { font-size: 112px; }
+  .read .num:not(.big) { font-size: 52px; }
+  .axis { position: absolute; right: 40px; bottom: 64px; display: flex; gap: 22px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas id="c" aria-hidden="true"></canvas><div class="grain"></div>
+  <header>
+    <a class="wm" href="#"><svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 19.5 20.5 4.5"/><path d="M3.5 5.5c5 0 10.5 3.6 17 13.5"/><circle cx="12.25" cy="11.85" r="2.8" fill="#ff4f1f" stroke="none"/></svg>NASHMAX</a>
+    <nav><a href="#">Watch</a><a href="#">Tutor</a><a href="#">Streamers</a><a class="cta" href="#">Sign in with Twitch</a></nav>
+  </header>
+  <div class="read">
+    <div><div class="num big ember">3<span class="pt"></span>40</div><span class="lbl">Avg placement · 4-2 · sample</span></div>
+    <div><div class="num">70%</div><span class="lbl">Top 4</span></div>
+  </div>
+  <div class="lead">
+    <h1>Play strategy<br>games <em>like a pro</em></h1>
+    <form class="swap" onsubmit="return false"><span>nashmax.gg/</span><input value="yourchannel" aria-label="Twitch channel"><button class="ember">Watch</button></form>
+  </div>
+</section>
+<script src="../assets/dune.js"></script>
+<script>
+  const P = Dune.profile();
+  Dune.run(document.getElementById("c"), (x, W, H, t) => {
+    const N = 64;
+    for (let i = 0; i < N; i++) {
+      const f = i / (N - 1);
+      for (let px = -20; px < W + 20; px += 3) {
+        const u = px / W;
+        const width = H * (0.05 + 0.3 * P(u));
+        const twist = Math.sin(u * 3.2 - 1 + t * 0.12);
+        const cy = H * (0.18 + 0.5 * u) + Math.sin(u * 5.5 + t * 0.1) * H * 0.06;
+        const y = cy + (f - 0.5) * width * twist + Math.sin(u * 14 + f * 6 + t * 0.3) * 2;
+        const face = Math.abs(Math.cos(u * 3.2 - 1 + t * 0.12));       // bright where the ribbon faces us
+        const hot = u < 0.5 ? 1 - u * 1.6 : 0;
+        const a = (0.06 + 0.7 * face * (0.4 + 0.6 * Math.sin(f * Math.PI))) ;
+        x.globalAlpha = a;
+        x.fillStyle = hot > 0.15 ? `rgb(255,${120 + 100 * (1 - hot) | 0},${70 + 120 * (1 - hot) | 0})` : "#e4e3de";
+        x.fillRect(px, y, 1.4, 1.4);
+      }
+    }
+    x.globalAlpha = 1;
+  });
+</script>
+</body>
+</html>

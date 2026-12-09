@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashMax · Colour study</title>
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="dune.css">
+<style>
+  /* Five colour takes on the Dune front page: retro hardware and arcade colour, futuristic dot-matrix and motion. */
+  body { background: var(--bg); color: var(--ink); }
+  .hero { background: var(--sky); }
+  .lead { padding: 70px 40px 0; }
+  h1 { font-size: 150px; line-height: .88; }
+  h1 em { color: var(--em); text-shadow: 0 0 34px var(--em-glow); display: block; }
+  .play { font: 900 150px/0.88 "Geist"; letter-spacing: -.04em; }
+  .hatched { position: relative; color: transparent; display: inline-block; }
+  .hatched__cv { position: absolute; pointer-events: none; }
+  nav { color: var(--nav); }
+  nav .cta { background: var(--cta); color: var(--cta-ink); box-shadow: none; }
+  .swap { margin-top: 40px; background: var(--pill); box-shadow: inset 0 0 0 1px var(--pill-line), 0 20px 50px rgb(0 0 0 / .35); }
+  .swap span { color: var(--pill-dim); } .swap input { color: var(--pill-ink); }
+  .swap button { background: var(--btn); color: var(--btn-ink); box-shadow: 0 0 28px var(--btn-glow); }
+  .wm { color: var(--ink); }
+  .strip { display: grid; grid-template-columns: 1.1fr 1fr 1.6fr 1fr 1fr; gap: 14px; padding: 18px 40px 60px; background: var(--strip); }
+  .t { border-radius: 30px; min-height: 220px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .t.c { border-radius: 50%; aspect-ratio: 1; min-height: 0; align-items: center; justify-content: center; text-align: center; }
+  .t .num { font-size: 64px; } .t .lbl { color: inherit; opacity: .78; }
+  .chat { font: 500 15px/1.5 "Geist"; } .chat b { font-weight: 650; }
+  .reels { display: flex; gap: 14px; justify-content: center; }
+  .reels i { width: 62px; height: 62px; border-radius: 50%; border: 9px solid currentColor; opacity: .9; position: relative; }
+  .reels i::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: currentColor; }
+  .vname { position: fixed; right: 16px; bottom: 16px; z-index: 9; font: 600 12px "Geist Mono"; letter-spacing: .1em; text-transform: uppercase; background: #000; color: #fff; padding: 8px 12px; border-radius: 99px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas id="c" aria-hidden="true"></canvas><div class="grain"></div>
+  <header>
+    <a class="wm" href="#"><svg viewBox="0 0 410 70" style="height:19px;width:auto;aspect-ratio:410/70;--nashmax-lit:var(--em)"><use href="../assets/brand/sprite.svg#wordmark"/></svg></a>
+    <nav><a href="#">Watch</a><a href="#">Tutor</a><a href="#">Streamers</a><a class="cta" href="#">Sign in with Twitch</a></nav>
+  </header>
+  <div class="lead">
+    <h1><span class="play" data-hatch="PLAY">Play</span> <em>like a pro</em></h1>
+    <form class="swap" onsubmit="return false"><span>nashmax.com/</span><input placeholder="yourchannel" aria-label="Twitch channel"><button>Watch</button></form>
+  </div>
+</section>
+<section class="strip" id="strip"></section>
+<span class="vname" id="vname"></span>
+<script src="../assets/dune.js"></script>
+<script src="../assets/hatch.js"></script>
+<script>
+  const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const band = (stops, f) => { // pick a colour along a list of stops, f in 0..1
+    const x = Math.min(0.999, Math.max(0, f)) * (stops.length - 1), i = Math.floor(x);
+    return Dune.mix(hex(stops[i]), hex(stops[i + 1]), x - i);
+  };
+  const V = {
+    a: { name: "Tape deck", css: { "--bg": "#0d0c11", "--sky": "radial-gradient(70% 55% at 30% 30%, #1d1a2a, #0d0c11 72%)", "--ink": "#efe9dc", "--em": "#a9a6ee", "--em-glow": "rgb(169 166 238 / .45)",
+          "--nav": "#cfcadb", "--cta": "#efe9dc", "--cta-ink": "#141218", "--pill": "rgb(24 22 32 / .8)", "--pill-line": "rgb(255 255 255 / .14)", "--pill-dim": "#8d89a3", "--pill-ink": "#efe9dc",
+          "--btn": "#ff6a1f", "--btn-ink": "#1a0702", "--btn-glow": "rgb(255 106 31 / .45)", "--strip": "#0d0c11" },
+        hatch: "#ff6a1f", ground: (z) => `rgb(${13 + 12 * (1 - z) | 0},${12 + 10 * (1 - z) | 0},${17 + 18 * (1 - z) | 0})`,
+        crest: (u, z, l) => { const hot = Math.max(0, 1 - Math.abs(z - 0.6) * 10) * (u < 0.6 ? 1 : 0.2); const c = Dune.mix(band(["#6f6bb8", "#a9a6ee", "#efe9dc"], z), hex("#ff6a1f"), hot); return [...c, (0.15 + 0.8 * z) * (0.3 + 0.7 * l) + hot * .5]; },
+        tiles: [["#ff6a1f", "#1a0702", "c"], ["#a9a6ee", "#16142a"], ["#17151f", "#efe9dc"], ["#efe9dc", "#141218"], ["#e2232b", "#fff", "c"]] },
+    b: { name: "Arcade", css: { "--bg": "#140c2e", "--sky": "linear-gradient(#2b1c66, #170e38 55%, #0f0824)", "--ink": "#fff3f8", "--em": "#4fe3f0", "--em-glow": "rgb(79 227 240 / .5)",
+          "--nav": "#d9cfff", "--cta": "#ff3d8b", "--cta-ink": "#1d0010", "--pill": "rgb(25 15 60 / .75)", "--pill-line": "rgb(79 227 240 / .35)", "--pill-dim": "#9f93d6", "--pill-ink": "#fff",
+          "--btn": "#ff3d8b", "--btn-ink": "#1d0010", "--btn-glow": "rgb(255 61 139 / .55)", "--strip": "#0f0824" },
+        hatch: "#ff3d8b", ground: (z) => `rgb(${20 + 18 * (1 - z) | 0},${12 + 10 * (1 - z) | 0},${44 + 30 * (1 - z) | 0})`,
+        crest: (u, z, l) => { const c = band(["#ff3d8b", "#b45cff", "#4fe3f0"], z); return [...c, (0.2 + 0.8 * z) * (0.35 + 0.65 * l)]; },
+        tiles: [["#ff3d8b", "#1d0010", "c"], ["#6fa8e8", "#120a2e"], ["#241650", "#fff3f8"], ["#4fe3f0", "#06222a"], ["#ffd23f", "#2a1b00", "c"]] },
+    c: { name: "Phosphor", css: { "--bg": "#050806", "--sky": "radial-gradient(70% 55% at 30% 30%, #0d1a12, #050806 72%)", "--ink": "#eafff1", "--em": "#ff6a1f", "--em-glow": "rgb(255 106 31 / .5)",
+          "--nav": "#bfe8cc", "--cta": "#eafff1", "--cta-ink": "#04120a", "--pill": "rgb(8 20 12 / .8)", "--pill-line": "rgb(47 214 122 / .35)", "--pill-dim": "#6f9c80", "--pill-ink": "#eafff1",
+          "--btn": "#2fd67a", "--btn-ink": "#03140a", "--btn-glow": "rgb(47 214 122 / .45)", "--strip": "#050806" },
+        hatch: "#2fd67a", ground: (z) => `rgb(${5 + 6 * (1 - z) | 0},${8 + 14 * (1 - z) | 0},${6 + 8 * (1 - z) | 0})`,
+        crest: (u, z, l) => { const hot = Math.max(0, 1 - Math.abs(z - 0.6) * 10) * (u < 0.6 ? 1 : 0.2); const c = Dune.mix(band(["#0f6b3a", "#2fd67a", "#c8ffd9"], z), hex("#ff6a1f"), hot); return [...c, (0.15 + 0.8 * z) * (0.3 + 0.7 * l) + hot * .5]; },
+        tiles: [["#2fd67a", "#03140a", "c"], ["#ff6a1f", "#1a0702"], ["#0c1a11", "#eafff1"], ["#eafff1", "#05140b"], ["#e2232b", "#fff", "c"]] },
+    d: { name: "Spectrum", css: { "--bg": "#0b0a0d", "--sky": "radial-gradient(70% 55% at 30% 30%, #1a1720, #0b0a0d 72%)", "--ink": "#f4f1ea", "--em": "#ff6a1f", "--em-glow": "rgb(255 106 31 / .5)",
+          "--nav": "#d6d2dc", "--cta": "#f4f1ea", "--cta-ink": "#121014", "--pill": "rgb(22 20 26 / .8)", "--pill-line": "rgb(255 255 255 / .14)", "--pill-dim": "#8c8794", "--pill-ink": "#f4f1ea",
+          "--btn": "#ff6a1f", "--btn-ink": "#1a0702", "--btn-glow": "rgb(255 106 31 / .45)", "--strip": "#0b0a0d" },
+        hatch: "#2fd67a", ground: (z) => `rgb(${11 + 10 * (1 - z) | 0},${10 + 9 * (1 - z) | 0},${13 + 12 * (1 - z) | 0})`,
+        crest: (u, z, l) => { const c = band(["#7a76d8", "#a9a6ee", "#ff3d8b", "#ff6a1f", "#ffd23f", "#2fd67a"], z); return [...c, (0.2 + 0.8 * z) * (0.3 + 0.7 * l)]; },
+        tiles: [["#ff6a1f", "#1a0702", "c"], ["#a9a6ee", "#16142a"], ["#17151c", "#f4f1ea"], ["#2fd67a", "#03140a"], ["#ff3d8b", "#1d0010", "c"]] },
+    e: { name: "Periwinkle", css: { "--bg": "#78a6e6", "--sky": "linear-gradient(#86b2ee, #6f9ee2)", "--ink": "#1d1446", "--em": "#ff2f7d", "--em-glow": "rgb(255 47 125 / .25)",
+          "--nav": "#1d1446", "--cta": "#1d1446", "--cta-ink": "#f4f1ff", "--pill": "rgb(29 20 70 / .92)", "--pill-line": "rgb(255 255 255 / .2)", "--pill-dim": "#a39be0", "--pill-ink": "#fff",
+          "--btn": "#ff2f7d", "--btn-ink": "#fff", "--btn-glow": "rgb(255 47 125 / .4)", "--strip": "#6f9ee2" },
+        hatch: "#1d1446", ground: (z) => { const c = Dune.mix(hex("#7aa8e8"), hex("#5d8bd6"), z); return `rgb(${c[0]},${c[1]},${c[2]})`; },
+        crest: (u, z, l) => { const hot = Math.max(0, 1 - Math.abs(z - 0.6) * 10) * (u < 0.6 ? 1 : 0.2); const c = Dune.mix(hex("#1d1446"), hex("#ff2f7d"), hot); return [...c, (0.15 + 0.75 * z) * (0.35 + 0.65 * l) + hot * .5]; },
+        tiles: [["#ff2f7d", "#fff", "c"], ["#1d1446", "#f4f1ff"], ["#f4f1ff", "#1d1446"], ["#4fe3f0", "#06222a"], ["#ffd23f", "#2a1b00", "c"]] },
+  };
+  const key = new URLSearchParams(location.search).get("v") || "a", v = V[key];
+  Object.entries(v.css).forEach(([k, val]) => document.documentElement.style.setProperty(k, val));
+  document.getElementById("vname").textContent = key.toUpperCase() + " · " + v.name;
+  NMHatch.mount(document.querySelector(".play"), { color: v.hatch, gap: 6, width: 2.2 });
+  Dune.run(document.getElementById("c"), (x, W, H, t) => Dune.terrain(x, W, H, t, {
+    horizon: 0.55, bottom: 1.1, ridges: 84, step: 3, amp: 0.2, lift: 0.55, speed: 0.06, dot: 1.05, grain: 0.6, ground: v.ground, crest: v.crest }));
+  const content = [
+    `<span class="num">3<span class="pt"></span>40</span><span class="lbl">Avg placement</span>`,
+    `<span class="lbl">Top 4</span><span class="num">70%</span>`,
+    `<span class="lbl">Chat</span><div class="chat"><b>hexcore</b> !avp<br><b>NashMax</b> [4-2] AVP 3.40 · Top 4 70%</div>`,
+    `<span class="lbl">Tape</span><div class="reels"><i></i><i></i></div>`,
+    `<span class="num">22%</span><span class="lbl">1st</span>`,
+  ];
+  document.getElementById("strip").innerHTML = v.tiles.map(([bg, fg, shape], i) =>
+    `<div class="t ${shape || ""}" style="background:${bg};color:${fg}">${shape ? `<div>${content[i]}</div>` : content[i]}</div>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
+<title>Design studies · NashMax</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#140c2e">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .studies { padding-block: clamp(40px, 8vh, 96px) 120px; }
+  .studies .display { font-size: clamp(52px, 8vw, 116px); }
+  .round { margin-top: clamp(56px, 7vw, 96px); }
+  .round__t { display: flex; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--hair); margin-bottom: 22px; }
+  .round__t h2 { font-size: 22px; font-weight: 650; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+  .study { display: grid; gap: 12px; padding: 10px 10px 16px; border-radius: 24px; background: var(--shell); box-shadow: inset 0 0 0 1px var(--hair); transition: background-color .2s, transform .3s var(--ease); }
+  .study:hover { background: var(--shell-2); transform: translateY(-2px); }
+  .study img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 16px; background: #000; }
+  .study__row { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; gap: 12px; }
+  .study b { font-weight: 600; }
+  .study.is-picked { box-shadow: inset 0 0 0 1.5px var(--ember), 0 0 30px rgb(255 79 31 / .18); }
+  .picked { display: inline-flex; align-items: center; gap: 7px; color: var(--ember); }
+  .picked i { width: 7px; height: 7px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 8px var(--ember); }
+  .back { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); margin-bottom: 40px; }
+  .back:hover { color: var(--ink); }
+  .back .ico { transform: scaleX(-1); width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+<main class="wrap studies">
+  <a class="back" href="../"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-arrow"/></svg>NashMax</a>
+  <h1 class="display">Design <em>studies</em></h1>
+
+  <section class="round" aria-labelledby="r3">
+    <div class="round__t"><h2 id="r3">Colour</h2><span class="lbl">Retro colour, futuristic type, on the Wallpaper dunes</span></div>
+    <div class="grid">
+      <a class="study" href="color.html?v=a"><img src="shots/color-a.jpg" alt="Orange hatched PLAY and lilac dots on dark dunes" loading="lazy"><span class="study__row"><b>A · Tape deck</b></span></a>
+      <a class="study is-picked" href="color.html?v=b"><img src="shots/color-b.jpg" alt="Pink hatched PLAY and cyan dots over purple arcade dunes" loading="lazy"><span class="study__row"><b>B · Arcade</b><span class="lbl picked"><i></i>Built</span></span></a>
+      <a class="study" href="color.html?v=c"><img src="shots/color-c.jpg" alt="Green phosphor dunes with an orange headline" loading="lazy"><span class="study__row"><b>C · Phosphor</b></span></a>
+      <a class="study" href="color.html?v=d"><img src="shots/color-d.jpg" alt="Dunes banded lilac to green" loading="lazy"><span class="study__row"><b>D · Spectrum</b></span></a>
+      <a class="study" href="color.html?v=e"><img src="shots/color-e.jpg" alt="Periwinkle daylight page with purple dunes" loading="lazy"><span class="study__row"><b>E · Periwinkle</b><span class="lbl">Used for the light sections</span></span></a>
+    </div>
+  </section>
+
+  <section class="round" aria-labelledby="r2">
+    <div class="round__t"><h2 id="r2">Dune</h2><span class="lbl">Five takes on the dotted dune field</span></div>
+    <div class="grid">
+      <a class="study" href="dune-1-wallpaper.html"><img src="shots/dune-1-wallpaper.jpg" alt="Silver dotted dunes under a dot-matrix headline" loading="lazy"><span class="study__row"><b>1 · Wallpaper</b><span class="lbl">Base for the hero</span></span></a>
+      <a class="study" href="dune-2-ember-horizon.html"><img src="shots/dune-2-ember-horizon.jpg" alt="Dunes backlit by an ember horizon" loading="lazy"><span class="study__row"><b>2 · Ember horizon</b><span class="lbl">Used in the closing section</span></span></a>
+      <a class="study" href="dune-3-sun.html"><img src="shots/dune-3-sun.jpg" alt="A dot-matrix sun setting behind dunes" loading="lazy"><span class="study__row"><b>3 · Sun</b></span></a>
+      <a class="study" href="dune-4-silk.html"><img src="shots/dune-4-silk.jpg" alt="A folded silk ribbon of dotted lines" loading="lazy"><span class="study__row"><b>4 · Silk</b></span></a>
+      <a class="study" href="dune-5-contour.html"><img src="shots/dune-5-contour.jpg" alt="Dotted contour rings around a summit" loading="lazy"><span class="study__row"><b>5 · Contour</b></span></a>
+    </div>
+  </section>
+
+  <section class="round" aria-labelledby="r1">
+    <div class="round__t"><h2 id="r1">Hardware</h2><span class="lbl">First pass on the mood board</span></div>
+    <div class="grid">
+      <a class="study" href="led-round/1-widget-wall.html"><img src="shots/led-1-widget-wall.jpg" alt="A wall of black, white and red widget tiles" loading="lazy"><span class="study__row"><b>1 · Widget wall</b><span class="lbl">Used for the tile sections</span></span></a>
+      <a class="study" href="led-round/2-power-on.html"><img src="shots/led-2-power-on.jpg" alt="A matte shell with an ember rim light" loading="lazy"><span class="study__row"><b>2 · Power on</b></span></a>
+      <a class="study" href="led-round/3-led-arena.html"><img src="shots/led-3-led-arena.jpg" alt="A large LED hex board" loading="lazy"><span class="study__row"><b>3 · LED arena</b><span class="lbl">Used on the sample stream</span></span></a>
+      <a class="study" href="led-round/4-battlestation.html"><img src="shots/led-4-battlestation.jpg" alt="A monitor showing the stream and overlay" loading="lazy"><span class="study__row"><b>4 · Battlestation</b></span></a>
+      <a class="study" href="led-round/5-dune.html"><img src="shots/led-5-dune.jpg" alt="The first dotted dune study" loading="lazy"><span class="study__row"><b>5 · Dune</b><span class="lbl">Led to the Dune round</span></span></a>
+    </div>
+  </section>
+</main>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

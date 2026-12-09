@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashMax · Study 1 · Widget Wall</title>
+<link rel="stylesheet" href="../mb.css">
+<style>
+  body { background: var(--paper); color: var(--black); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 40px; }
+  .wm { display: flex; align-items: center; gap: 10px; font: 800 26px "Doto"; letter-spacing: .04em; }
+  nav { display: flex; align-items: center; gap: 10px; }
+  nav a { height: 46px; padding: 0 22px; border-radius: 999px; display: grid; place-items: center; background: var(--white); font-weight: 600; }
+  nav a.cta { background: var(--black); color: var(--white); }
+  .wall { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 118px; gap: 14px; padding: 8px 40px 40px; }
+  .t { border-radius: 30px; position: relative; overflow: hidden; }
+  .k { background: var(--black); color: var(--white); } .w { background: var(--white); } .r { background: var(--red); color: var(--white); }
+  .c { border-radius: 50%; }
+  .h { grid-column: span 7; grid-row: span 3; padding: 34px 38px; display: flex; flex-direction: column; justify-content: space-between; }
+  h1 { font: 800 92px/0.9 "Doto"; text-transform: uppercase; letter-spacing: -.01em; }
+  .swap { display: flex; height: 64px; border-radius: 999px; background: var(--white); color: var(--black); align-items: center; padding: 6px 6px 6px 26px; max-width: 560px; }
+  .swap span { color: var(--mid); font-size: 20px; } .swap input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; font: 600 20px "Geist"; }
+  .swap button { height: 100%; border: 0; border-radius: 999px; background: var(--red); color: var(--white); font: 700 17px "Geist"; padding: 0 28px; }
+  .board { grid-column: span 5; grid-row: span 2; padding: 10px; }
+  .avp { grid-column: span 2; grid-row: span 2; aspect-ratio: 1; display: grid; place-items: center; text-align: center; }
+  .avp b { display: block; font: 800 64px/1 "Doto"; } .lbl { font: 500 12px "Geist Mono"; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+  .top4 { grid-column: span 2; grid-row: span 2; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .top4 b { font: 800 58px/1 "Doto"; }
+  .dial { grid-column: span 1; grid-row: span 1; display: grid; place-items: center; }
+  .dist { grid-column: span 4; grid-row: span 1; padding: 16px 22px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; }
+  .dist div { display: grid; gap: 3px; justify-items: center; }
+  .dist i { width: 8px; height: 8px; border-radius: 50%; background: #c9ccd1; display: block; } .dist i.on { background: var(--black); } .dist div:nth-child(-n+4) i.on { background: var(--red); }
+  .chat { grid-column: span 3; grid-row: span 1; padding: 18px 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px; font: 500 14px "Geist Mono"; }
+  .chat b { color: var(--ember-hi); font-weight: 600; }
+  .first { grid-column: span 1; grid-row: span 1; display: grid; place-items: center; text-align: center; } .first b { font: 800 30px/1 "Doto"; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <a class="wm" href="#"><svg class="mark" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 19.5 20.5 4.5"/><path d="M3.5 5.5c5 0 10.5 3.6 17 13.5"/><circle cx="12.25" cy="11.85" r="2.8" fill="#e2232b" stroke="none"/></svg>NASHMAX</a>
+  <nav><a href="#">Watch</a><a href="#">Tutor</a><a href="#">Streamers</a><a class="cta" href="#">Sign in with Twitch</a></nav>
+</header>
+<main class="wall">
+  <section class="t k h">
+    <h1>Play strategy games like a pro</h1>
+    <form class="swap" onsubmit="return false"><span>nashmax.gg/</span><input value="yourchannel" aria-label="Twitch channel"><button>Watch</button></form>
+  </section>
+  <div class="t k board"><canvas id="led" aria-hidden="true"></canvas></div>
+  <div class="t r c avp"><div><b>3.40</b><span class="lbl">Avg placement</span></div></div>
+  <div class="t w top4"><span class="lbl">Top 4</span><b>70%</b></div>
+  <div class="t k c first"><div><b>22%</b><span class="lbl">1st</span></div></div>
+  <div class="t k chat"><span>hexcore: !avp</span><span><b>NashMax:</b> [4-2] AVP 3.40 | Top 4 70%</span></div>
+  <div class="t w dist" id="dist"></div>
+  <div class="t w c dial"><svg width="70" height="70" viewBox="0 0 70 70" id="dial"></svg></div>
+  <div class="t r chat" style="grid-column: span 3"><span>STAGE 4-2</span><span>SAMPLE GAME</span></div>
+</main>
+<script src="../../assets/led.js"></script>
+<script>
+  const g = NMLed.GAME[1];
+  NMLed.create(document.getElementById("led"), { units: g.units, pitch: 7.5 });
+  document.getElementById("dist").innerHTML = g.probs.map((p) => {
+    const n = Math.round(p / 3); let s = ""; for (let i = 8; i >= 1; i--) s += `<i class="${i <= n ? "on" : ""}"></i>`; return `<div>${s}</div>`; }).join("");
+  let d = ""; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 - Math.PI / 2, on = i < 24 * 0.7;
+    d += `<line x1="${35 + 26 * Math.cos(a)}" y1="${35 + 26 * Math.sin(a)}" x2="${35 + 32 * Math.cos(a)}" y2="${35 + 32 * Math.sin(a)}" stroke="${on ? "#e2232b" : "#c9ccd1"}" stroke-width="3" stroke-linecap="round"/>`; }
+  document.getElementById("dial").innerHTML = d;
+</script>
+</body>
+</html>

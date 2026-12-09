@@ -1,0 +1,47 @@
+# NashMax
+
+Play like a pro. NashMax reads a strategy game live and shows the placement odds on the stream:
+Teamfight Tactics first.
+
+The site is static HTML, CSS and JavaScript in [`docs/`](docs/), served by GitHub Pages with no
+build step.
+
+## Pages
+
+| Path | What it is |
+|---|---|
+| `/` | Home: the dune hero, the watch demo, the odds-versus-lessons rule, the tutor review, the streamer setup |
+| `/<channel>` | Watch any Twitch channel with the NashMax overlay on top. Swap `twitch.tv` for the NashMax address. `404.html` routes these to the watch page |
+| `/watch/?c=<channel>` | The same watch page, addressed directly |
+| `/streamers/` | Sign in with Twitch, mod the bot, add the OBS overlay |
+| `/overlay/?c=<channel>` | Transparent OBS browser source (330 × 300). It stays blank until the model sends a live reading; `&demo=1` plays sample odds |
+| `/explorations/` | The design studies behind the site |
+
+## Switching on the live parts
+
+Two values in [`docs/assets/config.js`](docs/assets/config.js) connect the site to the rest of NashMax:
+
+- `twitchClientId`: the Client ID of a Twitch application
+  (<https://dev.twitch.tv/console/apps>) with `<site>/streamers/` added as an OAuth redirect URL.
+  Until it is set, "Sign in with Twitch" explains that sign-in is off and points to the manual setup.
+- `apiBase`: the address of the NashMax bot server (`twitch_bot`). The watch page and the OBS
+  overlay read `<apiBase>/ws/overlay/<channel>` (the bot's `Keyframe` message), with
+  `/api/overlay/<channel>` as a polling fallback. The streamers page's "Add NashMax" button posts
+  to `<apiBase>/api/channels/<channel>/join` with the streamer's Twitch token; the bot server
+  needs that endpoint. Until `apiBase` is set, the watch page plays sample odds and labels them
+  as a preview.
+
+Riot's rules bind what the overlay shows: placement odds only, never what to play, and board
+links stay locked for three rounds.
+
+## Preview locally
+
+```bash
+cd docs && python3 -m http.server 8765
+# open http://localhost:8765/ and http://localhost:8765/watch/?c=<channel>
+```
+
+## Design
+
+[`DESIGN.md`](DESIGN.md) records the visual system; [`PRODUCT.md`](PRODUCT.md) records product
+facts and constraints.

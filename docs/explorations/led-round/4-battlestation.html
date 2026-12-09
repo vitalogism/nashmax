@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashMax · Study 4 · Battlestation</title>
+<link rel="stylesheet" href="../mb.css">
+<style>
+  body { background: #0c0c0d; color: var(--white); }
+  .hero { position: relative; height: 100vh; min-height: 760px; overflow: hidden; background: linear-gradient(#121214, #0a0a0b 62%, #161618 62.2%, #0e0e0f); }
+  header { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 24px 40px; }
+  .wm { display: flex; align-items: center; gap: 10px; font: 800 26px "Doto"; letter-spacing: .04em; }
+  nav { display: flex; align-items: center; gap: 34px; color: #c9c9cc; font-weight: 500; }
+  nav .cta { background: var(--white); color: var(--black); padding: 12px 20px; border-radius: 999px; font-weight: 600; }
+  h1 { position: relative; text-align: center; font: 800 64px/0.95 "Doto"; text-transform: uppercase; margin-top: 4px; }
+  .monitor { position: absolute; left: 50%; top: 178px; width: 940px; transform: translateX(-50%); }
+  .screen { aspect-ratio: 16 / 9; border-radius: 14px; background: #050506; padding: 12px; box-shadow: 0 0 0 1px #2a2a2e, 0 40px 80px rgb(0 0 0 / .7); }
+  .feed { position: relative; height: 100%; border-radius: 4px; overflow: hidden; background: radial-gradient(70% 70% at 40% 50%, #1a1a1d, #0b0b0c); }
+  .feed canvas { position: absolute; left: 0; top: 0; width: 74%; height: 100%; }
+  .rail { position: absolute; right: 16px; top: 16px; width: 200px; padding: 14px 16px; border-radius: 18px; background: rgb(12 12 13 / .9); box-shadow: inset 0 0 0 1px #2b2b30; }
+  .rail b { display: block; font: 800 56px/1 "Doto"; color: var(--ember); text-shadow: 0 0 18px rgb(255 79 31 / .55); margin: 6px 0 2px; }
+  .lbl { font: 500 10.5px "Geist Mono"; letter-spacing: .08em; text-transform: uppercase; color: #a3a3a8; } .rail .row { display: flex; justify-content: space-between; }
+  .rail .two { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; } .rail strong { display: block; font: 800 28px/1 "Doto"; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(transparent, rgb(0 0 0 / .7)); display: flex; align-items: center; gap: 12px; padding: 0 16px; font: 500 12px "Geist Mono"; color: #c9c9cc; }
+  .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  .stand { width: 120px; height: 46px; margin: 0 auto; background: linear-gradient(#1b1b1e, #111113); } .foot { width: 300px; height: 10px; margin: 0 auto; border-radius: 4px; background: #1b1b1e; }
+  .swap { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; width: 560px; height: 64px; border-radius: 16px; background: #18181b; align-items: center; padding: 6px 6px 6px 24px; box-shadow: inset 0 1px 0 #2e2e33, 0 16px 30px rgb(0 0 0 / .6); }
+  .swap span { color: var(--mid); font-size: 19px; } .swap input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; color: var(--white); font: 600 19px "Geist"; }
+  .swap button { height: 100%; border: 0; border-radius: 11px; background: var(--ember); color: #1a0702; font: 700 16px "Geist"; padding: 0 28px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <a class="wm" href="#"><svg class="mark" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 19.5 20.5 4.5"/><path d="M3.5 5.5c5 0 10.5 3.6 17 13.5"/><circle cx="12.25" cy="11.85" r="2.8" fill="#ff4f1f" stroke="none"/></svg>NASHMAX</a>
+    <nav><a href="#">Watch</a><a href="#">Tutor</a><a href="#">Streamers</a><a class="cta" href="#">Sign in with Twitch</a></nav>
+  </header>
+  <h1>Play strategy games like a pro</h1>
+  <div class="monitor">
+    <div class="screen"><div class="feed">
+      <canvas id="led" aria-hidden="true"></canvas>
+      <aside class="rail"><div class="row"><span class="lbl">Live spot</span><span class="lbl">4-2</span></div><b>3.40</b><span class="lbl">Avg placement</span>
+        <div class="two"><div><strong>70%</strong><span class="lbl">Top 4</span></div><div><strong>22%</strong><span class="lbl">1st</span></div></div></aside>
+      <div class="bar"><i></i>LIVE · sample stream</div>
+    </div></div>
+    <div class="stand"></div><div class="foot"></div>
+  </div>
+  <form class="swap" onsubmit="return false"><span>nashmax.gg/</span><input value="yourchannel" aria-label="Twitch channel"><button>Watch</button></form>
+</section>
+<script src="../../assets/led.js"></script>
+<script>NMLed.create(document.getElementById("led"), { units: NMLed.GAME[1].units, pitch: 7, pad: 0.6 });</script>
+</body>
+</html>

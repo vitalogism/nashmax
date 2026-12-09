@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NashMax · Dune 1 · Wallpaper</title>
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="dune.css">
+<style>
+  /* Faithful to the desk monitor: silver dunes in dots, layered, quiet. One ember ridge line. */
+  .hero { background: radial-gradient(70% 50% at 30% 40%, #17171a, var(--black) 70%); }
+  .lead { padding: 56px 40px 0; }
+  h1 { max-width: 1060px; }
+  .swap { margin-top: 36px; }
+  .read { position: absolute; right: 40px; top: 120px; display: grid; gap: 22px; text-align: right; }
+  .read .num { font-size: 64px; }
+  .read .big { font-size: 110px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas id="c" aria-hidden="true"></canvas><div class="grain"></div>
+  <header>
+    <a class="wm" href="#"><svg class="mark" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 19.5 20.5 4.5"/><path d="M3.5 5.5c5 0 10.5 3.6 17 13.5"/><circle cx="12.25" cy="11.85" r="2.8" fill="#ff4f1f" stroke="none"/></svg>NASHMAX</a>
+    <nav><a href="#">Watch</a><a href="#">Tutor</a><a href="#">Streamers</a><a class="cta" href="#">Sign in with Twitch</a></nav>
+  </header>
+  <div class="lead">
+    <h1>Play strategy games <em>like a pro</em></h1>
+    <form class="swap" onsubmit="return false"><span>nashmax.gg/</span><input value="yourchannel" aria-label="Twitch channel"><button class="ember">Watch</button></form>
+  </div>
+  <div class="read">
+    <div><div class="num big ember">3<span class="pt"></span>40</div><span class="lbl">Avg placement · stage 4-2 · sample</span></div>
+    <div><div class="num">70%</div><span class="lbl">Top 4</span></div>
+  </div>
+</section>
+<script src="../assets/dune.js"></script>
+<script>
+  const ember = [255, 92, 40], silver = [222, 222, 218];
+  Dune.run(document.getElementById("c"), (x, W, H, t) => {
+    Dune.terrain(x, W, H, t, {
+      horizon: 0.5, bottom: 1.1, ridges: 84, step: 3, amp: 0.2, lift: 0.55, speed: 0.06, dot: 1, grain: 0.6,
+      ground: (z) => `rgb(${10 + 8 * (1 - z) | 0},${10 + 8 * (1 - z) | 0},${11 + 9 * (1 - z) | 0})`,
+      crest: (u, z, l) => {
+        const hot = Math.max(0, 1 - Math.abs(z - 0.62) * 9) * (u < 0.55 ? 1 : 0.15);
+        const c = Dune.mix(silver, ember, hot);
+        return [c[0], c[1], c[2], (0.1 + 0.8 * Math.pow(z, 0.8)) * (0.25 + 0.75 * l) + hot * 0.5];
+      },
+    });
+  });
+</script>
+</body>
+</html>

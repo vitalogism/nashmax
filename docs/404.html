@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* nashmax.com/<channel>: any single path segment that looks like a Twitch name opens the watch page. */
+(function () {
+  var s = location.pathname.split("/").filter(Boolean), gh = /\.github\.io$/.test(location.hostname);
+  window.NM_ROOT = "/" + (gh && s.length ? s[0] + "/" : "");
+  var rest = gh ? s.slice(1) : s;
+  if (rest.length === 1 && /^[A-Za-z0-9_]{3,25}$/.test(rest[0])) {
+    var q = location.search ? "&" + location.search.slice(1) : "";
+    location.replace(window.NM_ROOT + "watch/?c=" + encodeURIComponent(rest[0].toLowerCase()) + q);
+    document.documentElement.className = "routing";
+  }
+  if (location.protocol !== "file:") document.write('<base href="' + location.origin + window.NM_ROOT + '">');
+})();
+</script>
+<title>Not found · NashMax</title>
+<meta name="theme-color" content="#140c2e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .routing body { visibility: hidden; }
+  .lost { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; display: grid; align-content: center;
+    background: linear-gradient(#2b1c66, #1a1042 52%, #120a2c); }
+  .lost canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .lost .logo { position: absolute; top: 28px; left: var(--gutter); }
+  .lost__in { display: grid; gap: 34px; justify-items: start; padding-bottom: 18vh; }
+  .lost .display { font-size: clamp(56px, 9vw, 136px); }
+  .lost .display em { display: block; }
+  .home { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px; border-radius: var(--r-pill); background: var(--ink); color: var(--black); font-weight: 650; }
+  .home:hover { background: #fff; }
+</style>
+</head>
+<body>
+<main class="lost">
+  <canvas data-dunes aria-hidden="true"></canvas>
+  <a class="logo" href="./" aria-label="NashMax home"><svg viewBox="0 0 410 70" style="height:18px;width:auto;aspect-ratio:410/70" aria-hidden="true"><use href="assets/brand/sprite.svg#wordmark"/></svg></a>
+  <div class="wrap lost__in">
+    <h1 class="display">Nothing on <em>this hex</em></h1>
+    <a class="home" href="./">Back to NashMax<svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg></a>
+  </div>
+</main>
+<script src="assets/sample.js"></script>
+<script src="assets/dune.js"></script>
+<script>
+  if (document.documentElement.className !== "routing") {
+    Dune.run(document.querySelector("[data-dunes]"), function (x, W, H, t) {
+      Dune.terrain(x, W, H, t, { horizon: 0.6, bottom: 1.1, ridges: 60, step: 3, amp: 0.14, lift: 0.3, speed: 0.05, dot: 1.05, grain: 0.4,
+        probs: NM_SAMPLE[0].probs, ground: Dune.arcade.ground, crest: Dune.arcade.crest });
+    });
+  }
+</script>
+</body>
+</html>
