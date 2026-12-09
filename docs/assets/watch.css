@@ -10,12 +10,12 @@
 .wbar__link:hover { color: var(--ink); }
 .wbar__link .ico { width: 17px; height: 17px; }
 .wbar .signin { height: 40px; font-size: 14.5px; }
-.wbar__link[hidden] + .signin { margin-left: auto; }
+.wbar__link[hidden] + .signin, .swap[hidden] + .wbar__link[hidden] + .signin { margin-left: auto; }
 
 .watch { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 0 20px 14px; height: calc(100svh - 68px); }
 .watch__stage { position: relative; min-height: 0; border-radius: 20px; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px var(--hair); }
 .watch__player, .watch__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.watch__nmo { position: absolute; right: 18px; top: 18px; z-index: 2; transform-origin: top right; transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.watch__nmo { position: absolute; right: 14px; top: 14px; z-index: 2; transform-origin: top right; transition: opacity .35s var(--ease), transform .35s var(--ease); }
 .watch__nmo.is-hidden { opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none; }
 .watch__tools { display: flex; gap: 8px; margin-left: auto; }
 .tool { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px 0 10px; border: 0; border-radius: var(--r-pill); background: var(--shell-2); color: var(--ink); font-size: 13.5px; font-weight: 550; box-shadow: inset 0 0 0 1px var(--hair); }
@@ -30,11 +30,10 @@
 .watch__state i[data-s="live"] { background: var(--red); box-shadow: 0 0 10px var(--red); animation: blink 2.4s infinite; }
 .watch__state i[data-s="sample"] { background: var(--ember-hi); }
 .watch__state i[data-s="offline"] { background: var(--bad); }
-.watch__rule { display: inline-flex; align-items: center; gap: 8px; }
 
 /* full screen keeps the overlay with the stream */
 .watch__stage:fullscreen { border-radius: 0; }
-.watch__stage:fullscreen .watch__nmo { right: 28px; top: 28px; transform: scale(1.15); }
+.watch__stage:fullscreen .watch__nmo { right: 24px; top: 24px; transform: scale(1.2); }
 
 /* the empty state */
 .pick { position: relative; min-height: calc(100svh - 68px); overflow: hidden; isolation: isolate; background: linear-gradient(#2b1c66, #1a1042 52%, #120a2c); }
@@ -45,7 +44,6 @@
 
 @media (max-width: 1100px) {
   .watch { grid-template-columns: minmax(0, 1fr) 300px; }
-  .watch__nmo { transform: scale(.82); }
   .wbar__link span { display: none; }
 }
 @media (max-width: 880px) {

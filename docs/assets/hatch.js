@@ -81,9 +81,11 @@
       ctx.stroke();
     }
 
+    var visible = true;
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(el);
     function loop(now) {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / o.fps) return;
+      if (!visible || document.hidden || now - last < 1000 / o.fps) return;
       last = now; paint();
     }
 

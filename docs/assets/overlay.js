@@ -16,8 +16,11 @@
     offline: "Model offline",
   };
 
-  function mount(el) {
+  /* opts.compact: the small readout used over a live stream and in OBS */
+  function mount(el, opts) {
+    var compact = !!(opts && opts.compact), rows = compact ? 5 : 8;
     el.classList.add("nmo");
+    if (compact) el.classList.add("nmo--compact");
     el.innerHTML =
       '<div class="nmo__top"><span class="nmo__state lbl"><i></i><b data-k="state">Connecting</b></span><span class="lbl" data-k="stage">Stage –</span></div>' +
       '<div class="nmo__avp"><span class="dotnum lit" data-k="avp">–</span><span class="nmo__delta" data-k="delta"></span></div>' +
@@ -25,11 +28,11 @@
       '<div class="nmo__odds"><div><span class="dotnum" data-k="top4">–</span><span class="lbl">Top 4</span></div>' +
       '<div><span class="dotnum" data-k="first">–</span><span class="lbl">1st</span></div></div>' +
       '<div class="nmo__dist" data-k="dist" aria-hidden="true"></div>' +
-      '<div class="nmo__foot"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="' + NM.ROOT + 'assets/brand/sprite.svg#wordmark"/></svg><span class="lbl">Odds only</span></div>';
+      '<div class="nmo__foot"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="' + NM.ROOT + 'assets/brand/sprite.svg#wordmark"/></svg></div>';
     var dist = el.querySelector('[data-k="dist"]'), cols = "";
     for (var i = 0; i < 8; i++) {
       var dots = "";
-      for (var j = 0; j < 8; j++) dots += "<i></i>";
+      for (var j = 0; j < rows; j++) dots += "<i></i>";
       cols += '<div class="nmo__col">' + dots + "<b>" + (i + 1) + "</b></div>";
     }
     dist.innerHTML = cols;
@@ -55,8 +58,8 @@
         }
         var max = Math.max.apply(null, f.probs.concat([1]));
         Array.prototype.forEach.call(dist.children, function (col, i) {
-          var n = Math.max(f.probs[i] > 0 ? 1 : 0, Math.round((f.probs[i] / max) * 8));
-          Array.prototype.forEach.call(col.querySelectorAll("i"), function (dot, j) { dot.classList.toggle("on", 7 - j < n); });
+          var n = Math.max(f.probs[i] > 0 ? 1 : 0, Math.round((f.probs[i] / max) * rows));
+          Array.prototype.forEach.call(col.querySelectorAll("i"), function (dot, j) { dot.classList.toggle("on", rows - 1 - j < n); });
         });
         el.setAttribute("aria-label", "Stage " + f.stage + ". Average placement " + f.avp.toFixed(2) + ". Top 4 " + Math.round(f.top4) + " percent. First " + Math.round(f.first) + " percent.");
       },

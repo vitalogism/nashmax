@@ -11,14 +11,12 @@
 
   if (!channel) {
     empty.hidden = false;
+    document.querySelector(".wbar .swap").hidden = true;      // one channel box on the page, not two
     var cv = document.querySelector("[data-dunes]");
-    Dune.run(cv, function (x, W, H, t) {
-      var tall = H > W * 1.1;
-      Dune.terrain(x, W, H, t, {
-        horizon: tall ? 0.58 : 0.52, bottom: 1.1, ridges: tall ? 56 : 76, step: 3, amp: 0.18, lift: 0.55, speed: 0.42, swell: 0.16, dot: 1.05, grain: 0.5,
-        probs: NM_SAMPLE[1].probs, ground: Dune.arcade.ground, crest: Dune.arcade.crest,
-      });
-    });
+    Dune.field(cv, {
+      preset: "arcade", horizon: 0.52, bottom: 1.1, ridges: 66, step: 3, amp: 0.18, lift: 0.55, speed: 0.42, swell: 0.16,
+      dot: 1.05, grain: 0.4, probs: NM_SAMPLE[1].probs, tall: { horizon: 0.58, ridges: 52 },
+    }, 30);
     var first = empty.querySelector("input");
     if (first && !matchMedia("(hover: none)").matches) first.focus();
     return;
@@ -57,7 +55,7 @@
 
   // overlay + status line
   var nmoEl = document.querySelector("[data-nmo]");
-  var nmo = NMOverlay.mount(nmoEl);
+  var nmo = NMOverlay.mount(nmoEl, { compact: true });
   var dot = document.querySelector("[data-status-dot]"), status = document.querySelector("[data-status]");
   var LINES = {
     sample: "Preview odds from a sample game, not this stream",

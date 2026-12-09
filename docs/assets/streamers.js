@@ -7,16 +7,11 @@
   var authErr = $("[data-auth-err]");
 
   // the preview shows the real overlay with one sample frame
-  var pv = NMOverlay.mount($("[data-preview-nmo]"));
+  var pv = NMOverlay.mount($("[data-preview-nmo]"), { compact: true });
   pv.state("sample"); pv.render(NM_SAMPLE[1]);
 
   $("[data-signin-btn]").addEventListener("click", function () {
-    if (!CFG.twitchClientId) {
-      authErr.textContent = "Twitch sign-in isn’t switched on for this site yet. Steps 2 to 5 work without it.";
-      authErr.hidden = false;
-      input.focus();
-      return;
-    }
+    if (!CFG.twitchClientId) { input.focus(); input.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     NM.auth.start();
   });
   $("[data-signout]").addEventListener("click", function () { NM.auth.signOut(); showUser(null); });

@@ -136,18 +136,26 @@
       }
       ctx.globalAlpha = 1;
       if (o.glow && lit.length) {
+        // glow from a pre-rendered soft sprite per colour: no per-frame blur filter
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
-        ctx.filter = "blur(" + (o.pitch * 0.9).toFixed(1) + "px)";
-        ctx.globalAlpha = 0.55;
-        for (var q = 0; q < lit.length; q++) {
-          ctx.fillStyle = lit[q][1];
-          ctx.beginPath();
-          ctx.arc(lit[q][0].x, lit[q][0].y, rad * 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.globalAlpha = 0.5;
+        var gs = o.pitch * 3.2;
+        for (var q = 0; q < lit.length; q++) ctx.drawImage(sprite(lit[q][1], gs), lit[q][0].x - gs / 2, lit[q][0].y - gs / 2, gs, gs);
         ctx.restore();
       }
+    }
+
+    var sprites = {};
+    function sprite(col, size) {
+      var key = col + size;
+      if (sprites[key]) return sprites[key];
+      var c = document.createElement("canvas"), px = Math.ceil(size * dpr);
+      c.width = c.height = px;
+      var g = c.getContext("2d"), grd = g.createRadialGradient(px / 2, px / 2, 0, px / 2, px / 2, px / 2);
+      grd.addColorStop(0, col); grd.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grd; g.fillRect(0, 0, px, px);
+      return (sprites[key] = c);
     }
 
     function animate(now) {
@@ -171,7 +179,7 @@
     layout();
     paint(1);
 
-    var ro = new ResizeObserver(function () { readPalette(); layout(); paint(1); });
+    var ro = new ResizeObserver(function () { sprites = {}; readPalette(); layout(); paint(1); });
     ro.observe(canvas);
 
     return { set: set, repaint: function () { readPalette(); paint(1); } };

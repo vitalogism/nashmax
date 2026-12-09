@@ -14,7 +14,7 @@ build step.
 | `/<channel>` | Watch any Twitch channel with the NashMax overlay on top. Swap `twitch.tv` for the NashMax address. `404.html` routes these to the watch page |
 | `/watch/?c=<channel>` | The same watch page, addressed directly |
 | `/streamers/` | Sign in with Twitch, mod the bot, add the OBS overlay |
-| `/overlay/?c=<channel>` | Transparent OBS browser source (330 × 300). It stays blank until the model sends a live reading; `&demo=1` plays sample odds |
+| `/overlay/?c=<channel>` | Transparent OBS browser source (240 × 280). It stays blank until the model sends a live reading; `&demo=1` plays sample odds |
 | `/explorations/` | The design studies behind the site |
 
 ## Switching on the live parts

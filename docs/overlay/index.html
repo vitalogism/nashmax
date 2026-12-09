@@ -11,7 +11,7 @@
 <style>
   /* OBS browser source: transparent until the first live reading arrives. */
   html, body { background: transparent !important; min-height: 0; }
-  body { padding: 12px; overflow: hidden; }
+  body { padding: 10px; overflow: hidden; }
   .nmo { opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
   .nmo.is-on { opacity: 1; transform: none; }
 </style>
@@ -29,7 +29,7 @@
     var api = (p.get("api") || NM.CFG.apiBase || "").trim();
     var demo = p.get("demo") === "1";
     var el = document.querySelector("[data-nmo]");
-    var nmo = NMOverlay.mount(el);
+    var nmo = NMOverlay.mount(el, { compact: true });
     // Stay transparent without a channel, and without a model address unless ?demo=1:
     // sample odds must never appear on a real stream as if they were its own.
     if (!demo && (!channel || !api)) return;
