@@ -18,8 +18,8 @@
 
 /* ---------- NashMax Capture: the desktop app on a coin-yellow marquee ----------
    An angled yellow band on the night ground; the real app windows tilt out of its top edge. */
-.cap { position: relative; isolation: isolate; overflow-x: clip; padding-block: clamp(150px, 16vw, 228px) clamp(84px, 9vw, 128px); --cap-ink: var(--paper-ink); }
-.cap__band { position: absolute; inset: clamp(56px, 6vw, 88px) 0 clamp(28px, 3vw, 44px); z-index: -1; background: var(--yellow);
+.cap { position: relative; isolation: isolate; overflow-x: clip; padding-block: clamp(170px, 18vw, 250px) clamp(84px, 9vw, 128px); --cap-ink: var(--paper-ink); }
+.cap__band { position: absolute; inset: clamp(132px, 13.5vw, 196px) 0 clamp(28px, 3vw, 44px); z-index: -1; background: var(--yellow);
   clip-path: polygon(0 clamp(56px, 7vw, 110px), 100% 0, 100% calc(100% - clamp(40px, 5vw, 76px)), 0 100%); }
 /* a faint dot screen over the marquee, the same dots the readouts are made of */
 .cap__band::after { content: ""; position: absolute; inset: 0; opacity: .09;
@@ -53,14 +53,14 @@
 .cap__note { margin-top: 16px; color: rgb(29 20 70 / .78); }
 
 /* the windows: two app frames in perspective, the review behind, the live capture in front */
-.cap__shots { position: relative; margin: calc(-1 * clamp(110px, 12vw, 170px)) 0 0; perspective: 2200px; perspective-origin: 30% 40%; }
+.cap__shots { position: relative; margin: 0; perspective: 2200px; perspective-origin: 30% 40%; }
 .cap__stage { position: relative; aspect-ratio: 980 / 700; width: 92%; margin-left: auto; margin-right: 2%; transform-style: preserve-3d;
   transform: rotateX(9deg) rotateY(-19deg) rotateZ(4deg); }
 .cap__win { position: absolute; width: 100%; border-radius: 14px; overflow: hidden; background: var(--black);
   box-shadow: 0 0 0 1px rgb(200 185 255 / .2), 0 40px 80px -24px rgb(10 4 30 / .75), 0 18px 34px -18px rgb(10 4 30 / .6);
   transition: transform .9s var(--ease), opacity .9s var(--ease); }
 .cap__win img { width: 100%; height: auto; }
-.cap__win--back { top: 0; left: 0; transform: translate3d(-14%, -30%, -120px); }
+.cap__win--back { top: 0; left: 0; transform: translate3d(-14%, -22%, -120px); }
 .cap__win--front { top: 0; left: 0; transform: translate3d(4%, 0, 0); box-shadow: 0 0 0 1px rgb(200 185 255 / .24), 0 0 0 7px rgb(29 20 70 / .9), 0 50px 90px -26px rgb(10 4 30 / .8), 0 22px 40px -20px rgb(10 4 30 / .65); }
 .cap__bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; background: #100a26; border-bottom: 1px solid var(--hair); }
 .cap__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(200 185 255 / .22); }
@@ -70,10 +70,10 @@
 
 /* the windows slide up out of the marquee once it scrolls in (home.js adds .is-pre, then .is-in) */
 .cap.is-pre:not(.is-in) .cap__win--front { transform: translate3d(4%, 14%, 0); opacity: 0; }
-.cap.is-pre:not(.is-in) .cap__win--back { transform: translate3d(-14%, -12%, -120px); opacity: 0; }
+.cap.is-pre:not(.is-in) .cap__win--back { transform: translate3d(-14%, -8%, -120px); opacity: 0; }
 .cap.is-in .cap__win--back { transition-delay: .12s; }
 @media (hover: hover) {
-  .cap__shots:hover .cap__win--back { transform: translate3d(-17%, -34%, -120px); }
+  .cap__shots:hover .cap__win--back { transform: translate3d(-17%, -25%, -120px); }
   .cap__shots:hover .cap__win--front { transform: translate3d(5%, -2%, 30px); }
 }
 
