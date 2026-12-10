@@ -12,7 +12,7 @@ function size(w, h, d) {
 function draw(now) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  self.Dune.drawField(ctx, W, H, reduced ? 0 : (now - start) / 1000, opts);
+  self.Dune.drawField(ctx, W, H, reduced ? 0 : (now - start) / 1000, opts, now);
 }
 
 var raf = self.requestAnimationFrame ? self.requestAnimationFrame.bind(self) : function (f) { return setTimeout(function () { f(performance.now()); }, 1000 / fps); };
@@ -27,7 +27,7 @@ function loop(now) {
 self.onmessage = function (e) {
   var m = e.data;
   if (m.type === "init") {
-    canvas = m.canvas; ctx = canvas.getContext("2d"); opts = m.opts; fps = m.fps; reduced = m.reduced;
+    canvas = m.canvas; ctx = canvas.getContext("2d"); opts = m.opts; fps = m.fps; reduced = m.reduced; opts.reduced = reduced;
     start = performance.now();
     size(m.W, m.H, m.dpr); draw(performance.now());
     if (!reduced) timer = raf(loop);
@@ -35,5 +35,9 @@ self.onmessage = function (e) {
     size(m.W, m.H, m.dpr); draw(performance.now());
   } else if (m.type === "run") {
     on = m.on;
+  } else if (m.type === "opts" && canvas) {
+    // a new placement distribution: the loop eases toward it; with reduced motion, redraw once
+    self.Dune.retarget(opts, m.patch, performance.now());
+    if (reduced) draw(performance.now());
   }
 };

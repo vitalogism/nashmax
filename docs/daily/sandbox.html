@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>window.NM_ROOT=new URL("../",location.href).href;</script>
+<title>Set 19 Board Sandbox · NashMax</title>
+<meta name="description" content="Drag Set 19 champions across a full TFT arena and its nine-slot bench, toggle 1★/2★/3★ stars, swap items and set your level and XP.">
+<meta name="theme-color" content="#140c2e">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preload" href="../assets/fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/daily.css">
+<link rel="stylesheet" href="../assets/tft-stitch.css">
+<style>
+.sbx { display: grid; gap: 16px; }
+.sbx__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 18px; padding-top: clamp(16px, 2.8vw, 28px); }
+.sbx__title { margin: 0; font-family: var(--dot); font-variation-settings: "ROND" 100; font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 3.6vw, 42px); line-height: 1; }
+.sbx__sub { color: var(--ink-2); font-size: 14.5px; margin: 4px 0 0; }
+.sbx__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.sbx__presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.sbx__pill { height: 34px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: var(--shell-2); color: var(--ink-2); font: 600 12px/1 var(--mono); letter-spacing: .04em; cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair-2); transition: background-color .15s, color .15s, box-shadow .15s; }
+.sbx__pill:hover { color: var(--ink); background: var(--shell-3); }
+.sbx__pill[aria-pressed="true"] { background: var(--yellow); color: #241600; box-shadow: 0 0 16px rgb(255 210 63 / .35); }
+.sbx__grid { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 980px) { .sbx__grid { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } }
+.sbx__stage { display: grid; gap: 10px; min-width: 0; }
+@media (orientation: landscape) and (max-height: 520px) { .sbx__stage .tft { width: 100%; max-width: max(360px, calc((100svh - 142px) / .6214)); margin-inline: auto; } }
+.sbx__gold-add { height: max(22px, 2.9cqw); padding: 0 7px; border: 0; border-radius: 3px; background: #15233a; box-shadow: inset 0 0 0 1px #3d5476; color: #f8dc8c; font: 700 max(10px, 1.2cqw)/1 var(--mono); cursor: pointer; }
+.sbx__gold-add:hover { background: #1f3252; }
+.sbx__msg { min-height: 1.4em; }
+.sbx__panel { border-radius: var(--r-tile); padding: 14px; background: var(--shell); box-shadow: inset 0 0 0 1px var(--hair), 0 26px 56px -28px rgb(5 0 20 / .85); display: grid; gap: 12px; }
+.sbx__hint { font: 500 12.5px/1.4 var(--sans); color: var(--ink-3); }
+.sbx__unit-card { display: grid; gap: 12px; }
+.sbx__sel-head { display: flex; align-items: center; gap: 12px; }
+.sbx__portrait { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex: none; background: var(--screen); box-shadow: 0 0 0 2px var(--c1); }
+.sbx__portrait[data-cost="2"] { box-shadow: 0 0 0 2px var(--c2); }
+.sbx__portrait[data-cost="3"] { box-shadow: 0 0 0 2px var(--c3); }
+.sbx__portrait[data-cost="4"] { box-shadow: 0 0 0 2px var(--c4); }
+.sbx__portrait[data-cost="5"] { box-shadow: 0 0 0 2px var(--c5); }
+.sbx__portrait[data-cost="7"] { box-shadow: 0 0 0 2px var(--c7); }
+.sbx__portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sbx__sel-name { font-weight: 650; font-size: 17px; line-height: 1.2; }
+.sbx__sel-meta { font: 600 11px/1.3 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-top: 2px; }
+.sbx__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sbx__stars { display: inline-flex; gap: 6px; }
+.sbx__star-btn { min-width: 44px; height: 36px; border: 0; border-radius: 10px; background: var(--screen); color: var(--ink-2); font: 700 13px/1 var(--mono); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair-2); }
+.sbx__star-btn[aria-pressed="true"] { background: var(--yellow); color: #241600; box-shadow: 0 0 14px rgb(255 210 63 / .4); }
+.sbx__rm { height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: rgb(255 61 139 / .16); color: #ff8ab6; font: 600 12px/1 var(--mono); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(255 61 139 / .38); }
+.sbx__rm:hover { background: rgb(255 61 139 / .28); color: #fff; }
+.sbx__eq { display: flex; gap: 8px; align-items: center; }
+.sbx__eq-slot { position: relative; width: 42px; height: 42px; border-radius: 10px; border: 1px dashed var(--hair-2); background: var(--screen); display: grid; place-items: center; padding: 0; cursor: pointer; overflow: hidden; }
+.sbx__eq-slot.is-filled { border-style: solid; border-color: var(--cyan); }
+.sbx__eq-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sbx__eq-slot .sbx__x { position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: rgb(12 8 28 / .88); color: #fff; font: 700 10px/14px var(--mono); text-align: center; }
+.sbx__tabs { display: flex; gap: 6px; }
+.sbx__search { width: 100%; height: 38px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--hair-2); background: var(--screen); color: var(--ink); font: 500 14px var(--sans); }
+.sbx__search:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sbx__costs { display: flex; flex-wrap: wrap; gap: 4px; }
+.sbx__cost-btn { min-width: 34px; height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--screen); color: var(--ink-3); font: 600 11px/1 var(--mono); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
+.sbx__cost-btn[aria-pressed="true"] { background: var(--cyan); color: #071722; }
+.sbx__picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; max-height: 268px; overflow-y: auto; padding: 2px; align-content: start; }
+.sbx__pick { display: grid; justify-items: center; align-content: center; gap: 4px; padding: 6px 3px; border: 0; border-radius: 10px; background: var(--screen); color: var(--ink-2); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
+.sbx__pick:hover { background: var(--shell-3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--cyan); }
+.sbx__pick img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; display: block; }
+.sbx__pick[data-cost="1"] img { box-shadow: 0 0 0 1.5px var(--c1); }
+.sbx__pick[data-cost="2"] img { box-shadow: 0 0 0 1.5px var(--c2); }
+.sbx__pick[data-cost="3"] img { box-shadow: 0 0 0 1.5px var(--c3); }
+.sbx__pick[data-cost="4"] img { box-shadow: 0 0 0 1.5px var(--c4); }
+.sbx__pick[data-cost="5"] img { box-shadow: 0 0 0 1.5px var(--c5); }
+.sbx__pick[data-cost="7"] img { box-shadow: 0 0 0 1.5px var(--c7); }
+.sbx__pick span { font: 500 10px/1.25 var(--sans); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) {
+  .sbx__panel { padding: 11px; border-radius: 22px; }
+  .sbx__stage .tft { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+  .sbx__stage > .sbx__hint { padding-inline: 2px; }
+  .sbx__pill { height: 32px; padding: 0 10px; font-size: 11px; }
+}
+</style>
+</head>
+<body class="is-daily">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sr" aria-hidden="true" focusable="false">
+  <symbol id="wordmark" fill="currentColor" viewBox="0 0 410 70"><circle cx="5" cy="5" r="3.7"/><circle cx="45" cy="5" r="3.7"/><circle cx="5" cy="15" r="3.7"/><circle cx="45" cy="15" r="3.7"/><circle cx="5" cy="25" r="3.7"/><circle cx="15" cy="25" r="3.7"/><circle cx="45" cy="25" r="3.7"/><circle cx="5" cy="35" r="3.7"/><circle cx="25" cy="35" r="3.7"/><circle cx="45" cy="35" r="3.7"/><circle cx="5" cy="45" r="3.7"/><circle cx="35" cy="45" r="3.7"/><circle cx="45" cy="45" r="3.7"/><circle cx="5" cy="55" r="3.7"/><circle cx="45" cy="55" r="3.7"/><circle cx="5" cy="65" r="3.7"/><circle cx="45" cy="65" r="3.7"/><circle cx="75" cy="5" r="3.7"/><circle cx="85" cy="5" r="3.7"/><circle cx="95" cy="5" r="3.7"/><circle cx="65" cy="15" r="3.7"/><circle cx="105" cy="15" r="3.7"/><circle cx="65" cy="25" r="3.7"/><circle cx="105" cy="25" r="3.7"/><circle cx="65" cy="35" r="3.7"/><circle cx="75" cy="35" r="3.7"/><circle cx="85" cy="35" r="3.7"/><circle cx="95" cy="35" r="3.7"/><circle cx="105" cy="35" r="3.7"/><circle cx="65" cy="45" r="3.7"/><circle cx="105" cy="45" r="3.7"/><circle cx="65" cy="55" r="3.7"/><circle cx="105" cy="55" r="3.7"/><circle cx="65" cy="65" r="3.7"/><circle cx="105" cy="65" r="3.7"/><circle cx="135" cy="5" r="3.7"/><circle cx="145" cy="5" r="3.7"/><circle cx="155" cy="5" r="3.7"/><circle cx="125" cy="15" r="3.7"/><circle cx="165" cy="15" r="3.7"/><circle cx="125" cy="25" r="3.7"/><circle cx="135" cy="35" r="3.7"/><circle cx="145" cy="35" r="3.7"/><circle cx="155" cy="35" r="3.7"/><circle cx="165" cy="45" r="3.7"/><circle cx="125" cy="55" r="3.7"/><circle cx="165" cy="55" r="3.7"/><circle cx="135" cy="65" r="3.7"/><circle cx="145" cy="65" r="3.7"/><circle cx="155" cy="65" r="3.7"/><circle cx="185" cy="5" r="3.7"/><circle cx="225" cy="5" r="3.7"/><circle cx="185" cy="15" r="3.7"/><circle cx="225" cy="15" r="3.7"/><circle cx="185" cy="25" r="3.7"/><circle cx="225" cy="25" r="3.7"/><circle cx="185" cy="35" r="3.7"/><circle cx="195" cy="35" r="3.7"/><circle cx="205" cy="35" r="3.7"/><circle cx="215" cy="35" r="3.7"/><circle cx="225" cy="35" r="3.7"/><circle cx="185" cy="45" r="3.7"/><circle cx="225" cy="45" r="3.7"/><circle cx="185" cy="55" r="3.7"/><circle cx="225" cy="55" r="3.7"/><circle cx="185" cy="65" r="3.7"/><circle cx="225" cy="65" r="3.7"/><circle cx="245" cy="5" r="3.7"/><circle cx="285" cy="5" r="3.7"/><circle cx="245" cy="15" r="3.7"/><circle cx="255" cy="15" r="3.7"/><circle cx="275" cy="15" r="3.7"/><circle cx="285" cy="15" r="3.7"/><circle cx="245" cy="25" r="3.7"/><circle cx="265" cy="25" r="3.7"/><circle cx="285" cy="25" r="3.7"/><circle cx="245" cy="35" r="3.7"/><circle cx="265" cy="35" r="3.7"/><circle cx="285" cy="35" r="3.7"/><circle cx="245" cy="45" r="3.7"/><circle cx="285" cy="45" r="3.7"/><circle cx="245" cy="55" r="3.7"/><circle cx="285" cy="55" r="3.7"/><circle cx="245" cy="65" r="3.7"/><circle cx="285" cy="65" r="3.7"/><circle cx="315" cy="5" r="3.7"/><circle cx="325" cy="5" r="3.7"/><circle cx="335" cy="5" r="3.7"/><circle cx="305" cy="15" r="3.7"/><circle cx="345" cy="15" r="3.7"/><circle cx="305" cy="25" r="3.7"/><circle cx="345" cy="25" r="3.7"/><circle cx="305" cy="35" r="3.7"/><circle cx="315" cy="35" r="3.7"/><circle cx="325" cy="35" r="3.7"/><circle cx="335" cy="35" r="3.7"/><circle cx="345" cy="35" r="3.7"/><circle cx="305" cy="45" r="3.7"/><circle cx="345" cy="45" r="3.7"/><circle cx="305" cy="55" r="3.7"/><circle cx="345" cy="55" r="3.7"/><circle cx="305" cy="65" r="3.7"/><circle cx="345" cy="65" r="3.7"/><circle cx="365" cy="5" r="3.7"/><circle cx="405" cy="5" r="3.7"/><circle cx="365" cy="15" r="3.7"/><circle cx="405" cy="15" r="3.7"/><circle cx="375" cy="25" r="3.7"/><circle cx="395" cy="25" r="3.7"/><circle cx="385" cy="35" r="3.7" class="lit" fill="var(--nashmax-lit, currentColor)"/><circle cx="375" cy="45" r="3.7"/><circle cx="395" cy="45" r="3.7"/><circle cx="365" cy="55" r="3.7"/><circle cx="405" cy="55" r="3.7"/><circle cx="365" cy="65" r="3.7"/><circle cx="405" cy="65" r="3.7"/></symbol>
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M2.149 0 .537 4.119v16.836h5.731V24h3.224l3.045-3.045h4.657l6.269-6.269V0H2.149zm19.164 13.612-3.582 3.582H12l-3.045 3.045v-3.045H4.119V2.149h17.194v11.463zM17.731 6.269v6.262h-2.149V6.269h2.149zm-5.731 0v6.262H9.851V6.269H12z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/></g></symbol>
+</svg>
+
+<header class="top is-solid" data-top data-solid>
+  <div class="wrap top__bar">
+    <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="#wordmark"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../daily/" aria-current="page">Daily 5</a>
+      <a href="../#tutor">Tutor</a>
+      <a href="../solvers/">Solvers</a>
+      <a href="../twitch/">Twitch</a>
+    </nav>
+    <div class="top__acct" data-account-slot></div>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu__sheet">
+        <a href="../daily/">Daily 5</a>
+        <a href="../#tutor">Tutor</a>
+        <a href="../solvers/">Solvers</a>
+        <a href="../twitch/">Twitch</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main" class="dly">
+  <section class="game">
+    <div class="wrap sbx">
+      <div class="sbx__head">
+        <div>
+          <h1 class="sbx__title">Set 19 Board Sandbox</h1>
+          <p class="sbx__sub">Tap a champion to inspect it; drag it to any hex or bench tile (or select it, then tap an empty one) to move it. Double-tap cycles 1★/2★/3★. Buy from the shop (three copies combine), sell for Set 19 gold, Buy XP and Reroll like in game.</p>
+        </div>
+        <a class="lnk" href="./">← Back to Daily 5</a>
+      </div>
+
+      <div class="sbx__bar">
+        <div class="sbx__presets" data-presets role="group" aria-label="Preset boards"></div>
+        <div class="bmode" role="group" aria-label="HP bar side">
+          <button type="button" class="bmode__btn" data-side="own" aria-pressed="true">Own HP</button>
+          <button type="button" class="bmode__btn" data-side="enemy" aria-pressed="false">Enemy HP</button>
+        </div>
+      </div>
+
+      <div class="sbx__grid">
+        <section class="sbx__stage" aria-label="Interactive TFT arena">
+          <div class="tft" data-tft>
+            <div class="tft__view">
+              <div class="tft__arena is-stitch"><div data-sandbox-board></div></div>
+              <div class="tft__hud" data-hud></div>
+            </div>
+            <div class="tft__bar" data-bar></div>
+          </div>
+          <p class="sbx__hint sbx__msg" data-status role="status">Full Set 19 arena · 28 hexes and 9 bench tiles · Buy XP is 4 gold for 4 XP, Reroll 2 gold</p>
+        </section>
+
+        <aside class="sbx__panel" aria-label="Unit editor">
+          <div class="sbx__unit-card" data-inspector></div>
+
+          <div class="sbx__tabs">
+            <div class="bmode" role="group" aria-label="Palette mode">
+              <button type="button" class="bmode__btn" data-tab="champs" aria-pressed="true">Champions (94)</button>
+              <button type="button" class="bmode__btn" data-tab="items" aria-pressed="false">Items</button>
+            </div>
+          </div>
+
+          <input type="search" class="sbx__search" data-search placeholder="Filter champions or items…" aria-label="Filter palette">
+          <div class="sbx__costs" data-costs></div>
+          <div class="sbx__picker" data-picker></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__row">
+      <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="#wordmark"/></svg></a>
+      <span>© 2026 NashMax</span>
+      <nav class="foot__links" aria-label="Footer"><a href="../daily/">Daily 5</a><a href="../#tutor">Tutor</a><a href="../solvers/">Solvers</a><a href="../twitch/">Twitch</a></nav>
+    </div>
+    <p class="foot__legal">Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Set 19 assets appear under Riot Games’ fan-content policy.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/daily-spots.js"></script>
+<script src="../assets/tft-stitch.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.NM_DAILY, NM = window.NM, ST = window.NMStitch, UI = ST && ST.ui;
+  if (!D || !NM || !ST || !UI) return;
+  var esc = NM.escapeHtml;
+  var ICONS = NM.ROOT + "solvers/";
+
+  /* Presets: Dishsoap's 6-1 board from the VOD (its recorded gold and augments), then sample spots straight
+     from the Daily 5 pool (board, champion bench, level, XP, gold, augments and shop). goldNote says where
+     the starting gold comes from. */
+  function fromSpot(id, label) {
+    var s = D.POOL.filter(function (x) { return x.id === id; })[0];
+    if (!s) return null;
+    return { id: id, label: label, stage: s.stage, gold: s.hud.gold, units: s.board, bench: s.champBench || [], summons: s.summons || [], lvl: s.hud.lvl, xp: s.hud.xp ? s.hud.xp[0] : 0,
+      augs: s.augs || [], shop: s.shop || null, goldNote: s.hud.gold + " gold, as in the Daily 5 spot" };
+  }
+  var PRESETS = [
+    {
+      // g01_6-1_dishsoap_vs_skiing in solvers/data/pro_presets.json: level 9, 7 gold (choices.player_gold),
+      // Time Skip, Kingslayer and Electrocharge II. The two bench units are a sample.
+      id: "dishsoap-6-1", label: "Dishsoap 6-1", stage: "6-1", gold: 7, lvl: 9, xp: 52, augs: ["TimeSkip", "Kingslayer", "ElectrochargeII"],
+      goldNote: "7 gold and Time Skip, Kingslayer and Electrocharge II, as recorded at 6-1 (+10 adds sandbox gold)",
+      units: [
+        ["Zac19", 2, 2, ["Crownguard", "ProtectorsVow", "IonicSpark"]],
+        ["Graves19", 8, 2, ["GiantSlayer", "HandOfJustice", "Deathblade"]],
+        ["Taric19", 10, 2, []],
+        ["Smeech19", 14, 2, ["Quicksilver"]],
+        ["Renekton19", 16, 2, []],
+        ["Galio19", 17, 2, ["Component_ChainVest"]],
+        ["Taliyah19", 21, 2, ["BlueBuff", "SpearOfShojin"]],
+        ["Pyke19", 22, 2, []],
+        ["Lucian19", 27, 2, []]
+      ],
+      bench: [["Zac19", 0, 1, []], ["Graves19", 1, 1, []]],
+      summons: [["Rainstick", 32, 9], ["Ukelele", 32, 15]]
+    },
+    fromSpot("p-robinsongz-5-1", "robinsongz 5-1 · 3★"),
+    fromSpot("a4-pivot", "4-1 Kayle pivot"),
+    fromSpot("a3-kda", "3-2 K/DA reroll"),
+    fromSpot("a1-rock", "2-1 Rock"),
+    { id: "empty", label: "Clear", stage: "4-1", gold: 50, units: [], bench: [], summons: [], lvl: 7, xp: 0, augs: [], goldNote: "an empty board with 50 sandbox gold" }
+  ].filter(Boolean);
+
+  var boardEl = document.querySelector("[data-sandbox-board]");
+  var presetsEl = document.querySelector("[data-presets]");
+  var tftEl = document.querySelector("[data-tft]");
+  var hudEl = document.querySelector("[data-hud]");
+  var barEl = document.querySelector("[data-bar]");
+  var statusEl = document.querySelector("[data-status]");
+  var inspEl = document.querySelector("[data-inspector]");
+  var searchEl = document.querySelector("[data-search]");
+  var costsEl = document.querySelector("[data-costs]");
+  var pickerEl = document.querySelector("[data-picker]");
+
+  var activePreset = PRESETS[0].id;
+  var enemySide = false, tab = "champs", costFilter = 0, itemKind = "i";
+  var selectedUnit = null, selectedKey = "", ctl = null, ready = false;
+  var lvl = 1, xp = 0, gold = 0, stage = "4-1", augs = [], shop = [], rack = [];
+  /* The authoritative board, bench and summons, held here rather than in the arena: buying, selling and
+     switching HP sides work the same before the arena's atlas has loaded (it draws this state when ready).
+     Units are [champion id, slot, star, [item ids]]; summons { name, trait, slot }. */
+  var model = { board: [], bench: [], summons: [] };
+
+  function units(list) {
+    var out = [];
+    (list || []).forEach(function (u) {
+      var c = D.champ(u[0]);
+      if (c) out.push([c.id, u[1], u[2], (u[3] || []).map(function (r) { var it = D.item(r); return it ? it.id : null; }).filter(function (x) { return x != null; })]);
+    });
+    return out;
+  }
+  function summonsOf(list) {
+    return (list || []).map(function (m) { return Array.isArray(m) ? { name: m[0], trait: traitName(m[1]), slot: m[2] } : { name: m.name, trait: m.trait, slot: m.slot }; });
+  }
+  function view() { return { board: model.board, champBench: model.bench, summons: model.summons }; }
+  /* the arena changed the board itself (a drag, a double-tap star change): take its state */
+  function fromArena(st) {
+    var row = function (u) { return [u.champion_id, u.slot, u.star, (u.items || []).slice()]; };
+    model = { board: st.units.map(row), bench: st.bench.map(row), summons: summonsOf(st.summons) };
+  }
+
+  function renderPresets() {
+    presetsEl.innerHTML = PRESETS.map(function (p) {
+      return '<button type="button" class="sbx__pill" data-preset="' + p.id + '" aria-pressed="' + (p.id === activePreset ? "true" : "false") + '">' + esc(p.label) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(presetsEl.querySelectorAll("[data-preset]"), function (b) {
+      b.addEventListener("click", function () {
+        var p = PRESETS.filter(function (x) { return x.id === b.dataset.preset; })[0];
+        if (!p) return;
+        activePreset = p.id;
+        loadPreset(p);
+        renderPresets();
+        mount();
+      });
+    });
+  }
+
+  function loadPreset(p) {
+    lvl = p.lvl; xp = p.xp; gold = p.gold == null ? 0 : p.gold; stage = p.stage || "4-1";
+    augs = (p.augs || []).map(D.aug).filter(Boolean);
+    model = { board: units(p.units), bench: units(p.bench), summons: summonsOf(p.summons) };
+    rack = [];
+    shop = p.shop ? p.shop.map(function (r) { return r == null ? null : D.champ(r); }) : rollShop();
+    say(p.label + ": " + (p.goldNote || gold + " gold") + ".");
+  }
+  function say(text) { statusEl.textContent = text; }
+  /* five slots at this level's odds, by shop tier, level unlocks and the copies left in each bag */
+  function rollShop() { return D.rollShop(lvl, D.heldCopies(model.board, model.bench)); }
+  function copies() { return D.heldCopies(model.board, model.bench); }
+  function traitName(t) { var row = D.CATALOG.traits[t]; return row ? row[0] : ""; }
+  function cap() { return D.teamCap(lvl, augs.map(function (a) { return a.id; }), model.board); }
+
+  /* the HUD over the arena: stage pill, board cap (with team-size bonuses), augments, item rack and traits */
+  function renderHud() {
+    var n = model.board.length, c = cap(), over = n > c;
+    hudEl.innerHTML = UI.stagePill(stage, "Sandbox") +
+      '<div class="tcap' + (over ? " is-over" : "") + '" role="img" aria-label="Board ' + n + " of " + c + ' units"><b>' + n + "</b>/" + c + "</div>" +
+      UI.leftRail({ augs: augs, items: rack.slice(0, 10).map(D.item).filter(Boolean), traits: D.traitStrip(model.board), iconsRoot: ICONS });
+    if (UI.fitRails) UI.fitRails(hudEl);
+  }
+  /* the control bar: Lvl and XP with a stepper, odds, gold (+10), Buy XP 4g, Reroll 2g, the shop */
+  function renderBar() {
+    var need = lvl >= 10 ? 0 : D.XP_TO_NEXT[lvl];
+    barEl.innerHTML = UI.controlBar({ lvl: lvl, xp: lvl >= 10 ? null : [xp, need], gold: gold, streak: null, odds: D.SHOP_ODDS[lvl - 1], shop: shop,
+      owned: copies(), interactive: true, stepper: true, iconsRoot: ICONS, traitName: traitName, augs: augs, items: rack.slice(0, 10).map(D.item).filter(Boolean) });
+    var purse = barEl.querySelector(".tftb__purse");
+    if (purse) purse.insertAdjacentHTML("afterbegin", '<button type="button" class="sbx__gold-add" data-add-gold aria-label="Add 10 sandbox gold">+10</button>');
+  }
+  function paint() { renderHud(); renderBar(); }
+  /* push the model to the arena (it keeps the latest until its atlas is ready) and repaint the HUD */
+  function sync(selectKey) {
+    if (ctl) ctl.update(view(), false);
+    paint();
+    if (ctl && ready) ctl.select(selectKey != null ? selectKey : selectedKey && unitAt(selectedKey) ? selectedKey : -1);
+  }
+  function refocus(sel) { var el = barEl.querySelector(sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+  function rackNote(items) {
+    if (!items.length) return "";
+    return " " + items.map(function (r) { return D.item(r).name; }).join(", ") + (items.length === 1 ? " goes" : " go") + " back to the item rack" +
+      (rack.length > 10 ? " (" + (rack.length - 10) + " over its 10 slots)" : "") + ".";
+  }
+  barEl.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button") : null;
+    if (!t || t.disabled) return;
+    if (t.hasAttribute("data-buy-xp")) {
+      if (lvl >= 10 || gold < 4) return;
+      gold -= 4; xp += 4;
+      while (lvl < 10 && xp >= D.XP_TO_NEXT[lvl]) { xp -= D.XP_TO_NEXT[lvl]; lvl++; say("Level " + lvl + ": team size " + cap() + ", new shop odds."); }
+      if (lvl >= 10) xp = 0;
+      paint(); refocus("[data-buy-xp]");
+    } else if (t.hasAttribute("data-reroll")) {
+      if (gold < 2) return;
+      gold -= 2; shop = rollShop();
+      paint(); refocus("[data-reroll]");
+    } else if (t.hasAttribute("data-buy-card")) {
+      var i = +t.dataset.buyCard, c = shop[i];
+      if (!c || gold < c.cost) return;
+      // three copies combine before a bench tile is needed, so a combining buy works on a full bench
+      var res = D.buyChampion(model, c.id);
+      if (!res.ok) { say("Your bench is full: sell or place a unit first."); return; }
+      // one commit: the gold, the shop slot, the board and bench and any items handed back
+      gold -= c.cost; shop[i] = null; model = res.state; rack = rack.concat(res.returned);
+      sync(res.at);
+      var spot = res.at.charAt(0) === "n" ? "bench " + (+res.at.slice(1) + 1) : "the board";
+      say("Bought " + c.name + " for " + c.cost + " gold" + (res.merges.length ? ": combined into a " + res.star + "★ " + c.name + " on " + spot + "." : ", to " + spot + ".") + rackNote(res.returned));
+      refocus("[data-buy-card]");
+    } else if (t.hasAttribute("data-lv")) {
+      lvl = Math.max(1, Math.min(10, lvl + +t.dataset.lv)); xp = 0;
+      paint(); refocus('[data-lv="' + t.dataset.lv + '"]');
+    } else if (t.hasAttribute("data-add-gold")) {
+      gold = Math.min(300, gold + 10);
+      say("+10 sandbox gold: " + gold + " gold.");
+      paint(); refocus("[data-add-gold]");
+    }
+  });
+
+  function where(p) { return !p ? "" : p.loc === "n" ? "Bench " + (p.slot + 1) : "Hex R" + (Math.floor(p.slot / 7) + 1) + " · C" + (p.slot % 7 + 1); }
+  function listOf(key) { return key.charAt(0) === "n" ? model.bench : model.board; }
+  function unitAt(key) {
+    if (!key || !/^[bn]\d+$/.test(key)) return null;
+    var slot = +key.slice(1), list = listOf(key);
+    for (var i = 0; i < list.length; i++) if (list[i][1] === slot) return list[i];
+    return null;
+  }
+  /* the first free bench tile (bench) or hex (board) */
+  function freeKey(loc) {
+    var used = {};
+    if (loc === "n") { model.bench.forEach(function (u) { used[u[1]] = 1; }); for (var n = 0; n < 9; n++) if (!used[n]) return "n" + n; return ""; }
+    model.board.forEach(function (u) { used[u[1]] = 1; });
+    model.summons.forEach(function (m) { used[m.slot] = 1; });
+    for (var s = 0; s < 28; s++) if (!used[s]) return "b" + s;
+    return "";
+  }
+  function moveTo(key, loc) {
+    var u = unitAt(key), to = freeKey(loc);
+    if (!u) return;
+    if (!to) { say(loc === "n" ? "The bench is full." : "Every hex is taken."); return; }
+    var from = listOf(key);
+    from.splice(from.indexOf(u), 1);
+    u[1] = +to.slice(1);
+    listOf(to).push(u);
+    say("Moved " + D.champ(u[0]).name + " to " + where({ loc: to.charAt(0), slot: u[1] }) + ".");
+    sync(to);
+  }
+  function sell(key) {
+    var u = unitAt(key);
+    if (!u) return;
+    var c = D.champ(u[0]), value = D.sellValue(c.cost, u[2]), list = listOf(key);
+    list.splice(list.indexOf(u), 1);
+    gold += value;
+    rack = rack.concat(u[3]);
+    selectedUnit = null; selectedKey = "";
+    sync(-1);
+    say("Sold a " + u[2] + "★ " + c.name + " for " + value + " gold: " + gold + " gold." + rackNote(u[3]));
+  }
+
+  function renderInspector(p) {
+    if (!selectedUnit) {
+      var txt = p && p.slot >= 0 ? where(p) + " selected: pick any Set 19 champion below to place it there."
+        : "Tap a champion on the board or bench to select it. Drag it to move it, or select it and tap an empty hex or bench tile. Tap an empty hex or tile to place a champion there.";
+      inspEl.innerHTML = '<p class="sbx__hint">' + esc(txt) + "</p>";
+      return;
+    }
+    var u = selectedUnit, c = u.champ;
+    var tr = c.traits.map(function (tid) { return D.CATALOG.traits[tid][0]; }).join(" · ");
+    var slotsHtml = [0, 1, 2].map(function (idx) {
+      var it = u.items[idx];
+      if (!it) return '<button type="button" class="sbx__eq-slot" data-eq-empty="' + idx + '" title="Empty item slot (switch to Items to equip)" aria-label="Empty item slot ' + (idx + 1) + '"><span class="lbl">+</span></button>';
+      return '<button type="button" class="sbx__eq-slot is-filled" data-eq-rm="' + idx + '" title="Remove ' + esc(it.name) + '" aria-label="Remove ' + esc(it.name) + '"><img src="' + esc(ICONS + it.icon) + '" alt=""><span class="sbx__x" aria-hidden="true">×</span></button>';
+    }).join("");
+    var value = D.sellValue(c.cost, u.star);
+    inspEl.innerHTML =
+      '<div class="sbx__sel-head">' +
+        '<span class="sbx__portrait" data-cost="' + c.cost + '"><img src="' + esc(ICONS + c.icon) + '" alt=""></span>' +
+        '<div><div class="sbx__sel-name" data-sel-name>' + esc(c.name) + " · " + u.hp + " HP</div>" +
+        '<div class="sbx__sel-meta">' + esc(where(u)) + " · " + c.cost + "-cost · " + esc(tr) + "</div></div>" +
+      "</div>" +
+      '<div class="sbx__row"><div class="sbx__stars" role="group" aria-label="Star level">' +
+        [1, 2, 3].map(function (s) { return '<button type="button" class="sbx__star-btn" data-set-star="' + s + '" aria-pressed="' + (u.star === s ? "true" : "false") + '">' + s + "★</button>"; }).join("") +
+      '</div><button type="button" class="sbx__rm" data-rm-unit aria-label="Sell ' + esc(c.name) + " for " + value + ' gold">Sell · ' + value + "g</button></div>" +
+      '<div class="sbx__row"><span class="lbl">Move</span><div class="sbx__stars">' +
+        (u.bench ? '<button type="button" class="sbx__star-btn" data-move="b">To board</button>' : '<button type="button" class="sbx__star-btn" data-move="n">To bench</button>') +
+      "</div></div>" +
+      '<div class="sbx__row"><span class="lbl">Items (tap to remove)</span><div class="sbx__eq">' + slotsHtml + "</div></div>";
+    Array.prototype.forEach.call(inspEl.querySelectorAll("[data-set-star]"), function (b) {
+      b.addEventListener("click", function () { var m = unitAt(u.key); if (m) { m[2] = +b.dataset.setStar; sync(u.key); } });
+    });
+    inspEl.querySelector("[data-rm-unit]").addEventListener("click", function () { sell(u.key); });
+    inspEl.querySelector("[data-move]").addEventListener("click", function () { moveTo(u.key, this.dataset.move); });
+    Array.prototype.forEach.call(inspEl.querySelectorAll("[data-eq-rm]"), function (b) {
+      b.addEventListener("click", function () { var m = unitAt(u.key); if (m) { m[3].splice(+b.dataset.eqRm, 1); sync(u.key); } });
+    });
+    Array.prototype.forEach.call(inspEl.querySelectorAll("[data-eq-empty]"), function (b) { b.addEventListener("click", function () { setTab("items"); }); });
+  }
+
+  function renderCosts() {
+    if (tab === "champs") {
+      costsEl.innerHTML = [[0, "All"], [1, "1g"], [2, "2g"], [3, "3g"], [4, "4g"], [5, "5g"], [7, "7g"]].map(function (c) {
+        return '<button type="button" class="sbx__cost-btn" data-cf="' + c[0] + '" aria-pressed="' + (costFilter === c[0] ? "true" : "false") + '">' + c[1] + "</button>";
+      }).join("");
+    } else {
+      costsEl.innerHTML = [["all", "All"], ["i", "Completed"], ["a", "Artifact"], ["r", "Radiant"], ["e", "Emblem"], ["c", "Component"]].map(function (k) {
+        return '<button type="button" class="sbx__cost-btn" data-kf="' + k[0] + '" aria-pressed="' + (itemKind === k[0] ? "true" : "false") + '">' + k[1] + "</button>";
+      }).join("");
+    }
+    Array.prototype.forEach.call(costsEl.querySelectorAll("[data-cf]"), function (b) { b.addEventListener("click", function () { costFilter = +b.dataset.cf; renderCosts(); renderPicker(); }); });
+    Array.prototype.forEach.call(costsEl.querySelectorAll("[data-kf]"), function (b) { b.addEventListener("click", function () { itemKind = b.dataset.kf; renderCosts(); renderPicker(); }); });
+  }
+
+  function renderPicker() {
+    var q = (searchEl.value || "").trim().toLowerCase();
+    if (tab === "champs") {
+      var html = "";
+      for (var id = 0; id < D.CATALOG.champs.length; id++) {
+        var c = D.champ(id);
+        if (costFilter && c.cost !== costFilter) continue;
+        if (q && c.name.toLowerCase().indexOf(q) < 0) continue;
+        html += '<button type="button" class="sbx__pick" data-pick-champ="' + id + '" data-cost="' + c.cost + '" title="' + esc(c.name) + " (" + c.cost + '-cost)">' +
+          '<img src="' + esc(ICONS + c.icon) + '" alt="" loading="lazy"><span>' + esc(c.name) + "</span></button>";
+      }
+      pickerEl.innerHTML = html || '<p class="sbx__hint">No matching champions.</p>';
+      Array.prototype.forEach.call(pickerEl.querySelectorAll("[data-pick-champ]"), function (b) {
+        b.addEventListener("click", function () {
+          // an empty hex or tile picked on the arena, else the first free bench tile, then hex (no gold: an editor)
+          var k = selectedKey && !selectedUnit && !unitAt(selectedKey) ? selectedKey : freeKey("n") || freeKey("b");
+          if (!k) { say("The board and bench are full."); return; }
+          listOf(k).push([+b.dataset.pickChamp, +k.slice(1), 1, []]);
+          sync(k);
+        });
+      });
+    } else {
+      var ihtml = "";
+      for (var iid = 0; iid < D.CATALOG.items.length; iid++) {
+        var it = D.item(iid);
+        if (itemKind !== "all" && it.kind !== itemKind) continue;
+        if (q && it.name.toLowerCase().indexOf(q) < 0) continue;
+        ihtml += '<button type="button" class="sbx__pick" data-pick-item="' + iid + '" title="' + esc(it.name) + '"><img src="' + esc(ICONS + it.icon) + '" alt="" loading="lazy"><span>' + esc(it.name) + "</span></button>";
+      }
+      pickerEl.innerHTML = ihtml || '<p class="sbx__hint">No matching items.</p>';
+      Array.prototype.forEach.call(pickerEl.querySelectorAll("[data-pick-item]"), function (b) {
+        b.addEventListener("click", function () {
+          var m = selectedUnit && unitAt(selectedUnit.key);
+          if (!m) return;
+          if (m[3].length >= 3) m[3].shift();
+          m[3].push(+b.dataset.pickItem);
+          sync(selectedUnit.key);
+        });
+      });
+    }
+  }
+
+  function setTab(next) {
+    tab = next;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) { b.setAttribute("aria-pressed", b.dataset.tab === tab ? "true" : "false"); });
+    renderCosts();
+    renderPicker();
+  }
+
+  /* (re)draw the arena from the model; the HUD and bar never wait for it */
+  function mount() {
+    if (ctl) { ctl.destroy(); ctl = null; }
+    ready = false;
+    selectedUnit = null;
+    selectedKey = "";
+    renderInspector(null);
+    paint();
+    ctl = ST.render(boardEl, view(), {
+      editable: true,
+      enemy: enemySide,
+      ariaLabel: "Editable Set 19 board and bench",
+      onReady: function (c) {
+        if (c !== ctl) return;
+        ready = true;                       // the arena drew the model as it stands now, buys included
+        paint();
+        if (model.board.length) c.select("b" + model.board[0][1]); else renderInspector(null);
+      },
+      onChange: function (st) { fromArena(st); paint(); },
+      onSelect: function (unit, slot, p) {
+        selectedUnit = unit;
+        selectedKey = p ? p.loc + p.slot : "";
+        renderInspector(p);
+      }
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) { b.addEventListener("click", function () { setTab(b.dataset.tab); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-side]"), function (b) {
+    b.addEventListener("click", function () {
+      var nextEnemy = b.dataset.side === "enemy";
+      if (nextEnemy === enemySide) return;
+      enemySide = nextEnemy;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-side]"), function (btn) {
+        btn.setAttribute("aria-pressed", (btn.dataset.side === "enemy") === enemySide ? "true" : "false");
+      });
+      mount();                              // the model is authoritative: nothing is read back from the arena
+    });
+  });
+  searchEl.addEventListener("input", renderPicker);
+
+  UI.wireTips(tftEl);
+  loadPreset(PRESETS[0]);
+  renderPresets();
+  renderCosts();
+  renderPicker();
+  mount();
+})();
+</script>
+</body>
+</html>

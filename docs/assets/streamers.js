@@ -1,20 +1,30 @@
-/* Streamers page: finish Twitch sign-in, then fill every step with the streamer's own channel. */
+/* Twitch page: connect Twitch, then fill every step with the channel's own settings. */
 (function () {
   "use strict";
   var CFG = NM.CFG;
+  var auth = NM.twitchAuth || NM.auth;
   var $ = function (s) { return document.querySelector(s); };
   var input = $("[data-channel]"), err = $("[data-channel-err]");
   var authErr = $("[data-auth-err]");
 
   // the preview shows the real overlay with one sample frame
-  var pv = NMOverlay.mount($("[data-preview-nmo]"), { compact: true });
-  pv.state("sample"); pv.render(NM_SAMPLE[1]);
+  var pvEl = $("[data-preview-nmo]");
+  if (pvEl) {
+    var pv = NMOverlay.mount(pvEl, { compact: true });
+    pv.state("sample"); pv.render(NM_SAMPLE[1]);
+  }
 
-  $("[data-signin-btn]").addEventListener("click", function () {
-    if (!CFG.twitchClientId) { input.focus(); input.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    NM.auth.start();
-  });
-  $("[data-signout]").addEventListener("click", function () { NM.auth.signOut(); showUser(null); });
+  var signinBtn = $("[data-signin-btn]");
+  if (signinBtn) {
+    signinBtn.addEventListener("click", function () {
+      if (!CFG.twitchClientId || !auth) { input.focus(); input.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+      auth.start();
+    });
+  }
+  var signoutBtn = $("[data-signout]");
+  if (signoutBtn) {
+    signoutBtn.addEventListener("click", function () { if (auth) auth.signOut(); showUser(null); });
+  }
 
   function showUser(u) {
     $("[data-auth-out]").hidden = !!u;
@@ -36,9 +46,7 @@
     var c = ch || "yourchannel";
     $("[data-mod-cmd]").textContent = "/mod " + (CFG.botLogin || "nashmaxbot");
     $("[data-obs-url]").textContent = NM.ROOT + "overlay/?c=" + c;
-    $("[data-watch-label]").textContent = (CFG.displayHost || location.host) + "/" + c;
-    $("[data-watch-link]").href = ch ? NM.watchUrl(ch) : NM.ROOT + "watch/";
-    var join = $("[data-join]"), u = NM.auth.user();
+    var join = $("[data-join]"), u = auth ? auth.user() : null;
     join.hidden = !(CFG.apiBase && u && ch);
     $("[data-join-ch]").textContent = "#" + c;
     if (ch) NM.put("local", "nm.channel", ch);
@@ -46,12 +54,12 @@
   input.addEventListener("input", fill);
   input.value = NM.get("local", "nm.channel") || "";
 
-  // join: asks the bot server to watch this channel, using the streamer's own Twitch token
+  // join: asks the bot server to watch this channel, using the broadcaster's own Twitch token
   $("[data-join]").addEventListener("click", function () {
     var btn = this, ok = $("[data-join-ok]"), ch = NM.parseChannel(input.value);
-    if (!ch) return;
+    if (!ch || !auth) return;
     btn.disabled = true;
-    fetch(CFG.apiBase.replace(/\/+$/, "") + "/api/channels/" + ch + "/join", { method: "POST", headers: { Authorization: "Bearer " + NM.auth.token() } })
+    fetch(CFG.apiBase.replace(/\/+$/, "") + "/api/channels/" + ch + "/join", { method: "POST", headers: { Authorization: "Bearer " + auth.token() } })
       .then(function (r) {
         ok.hidden = false;
         if (r.ok) { ok.className = "step__ok"; ok.textContent = "NashMax joined #" + ch + ". Mod it, then try !avp."; }
@@ -61,13 +69,17 @@
       .then(function () { btn.disabled = false; });
   });
 
-  NM.auth.finish().then(function (u) { showUser(u || NM.auth.user()); }, function (e) {
-    authErr.textContent = e.message === "denied" ? "Sign-in was cancelled on Twitch. Try again when you’re ready."
-      : e.message === "state" ? "That sign-in link expired. Start again from this page."
-      : "Twitch didn’t confirm the sign-in. Try again.";
-    authErr.hidden = false;
-    showUser(NM.auth.user());
-  });
+  if (auth && auth.finish) {
+    auth.finish().then(function (u) { showUser(u || auth.user()); }, function (e) {
+      authErr.textContent = e.message === "denied" ? "Connection was cancelled on Twitch. Try again when you’re ready."
+        : e.message === "state" ? "That Twitch link expired. Start again from this page."
+        : "Twitch didn’t confirm the connection. Try again.";
+      authErr.hidden = false;
+      showUser(auth.user());
+    });
+  } else {
+    showUser(null);
+  }
 
   if (location.hash === "#by-hand") setTimeout(function () { input.focus({ preventScroll: true }); }, 300);
 })();

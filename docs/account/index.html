@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
+<title>Account · NashMax</title>
+<meta name="description" content="Sign in to NashMax, manage your profile, connected accounts and sessions, and sign in to NashMax Capture for Mac.">
+<meta name="theme-color" content="#140c2e">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/account.css">
+</head>
+<body class="acctpage" data-view="loading">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></symbol>
+  <symbol id="p-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.06a19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.47-.63.88-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"/></symbol>
+  <symbol id="p-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/></symbol>
+  <symbol id="p-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M2.149 0 .537 4.119v16.836h5.731V24h3.224l3.045-3.045h4.657l6.269-6.269V0H2.149zm19.164 13.612-3.582 3.582H12l-3.045 3.045v-3.045H4.119V2.149h17.194v11.463zM17.731 6.269v6.262h-2.149V6.269h2.149zm-5.731 0v6.262H9.851V6.269H12z"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 18.5h19"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.4 5.3 3.4 8.5s-1 6.1-3.4 8.5c-2.4-2.4-3.4-5.3-3.4-8.5s1-6.1 3.4-8.5Z"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.2"/><path d="m11 12 8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/></g></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top is-solid" data-top data-solid>
+  <div class="wrap top__bar">
+    <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="../assets/brand/sprite.svg#wordmark"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../daily/">Daily 5</a>
+      <a href="../#tutor">Tutor</a>
+      <a href="../solvers/">Solvers</a>
+      <a href="../twitch/">Twitch</a>
+    </nav>
+    <div class="top__acct" data-account-slot></div>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-menu"/></svg></summary>
+      <div class="menu__sheet">
+        <a href="../">Home</a>
+        <a href="../daily/">Daily 5</a>
+        <a href="../#tutor">Tutor</a>
+        <a href="../solvers/">Solvers</a>
+        <a href="../twitch/">Twitch</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <p class="preview-note wrap" data-preview-note hidden><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-shield"/></svg><span>Preview mode. The account server isn’t connected, so accounts on this page are kept in this browser only and no email is sent.</span></p>
+
+  <!-- ============================================================ loading -->
+  <section class="wrap boot" data-v="loading" aria-live="polite">
+    <p class="boot__line"><i aria-hidden="true"></i>Connecting to your account…</p>
+  </section>
+
+  <!-- ============================================================ signed out: sign in, sign up, codes, reset -->
+  <section class="gate" data-v="auth" hidden>
+    <canvas class="gate__dunes" data-dunes aria-hidden="true"></canvas>
+    <div class="wrap gate__in">
+      <div class="gate__head">
+        <div class="appask" data-appask hidden>
+          <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="56" height="56">
+          <p><b>NashMax Capture for Mac</b> is asking to sign in<span data-appask-device></span>. Sign in first, then approve it.</p>
+        </div>
+        <h1 class="display gate__title" data-title tabindex="-1">Sign <em>in</em></h1>
+      </div>
+
+      <div class="panel" data-panel>
+        <div class="seg" role="tablist" aria-label="Account" data-seg>
+          <button type="button" role="tab" id="tab-in" aria-selected="true" aria-controls="m-signin" data-mode-tab="signin">Sign in</button>
+          <button type="button" role="tab" id="tab-up" aria-selected="false" aria-controls="m-signup" data-mode-tab="signup">Create account</button>
+        </div>
+
+        <p class="msg msg--err" data-panel-err role="alert" hidden></p>
+        <div class="devcode" data-devcode hidden>
+          <div><span class="lbl" data-devcode-lbl>Dev server · email not sent</span><code data-devcode-code></code></div>
+          <button type="button" class="chip" data-devcode-use>Use code</button>
+        </div>
+
+        <!-- providers -->
+        <div class="providers" data-providers>
+          <button type="button" class="prov" data-provider="google"><svg aria-hidden="true"><use href="#p-google"/></svg><span>Google</span></button>
+          <button type="button" class="prov" data-provider="discord"><svg aria-hidden="true" style="color:#8f98ff"><use href="#p-discord"/></svg><span>Discord</span></button>
+          <button type="button" class="prov" data-provider="twitch"><svg aria-hidden="true" style="color:#a970ff"><use href="#p-twitch"/></svg><span>Twitch</span></button>
+          <button type="button" class="prov" data-provider="apple"><svg aria-hidden="true"><use href="#p-apple"/></svg><span>Apple</span></button>
+          <p class="providers__note" data-providers-note hidden></p>
+        </div>
+        <p class="or" data-or><span>or with email</span></p>
+
+        <!-- sign in -->
+        <form class="form" id="m-signin" data-mode="signin" role="tabpanel" aria-labelledby="tab-in" novalidate>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+          <label class="f f--pw"><span>Password</span><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye aria-label="Show password"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-eye"/></svg></button></label>
+          <div class="form__row"><button type="button" class="link" data-goto="forgot">Forgot password?</button></div>
+          <button class="go" type="submit">Sign in</button>
+          <button class="alt" type="button" data-goto="magic"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Email me a sign-in code</button>
+        </form>
+
+        <!-- create account -->
+        <form class="form" id="m-signup" data-mode="signup" role="tabpanel" aria-labelledby="tab-up" novalidate hidden>
+          <label class="f"><span>Display name</span><input name="display_name" autocomplete="nickname" maxlength="40" required></label>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+          <label class="f f--pw"><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="pw-up-meter"><button type="button" class="eye" data-eye aria-label="Show password"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-eye"/></svg></button></label>
+          <div class="meter" id="pw-up-meter" data-meter aria-live="polite"><span class="meter__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meter__t">10 or more characters</span></div>
+          <div class="riot">
+            <label class="f"><span>Riot ID <small>optional</small></span><input name="riot_id" placeholder="Name#TAG" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="22"></label>
+            <label class="f"><span>Region</span><select name="riot_region" data-regions></select></label>
+          </div>
+          <button class="go" type="submit">Create account</button>
+        </form>
+
+        <!-- magic code -->
+        <form class="form" data-mode="magic" novalidate hidden>
+          <p class="form__lead">We’ll email a 6-digit code and a sign-in link. No password needed.</p>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+          <div class="codebox" data-codebox hidden>
+            <label class="f"><span>6-digit code</span><input name="code" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*" placeholder="000000"></label>
+          </div>
+          <button class="go" type="submit" data-submit-label="Email me a code">Email me a code</button>
+          <button class="link link--c" type="button" data-goto="signin">Back to sign in</button>
+        </form>
+
+        <!-- forgot / reset -->
+        <form class="form" data-mode="forgot" novalidate hidden>
+          <p class="form__lead">Enter your email. We’ll send a code to set a new password, and sign out your other devices.</p>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+          <div class="codebox" data-codebox hidden>
+            <label class="f"><span>6-digit code</span><input name="code" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"></label>
+            <label class="f f--pw"><span>New password</span><input name="password" type="password" autocomplete="new-password" aria-describedby="pw-reset-meter"><button type="button" class="eye" data-eye aria-label="Show password"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-eye"/></svg></button></label>
+            <div class="meter" id="pw-reset-meter" data-meter aria-live="polite"><span class="meter__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meter__t">10 or more characters</span></div>
+          </div>
+          <button class="go" type="submit">Send reset code</button>
+          <button class="link link--c" type="button" data-goto="signin">Back to sign in</button>
+        </form>
+
+        <!-- reset from an emailed link -->
+        <form class="form" data-mode="reset" novalidate hidden>
+            <input type="text" name="username" autocomplete="username" data-username hidden aria-hidden="true" tabindex="-1">
+          <p class="form__lead">Choose a new password for <b data-reset-email></b>. Your other devices will be signed out.</p>
+          <label class="f f--pw"><span>New password</span><input name="password" type="password" autocomplete="new-password" aria-describedby="pw-link-meter"><button type="button" class="eye" data-eye aria-label="Show password"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-eye"/></svg></button></label>
+          <div class="meter" id="pw-link-meter" data-meter aria-live="polite"><span class="meter__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meter__t">10 or more characters</span></div>
+          <button class="go" type="submit">Set new password</button>
+        </form>
+
+        <!-- link being checked -->
+        <div class="form" data-mode="working" hidden><p class="boot__line"><i aria-hidden="true"></i><span data-working-text>Checking your link…</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ check your email (after sign-up) -->
+  <section class="wrap verify" data-v="verify" hidden>
+    <h1 class="display verify__title" tabindex="-1">Check your <em>email</em></h1>
+    <form class="panel form" data-verify-form novalidate>
+      <p class="form__lead">We sent a 6-digit code to <b data-verify-email></b>. Enter it here, or open the link in the email.</p>
+      <p class="msg msg--err" data-verify-err role="alert" hidden></p>
+      <div class="devcode" data-devcode hidden>
+        <div><span class="lbl" data-devcode-lbl>Dev server · email not sent</span><code data-devcode-code></code></div>
+        <button type="button" class="chip" data-devcode-use>Use code</button>
+      </div>
+      <label class="f"><span>6-digit code</span><input name="code" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"></label>
+      <button class="go" type="submit">Confirm email</button>
+      <div class="form__row form__row--split"><button type="button" class="link" data-resend>Send a new code</button><button type="button" class="link" data-skip-verify>Do this later</button></div>
+    </form>
+  </section>
+
+  <!-- ============================================================ Mac app hand-off -->
+  <section class="wrap mac" data-v="mac" hidden>
+    <div class="mac__card">
+      <div class="mac__pair" aria-hidden="true">
+        <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="72" height="72">
+        <span class="mac__wire"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="av av--lg" data-mac-av></span>
+      </div>
+      <h1 class="mac__title" tabindex="-1" data-mac-title>Sign in to NashMax Capture</h1>
+
+      <div data-mac-step="ask">
+        <p class="mac__lead"><b>NashMax Capture for Mac</b><span data-mac-device></span> wants to use your NashMax account. It will see your profile and stay signed in until you sign it out.</p>
+        <div class="mac__who" data-mac-who></div>
+        <p class="msg msg--err" data-mac-err role="alert" hidden></p>
+        <div class="mac__acts">
+          <button type="button" class="go" data-mac-allow>Allow and open the app</button>
+          <button type="button" class="alt" data-mac-cancel>Cancel</button>
+        </div>
+        <button type="button" class="link link--c" data-mac-switch>Use a different account</button>
+      </div>
+
+      <div data-mac-step="done" hidden>
+        <p class="mac__lead" data-mac-done-lead>Opening NashMax Capture… If nothing happens, paste this code into the app’s sign-in sheet.</p>
+        <div class="pair">
+          <code id="mac-code" data-mac-code></code>
+          <button type="button" class="copy" data-copy="mac-code"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-copy"/></svg><span data-copy-label>Copy</span></button>
+        </div>
+        <p class="pair__meta"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-clock"/></svg><span data-mac-ttl>Works once, for 2:00</span></p>
+        <div class="mac__acts">
+          <a class="go" data-mac-open href="#">Open the app</a>
+          <a class="alt" href="./">Go to your account</a>
+        </div>
+      </div>
+
+      <div data-mac-step="cancelled" hidden>
+        <p class="mac__lead">Sign-in cancelled. NashMax Capture stays signed out. You can close this tab.</p>
+        <div class="mac__acts"><a class="alt" href="./">Go to your account</a></div>
+      </div>
+
+      <div data-mac-step="bad" hidden>
+        <p class="mac__lead">This link is missing details from the app. Start sign-in again from NashMax Capture.</p>
+        <div class="mac__acts"><a class="alt" href="./">Go to your account</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ signed in: the account -->
+  <section class="wrap dash" data-v="dash" hidden>
+    <header class="ident">
+      <span class="av av--xl" data-me-av></span>
+      <div class="ident__t">
+        <h1 class="display ident__name" data-me-name tabindex="-1"></h1>
+        <p class="ident__sub"><span data-me-email></span><span class="ident__state" data-me-state></span></p>
+      </div>
+      <button type="button" class="alt alt--sm ident__out" data-signout><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-out"/></svg>Sign out</button>
+    </header>
+
+    <form class="verifybar" data-verifybar novalidate hidden>
+      <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+      <p><b>Confirm your email.</b> Enter the code we sent to <span data-verifybar-email></span>.</p>
+      <input name="code" class="code-in code-in--sm" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" aria-label="6-digit code">
+      <button type="submit" class="go go--sm">Confirm</button>
+      <button type="button" class="link" data-resend>Resend</button>
+      <span class="verifybar__dev" data-verifybar-dev hidden></span>
+    </form>
+
+    <div class="dash__grid">
+      <div class="dash__main">
+        <section class="sec-card" aria-labelledby="h-profile">
+          <h2 class="sec-card__h" id="h-profile">Profile</h2>
+          <form class="form form--grid" data-profile novalidate>
+            <label class="f"><span>Display name</span><input name="display_name" maxlength="40" autocomplete="nickname" required></label>
+            <label class="f"><span>Email</span><input name="email" type="email" readonly tabindex="-1" aria-readonly="true"></label>
+            <label class="f"><span>Riot ID</span><input name="riot_id" placeholder="Name#TAG" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="22"></label>
+            <label class="f"><span>Region</span><select name="riot_region" data-regions></select></label>
+            <p class="form__hint">Your Riot ID labels your games on NashMax. It isn’t checked with Riot yet.</p>
+            <div class="form__end"><p class="msg" data-profile-msg role="status"></p><button type="submit" class="go go--sm" disabled>Save</button></div>
+          </form>
+        </section>
+
+        <section class="sec-card" aria-labelledby="h-conn">
+          <h2 class="sec-card__h" id="h-conn">Connected accounts</h2>
+          <ul class="rows" data-conns></ul>
+          <p class="msg" data-conn-msg role="status"></p>
+        </section>
+
+        <section class="sec-card" aria-labelledby="h-sec">
+          <h2 class="sec-card__h" id="h-sec">Password</h2>
+          <div class="pwrow" data-pw-row>
+            <p data-pw-state></p>
+            <button type="button" class="alt alt--sm" data-pw-open>Change password</button>
+          </div>
+          <form class="form form--grid" data-pw-form novalidate hidden>
+            <input type="text" name="username" autocomplete="username" data-username hidden aria-hidden="true" tabindex="-1">
+            <label class="f f--pw" data-pw-current><span>Current password</span><input name="current_password" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye aria-label="Show password"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-eye"/></svg></button></label>
+            <label class="f f--pw"><span>New password</span><input name="new_password" type="password" autocomplete="new-password" aria-describedby="pw-chg-meter"><button type="button" class="eye" data-eye aria-label="Show password"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-eye"/></svg></button></label>
+            <div class="meter meter--wide" id="pw-chg-meter" data-meter aria-live="polite"><span class="meter__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="meter__t">10 or more characters</span></div>
+            <div class="form__end"><p class="msg" data-pw-msg role="status"></p><button type="button" class="link" data-pw-cancel>Cancel</button><button type="submit" class="go go--sm">Save password</button></div>
+          </form>
+        </section>
+
+        <section class="sec-card" aria-labelledby="h-sess">
+          <div class="sec-card__top"><h2 class="sec-card__h" id="h-sess">Where you’re signed in</h2><button type="button" class="link" data-signout-others>Sign out everywhere else</button></div>
+          <ul class="rows" data-sessions></ul>
+          <p class="msg" data-sess-msg role="status"></p>
+        </section>
+      </div>
+
+      <aside class="dash__side" aria-label="Plan and apps">
+        <div class="tile tile--y plan">
+          <span class="lbl">Plan</span>
+          <b class="dotnum plan__name" data-plan></b>
+          <p>Daily 5, the solvers, the Twitch overlay and NashMax Capture for Mac, with this one account.</p>
+        </div>
+        <div class="tile tile--k macapp">
+          <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="52" height="52">
+          <div><b>NashMax Capture for Mac</b><p data-macapp-state></p></div>
+        </div>
+        <section class="danger" aria-labelledby="h-del">
+          <h2 class="danger__h" id="h-del">Delete account</h2>
+          <p>Removes your profile, connected accounts and every session, here and in the Mac app. This can’t be undone.</p>
+          <button type="button" class="alt alt--sm alt--bad" data-del-open>Delete account…</button>
+          <form class="form" data-del-form novalidate hidden>
+            <input type="text" name="username" autocomplete="username" data-username hidden aria-hidden="true" tabindex="-1">
+            <label class="f f--pw" data-del-pw><span>Your password</span><input name="password" type="password" autocomplete="current-password"></label>
+            <label class="f" data-del-confirm hidden><span>Type DELETE to confirm</span><input name="confirm" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+            <p class="msg msg--err" data-del-msg role="alert" hidden></p>
+            <div class="form__end"><button type="button" class="link" data-del-cancel>Keep my account</button><button type="submit" class="go go--sm go--bad">Delete for good</button></div>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================ deleted -->
+  <section class="wrap verify" data-v="deleted" hidden>
+    <h1 class="display verify__title" tabindex="-1">Account <em>deleted</em></h1>
+    <div class="panel form"><p class="form__lead">Your NashMax account and every session are gone. Thanks for playing.</p><a class="go" href="../">Back to NashMax</a></div>
+  </section>
+</main>
+
+<p class="toast" data-toast role="status" aria-live="polite" hidden></p>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__row">
+      <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="../assets/brand/sprite.svg#wordmark"/></svg></a>
+      <span>© 2026 NashMax</span>
+      <nav class="foot__links" aria-label="Footer"><a href="../daily/">Daily 5</a><a href="../#tutor">Tutor</a><a href="../solvers/">Solvers</a><a href="../twitch/">Twitch</a></nav>
+    </div>
+    <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. Google, Discord and Apple are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/dune.js"></script>
+<script src="../assets/account.js"></script>
+</body>
+</html>

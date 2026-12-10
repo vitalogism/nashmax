@@ -250,3 +250,31 @@ input { caret-color: var(--ember); }
 .hatched { position: relative; display: inline-block; color: transparent !important; text-shadow: none !important; }
 .hatched__cv { position: absolute; pointer-events: none; }
 .play { font-family: var(--font); font-weight: 900; letter-spacing: -.045em; text-transform: uppercase; }
+
+/* ---------- account control (assets/auth.js mounts it into [data-account-slot]) ---------- */
+.top__acct { display: flex; align-items: center; flex: none; }
+.nav + .top__acct { margin-left: -6px; }
+.acct { display: inline-flex; align-items: center; gap: 10px; height: 44px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px; white-space: nowrap;
+  transition: background-color .2s, box-shadow .2s, transform .2s var(--ease); }
+.acct--out { padding: 0 20px; background: var(--ink); color: var(--black); }
+.acct--out:hover { background: #fff; }
+.acct--out:active { transform: scale(.98); }
+.acct--in { padding: 0 16px 0 5px; background: var(--shell-2); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); max-width: 220px; }
+.acct--in:hover { background: var(--shell-3); }
+.acct--in[aria-current="page"] { box-shadow: inset 0 0 0 1.5px rgb(255 61 139 / .55); }
+.acct__name { overflow: hidden; text-overflow: ellipsis; }
+.acct__av { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 650 13px/1 var(--mono); letter-spacing: .02em; }
+.acct__av, .av { --tone: var(--cyan); --tone-ink: #06222a; background: var(--tone); color: var(--tone-ink); }
+:is(.acct__av, .av)[data-tone="1"] { --tone: var(--yellow); --tone-ink: #2a1b00; }
+:is(.acct__av, .av)[data-tone="2"] { --tone: var(--ember); --tone-ink: var(--ember-ink); }
+:is(.acct__av, .av)[data-tone="3"] { --tone: var(--orange); --tone-ink: #210a00; }
+:is(.acct__av, .av)[data-tone="4"] { --tone: var(--paper); --tone-ink: var(--paper-ink); }
+@media (max-width: 880px) {
+  .top__bar > .top__acct { margin-left: auto; }
+  .top__acct + .menu { margin-left: -14px; }
+  .acct { height: 40px; font-size: 14px; }
+  .acct--out { padding: 0 16px; }
+  .acct--in { padding: 0 4px; width: 40px; justify-content: center; }
+  .acct--in .acct__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .acct__av { width: 32px; height: 32px; font-size: 12px; }
+}

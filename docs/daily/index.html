@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The site root is one level up from this page, wherever it is served: a domain root, a GitHub Pages
+     user or project site, a tailnet host or a file opened from disk. -->
+<script>window.NM_ROOT=new URL("../",location.href).href;</script>
+<title>Daily 5 · NashMax</title>
+<meta name="description" content="Five Teamfight Tactics Set 19 calls a day. Make yours, then see how the equilibrium plays each one.">
+<meta name="theme-color" content="#140c2e">
+<meta property="og:title" content="Daily 5 · NashMax">
+<meta property="og:description" content="Five Set 19 calls a day. Make yours, see the equilibrium, challenge a friend.">
+<meta property="og:image" content="../assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/daily.css">
+<link rel="stylesheet" href="../assets/tft-stitch.css">
+</head>
+<body class="is-daily">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Glyphs, inline so the page draws every icon even opened from disk, where Chrome blocks <use> of an
+     external sprite: the brand symbols this page uses (copied from assets/brand/sprite.svg), then the
+     Daily-only ones, the four decision lines and the receipt actions, at one stroke weight. -->
+<svg class="sr" aria-hidden="true" focusable="false">
+  <symbol id="wordmark" fill="currentColor" viewBox="0 0 410 70"><circle cx="5" cy="5" r="3.7"/><circle cx="45" cy="5" r="3.7"/><circle cx="5" cy="15" r="3.7"/><circle cx="45" cy="15" r="3.7"/><circle cx="5" cy="25" r="3.7"/><circle cx="15" cy="25" r="3.7"/><circle cx="45" cy="25" r="3.7"/><circle cx="5" cy="35" r="3.7"/><circle cx="25" cy="35" r="3.7"/><circle cx="45" cy="35" r="3.7"/><circle cx="5" cy="45" r="3.7"/><circle cx="35" cy="45" r="3.7"/><circle cx="45" cy="45" r="3.7"/><circle cx="5" cy="55" r="3.7"/><circle cx="45" cy="55" r="3.7"/><circle cx="5" cy="65" r="3.7"/><circle cx="45" cy="65" r="3.7"/><circle cx="75" cy="5" r="3.7"/><circle cx="85" cy="5" r="3.7"/><circle cx="95" cy="5" r="3.7"/><circle cx="65" cy="15" r="3.7"/><circle cx="105" cy="15" r="3.7"/><circle cx="65" cy="25" r="3.7"/><circle cx="105" cy="25" r="3.7"/><circle cx="65" cy="35" r="3.7"/><circle cx="75" cy="35" r="3.7"/><circle cx="85" cy="35" r="3.7"/><circle cx="95" cy="35" r="3.7"/><circle cx="105" cy="35" r="3.7"/><circle cx="65" cy="45" r="3.7"/><circle cx="105" cy="45" r="3.7"/><circle cx="65" cy="55" r="3.7"/><circle cx="105" cy="55" r="3.7"/><circle cx="65" cy="65" r="3.7"/><circle cx="105" cy="65" r="3.7"/><circle cx="135" cy="5" r="3.7"/><circle cx="145" cy="5" r="3.7"/><circle cx="155" cy="5" r="3.7"/><circle cx="125" cy="15" r="3.7"/><circle cx="165" cy="15" r="3.7"/><circle cx="125" cy="25" r="3.7"/><circle cx="135" cy="35" r="3.7"/><circle cx="145" cy="35" r="3.7"/><circle cx="155" cy="35" r="3.7"/><circle cx="165" cy="45" r="3.7"/><circle cx="125" cy="55" r="3.7"/><circle cx="165" cy="55" r="3.7"/><circle cx="135" cy="65" r="3.7"/><circle cx="145" cy="65" r="3.7"/><circle cx="155" cy="65" r="3.7"/><circle cx="185" cy="5" r="3.7"/><circle cx="225" cy="5" r="3.7"/><circle cx="185" cy="15" r="3.7"/><circle cx="225" cy="15" r="3.7"/><circle cx="185" cy="25" r="3.7"/><circle cx="225" cy="25" r="3.7"/><circle cx="185" cy="35" r="3.7"/><circle cx="195" cy="35" r="3.7"/><circle cx="205" cy="35" r="3.7"/><circle cx="215" cy="35" r="3.7"/><circle cx="225" cy="35" r="3.7"/><circle cx="185" cy="45" r="3.7"/><circle cx="225" cy="45" r="3.7"/><circle cx="185" cy="55" r="3.7"/><circle cx="225" cy="55" r="3.7"/><circle cx="185" cy="65" r="3.7"/><circle cx="225" cy="65" r="3.7"/><circle cx="245" cy="5" r="3.7"/><circle cx="285" cy="5" r="3.7"/><circle cx="245" cy="15" r="3.7"/><circle cx="255" cy="15" r="3.7"/><circle cx="275" cy="15" r="3.7"/><circle cx="285" cy="15" r="3.7"/><circle cx="245" cy="25" r="3.7"/><circle cx="265" cy="25" r="3.7"/><circle cx="285" cy="25" r="3.7"/><circle cx="245" cy="35" r="3.7"/><circle cx="265" cy="35" r="3.7"/><circle cx="285" cy="35" r="3.7"/><circle cx="245" cy="45" r="3.7"/><circle cx="285" cy="45" r="3.7"/><circle cx="245" cy="55" r="3.7"/><circle cx="285" cy="55" r="3.7"/><circle cx="245" cy="65" r="3.7"/><circle cx="285" cy="65" r="3.7"/><circle cx="315" cy="5" r="3.7"/><circle cx="325" cy="5" r="3.7"/><circle cx="335" cy="5" r="3.7"/><circle cx="305" cy="15" r="3.7"/><circle cx="345" cy="15" r="3.7"/><circle cx="305" cy="25" r="3.7"/><circle cx="345" cy="25" r="3.7"/><circle cx="305" cy="35" r="3.7"/><circle cx="315" cy="35" r="3.7"/><circle cx="325" cy="35" r="3.7"/><circle cx="335" cy="35" r="3.7"/><circle cx="345" cy="35" r="3.7"/><circle cx="305" cy="45" r="3.7"/><circle cx="345" cy="45" r="3.7"/><circle cx="305" cy="55" r="3.7"/><circle cx="345" cy="55" r="3.7"/><circle cx="305" cy="65" r="3.7"/><circle cx="345" cy="65" r="3.7"/><circle cx="365" cy="5" r="3.7"/><circle cx="405" cy="5" r="3.7"/><circle cx="365" cy="15" r="3.7"/><circle cx="405" cy="15" r="3.7"/><circle cx="375" cy="25" r="3.7"/><circle cx="395" cy="25" r="3.7"/><circle cx="385" cy="35" r="3.7" class="lit" fill="var(--nashmax-lit, currentColor)"/><circle cx="375" cy="45" r="3.7"/><circle cx="395" cy="45" r="3.7"/><circle cx="365" cy="55" r="3.7"/><circle cx="405" cy="55" r="3.7"/><circle cx="365" cy="65" r="3.7"/><circle cx="405" cy="65" r="3.7"/></symbol>
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M2.149 0 .537 4.119v16.836h5.731V24h3.224l3.045-3.045h4.657l6.269-6.269V0H2.149zm19.164 13.612-3.582 3.582H12l-3.045 3.045v-3.045H4.119V2.149h17.194v11.463zM17.731 6.269v6.262h-2.149V6.269h2.149zm-5.731 0v6.262H9.851V6.269H12z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></g></symbol>
+  <symbol id="g-roll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5"/><path d="M19.5 3.8v4.7h-4.7"/><path d="M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5"/><path d="M4.5 20.2v-4.7h4.7"/></symbol>
+  <symbol id="g-level" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14"/><path d="M6 13.5l6-6 6 6"/><path d="M6 19.5l6-6 6 6"/></symbol>
+  <symbol id="g-hold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 10v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"/><path d="M5 14v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"/></symbol>
+  <symbol id="g-position" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 19.5h14"/></symbol>
+  <symbol id="i-duel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="3"/><circle cx="16" cy="15.5" r="3"/><path d="M3.5 20c.6-3 2.4-4.6 4.5-4.6"/><path d="M20.5 4c-.6 3-2.4 4.6-4.5 4.6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="ok-path" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="top is-solid" data-top data-solid>
+  <div class="wrap top__bar">
+    <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="#wordmark"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../daily/" aria-current="page">Daily 5</a>
+      <a href="../#tutor">Tutor</a>
+      <a href="../solvers/">Solvers</a>
+      <a href="../twitch/">Twitch</a>
+    </nav>
+    <div class="top__acct" data-account-slot></div>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <div class="menu__sheet">
+        <a href="../daily/" aria-current="page">Daily 5</a>
+        <a href="../#tutor">Tutor</a>
+        <a href="../solvers/">Solvers</a>
+        <a href="../twitch/">Twitch</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main" class="dly">
+  <section class="game" aria-labelledby="game-title">
+    <canvas class="game__dunes" data-dunes aria-hidden="true"></canvas>
+    <div class="wrap game__in">
+      <div class="rail">
+        <h1 class="rail__t" id="game-title"><span class="dotnum" data-title>Daily 5</span></h1>
+        <ol class="pips" data-pips aria-label="Your five spots">
+          <li class="pip"><span class="sr">Spot 1</span></li>
+          <li class="pip"><span class="sr">Spot 2</span></li>
+          <li class="pip"><span class="sr">Spot 3</span></li>
+          <li class="pip"><span class="sr">Spot 4</span></li>
+          <li class="pip"><span class="sr">Spot 5</span></li>
+        </ol>
+      </div>
+      <div class="stage" data-stage>
+        <noscript><p class="stage__msg">Daily 5 runs in your browser and needs JavaScript.</p></noscript>
+      </div>
+      <p class="sr" aria-live="polite" data-live></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__row">
+      <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="#wordmark"/></svg></a>
+      <span>© 2026 NashMax</span>
+      <nav class="foot__links" aria-label="Footer"><a href="../daily/">Daily 5</a><a href="../#tutor">Tutor</a><a href="../solvers/">Solvers</a><a href="../twitch/">Twitch</a></nav>
+    </div>
+    <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Champion and item portraits appear under Riot Games’ fan-content policy. Twitch is a trademark of Twitch Interactive, Inc. Odds marked sample are hand-authored Set 19 demonstrations, not model output; boards marked VOD are copied from public pro streams.</p>
+  </div>
+</footer>
+
+<!-- Pro preview: a mode switch, not a checkout. -->
+<dialog class="pro" data-pro aria-labelledby="pro-title">
+  <form method="dialog" class="pro__in">
+    <button class="pro__x" value="close" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="pro__t dotnum" id="pro-title">Unlimited practice</h2>
+    <fieldset class="seg" data-plan>
+      <legend class="sr">Mode</legend>
+      <label><input type="radio" name="plan" value="free"><span>Free</span></label>
+      <label><input type="radio" name="plan" value="pro"><span>Pro preview</span></label>
+    </fieldset>
+    <dl class="pro__list">
+      <div data-for="free"><dt>Free</dt><dd>Today’s Daily 5 and one practice run a day</dd></div>
+      <div data-for="pro"><dt>Pro preview</dt><dd>Practice runs with no daily limit, every one shareable by seed</dd></div>
+    </dl>
+    <p class="lbl pro__note">Preview mode on this device · nothing to pay · switch back any time</p>
+    <button class="btn btn--go pro__done" value="close">Done</button>
+  </form>
+</dialog>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/dune.js"></script>
+<script src="../assets/daily-spots.js"></script>
+<script src="../assets/tft-stitch.js"></script>
+<script src="../assets/daily.js"></script>
+</body>
+</html>

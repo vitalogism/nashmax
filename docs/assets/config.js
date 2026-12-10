@@ -12,16 +12,29 @@
                    "https://feed.nashmax.com". The Solvers page loads the newest pro fights from
                    <feedBase>/api/fights and adds new ones live from <feedBase>/api/fights/stream.
                    While empty, it shows the published docs/solvers/data/pro_presets.json.
+   authBase        Address of the NashMax account server (server/auth_server.py), for example
+                   "https://auth.nashmax.com". Sign-in, the Account page and the Mac app hand-off all
+                   talk to <authBase>/api/auth/... While empty, pages opened from localhost, 127.0.0.1,
+                   a Tailscale address or disk look for a local server on port 8788; anywhere else the
+                   Account page runs in a labelled preview mode that keeps accounts in this browser only.
+                   A visitor can also pass ?authBase=<address> (kept for the tab) to point at another server.
    botLogin        Twitch login of the bot account that streamers mod.
    displayHost     The address shown in "nashmax.com/<channel>".
+   dailyUrl        Address of the Daily 5 policy spots published by the training run, for example
+                   "https://feed.nashmax.com/api/daily/{n}.json" ({n} is the daily number). The JSON is
+                   { "version": 1, "spots": [five spots, arcs 1-5] } in the shape documented in
+                   assets/daily-spots.js; a pack that fails validation is ignored. While empty, the Daily 5
+                   plays the labelled Set 19 sample pool.
    modelGames      Verified self-play games count for the home page's self-play section (for
                    example "4M+"). Leave empty until training completes; pass ?model=1 on the home
                    page to preview the staged section locally. */
 window.NASHMAX_CONFIG = {
   twitchClientId: "cnx9e8dm11n5wtz0dvs862qng5h018",
   apiBase: "",
+  authBase: "",
   feedBase: "https://feed.nashmax.com",
   botLogin: "nashmaxbot",
   displayHost: "nashmax.com",
   modelGames: "",
+  dailyUrl: "",
 };

@@ -53,6 +53,24 @@ rhythm. There is no light-mode switch.
   over a meter of lit dots. Units keep their champion portraits inside the team-coloured ring,
   and stars are bright dots; a unit without a portrait becomes a disc of cost-coloured dots with a
   monogram.
+- **Daily 5** (`daily/`, `assets/daily.css`, `daily.js`, `daily-spots.js`): a game page in the same
+  world. A dotted-stroke 4 × 7 hex board carries champion portraits in cost rings (the solver's
+  cost colours), Doto HUD readouts, and the dune field behind it gliding to each spot's odds
+  (`Dune.field(...).set({ probs })`). Each call reveals σ* as dot-matrix bars and a 1st–8th
+  column readout. Verdict colours: coin yellow optimal (σ*'s top line), cyan a playable mixed
+  line, orange an inaccuracy, hot pink a blunder; the same four light the five rail pips and the
+  receipt orbs. σ stays lower case inside upper-case labels (`.sig`).
+
+- **Account** (`account/`, `assets/account.css`, `account.js`, `auth.js`): an Operate page in the
+  same world. Signed out, one Doto headline (`SIGN IN`, cyan emphasis) sits over a backlit dune
+  field, beside one night panel holding provider keys, email forms and codes; Geist everywhere a
+  visitor types. Signed in, the display name is the Doto headline over a tone avatar (initials on
+  cyan, yellow, pink, orange or periwinkle, chosen from the account id), then flat sections:
+  profile, connected accounts, password, sessions; the yellow tile holds the plan. A yellow tint asks
+  to confirm the email; a cyan tint shows dev or preview codes, always labelled. The Mac hand-off is
+  one centred card: app icon, a five-dot wire that lights in sequence, the account, then the pairing
+  code in coin yellow. The header's account control is a pill: white **Sign in**, or the avatar and
+  name on a night chip.
 
 ## Rules
 

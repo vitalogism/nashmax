@@ -1,4 +1,5 @@
-/* Streamers page: sign in, mod the bot, add the overlay. */
+/* Twitch page: connect Twitch, mod the bot, add the overlay. */
+.top__acct:empty { display: none; }
 .crewpage { padding-block: clamp(40px, 8vh, 96px) clamp(80px, 10vw, 140px); }
 .crewpage__title { font-size: clamp(52px, 8.4vw, 124px); max-width: 12ch; }
 .crewpage__title em { display: block; }
@@ -17,9 +18,6 @@
 .step__err { color: var(--bad); font-size: 14.5px; }
 .step__ok { color: var(--good); font-size: 14.5px; }
 .step__meta { color: var(--ink-3); }
-.step__link { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: var(--ink-2); font-size: 15px; }
-.step__link b { color: var(--ink); font-weight: 600; }
-.step__link:hover b { color: var(--ember); }
 
 .who { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 8px; border-radius: var(--r-pill); background: var(--shell); box-shadow: inset 0 0 0 1px var(--hair); }
 .who img { width: 44px; height: 44px; border-radius: 50%; }

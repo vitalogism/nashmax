@@ -1,11 +1,17 @@
-/* NashMax shared behaviour: site root, header, the nashmax.com/<channel> swap, Twitch sign-in, copy. */
+/* NashMax shared behaviour: site root, header, the account control (assets/auth.js), the Twitch channel
+   connection for the chat bot, copy. */
 (function (root) {
   "use strict";
 
   var CFG = root.NASHMAX_CONFIG || {};
-  var ROOT = new URL(root.NM_ROOT || "/", location.origin).href;     // e.g. https://x.github.io/nashmax/
+  // e.g. https://x.github.io/nashmax/. Under file: the origin is the string "null", so resolve against the page itself.
+  var ROOT = (function () {
+    var base = location.origin && location.origin !== "null" ? location.origin : location.href;
+    try { return new URL(root.NM_ROOT || "/", base).href; } catch (e) { return new URL("./", location.href).href; }
+  })();
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
-  var RESERVED = ["watch", "streamers", "solvers", "overlay", "assets", "explorations", "index", "404"];
+  // Top-level paths that are pages, never Twitch channel names.
+  var RESERVED = ["account", "twitch", "daily", "streamers", "solvers", "overlay", "assets", "explorations", "index", "404"];
 
   function store(kind) {
     try { return kind === "local" ? root.localStorage : root.sessionStorage; } catch (e) { return null; }
@@ -21,22 +27,20 @@
     v = v.replace(/^[@#]/, "").replace(/\/.*$/, "");
     return /^[A-Za-z0-9_]{3,25}$/.test(v) ? v.toLowerCase() : null;
   }
-  function watchUrl(channel) {
-    if (!LOCAL && RESERVED.indexOf(channel) === -1) return ROOT + channel;
-    return ROOT + "watch/?c=" + encodeURIComponent(channel);
-  }
-
-  /* ---- Twitch sign-in (implicit grant; the token stays in this tab) ---- */
-  var auth = {
+  /* ---- Twitch channel connection for the chat bot (implicit grant; the token stays in this tab).
+     This is not the NashMax account: that lives in assets/auth.js as NM.account, where Twitch is one
+     of the sign-in providers. ---- */
+  var twitchAuth = {
     user: function () { try { return JSON.parse(get("session", "nm.user") || "null"); } catch (e) { return null; } },
     token: function () { return get("session", "nm.token"); },
+    // streamers/ is the redirect URL registered with Twitch; it forwards the token to twitch/
     redirect: function () { return ROOT + "streamers/"; },
     start: function () {
-      if (!CFG.twitchClientId) { location.href = ROOT + "streamers/#by-hand"; return; }
+      if (!CFG.twitchClientId) { location.href = ROOT + "twitch/#by-hand"; return; }
       var state = Math.random().toString(36).slice(2) + Date.now().toString(36);
       put("session", "nm.oauth_state", state);
       location.href = "https://id.twitch.tv/oauth2/authorize?" + new URLSearchParams({
-        client_id: CFG.twitchClientId, redirect_uri: auth.redirect(), response_type: "token",
+        client_id: CFG.twitchClientId, redirect_uri: twitchAuth.redirect(), response_type: "token",
         scope: "channel:bot", state: state, force_verify: "false",
       });
     },
@@ -62,7 +66,7 @@
         });
     },
     signOut: function () {
-      var token = auth.token();
+      var token = twitchAuth.token();
       if (token && CFG.twitchClientId) {
         fetch("https://id.twitch.tv/oauth2/revoke", { method: "POST", body: new URLSearchParams({ client_id: CFG.twitchClientId, token: token }) }).catch(function () {});
       }
@@ -72,16 +76,16 @@
   };
 
   function renderAuth() {
-    var user = auth.user();
+    var user = twitchAuth.user();
     document.querySelectorAll("[data-signin]").forEach(function (el) {
       if (!el.dataset.label) el.dataset.label = el.innerHTML;
       if (user && el.classList.contains("signin")) {
         el.classList.replace("signin", "me");
         el.innerHTML = '<img alt="" src="' + user.avatar + '">' + escapeHtml(user.name);
-        el.href = ROOT + "streamers/";
+        el.href = ROOT + "twitch/";
       } else if (user) {
         el.textContent = user.name;
-        el.href = ROOT + "streamers/";
+        el.href = ROOT + "twitch/";
       } else if (el.classList.contains("me")) {
         el.classList.replace("me", "signin");
         el.innerHTML = el.dataset.label;
@@ -91,8 +95,9 @@
 
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  /* ---- number rendering for Doto: the font's full stop is a cross, so draw our own dot ---- */
-  function dotNum(text) { return escapeHtml(text).replace(/\./g, '<span class="pt"></span>'); }
+  /* ---- number rendering for Doto: the font's full stop is a cross, so draw our own dot.
+     The real "." stays in the text (visually hidden) so screen readers and copy read "+0.66", not "+066". ---- */
+  function dotNum(text) { return escapeHtml(text).replace(/\./g, '<span class="pt"><span class="sr">.</span></span>'); }
 
   /* ---- copy buttons ---- */
   function wireCopy(scope) {
@@ -135,36 +140,33 @@
       a.addEventListener("click", function () { var d = a.closest("details"); if (d) d.open = false; });
     });
 
-    // every swap form goes to nashmax.com/<channel>
-    document.querySelectorAll("[data-swap]").forEach(function (form) {
-      var input = form.querySelector("input"), err = form.querySelector(".swap__err");
-      input.addEventListener("input", function () { if (err) err.hidden = true; form.removeAttribute("aria-invalid"); });
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var c = parseChannel(input.value);
-        if (!c) {
-          if (err) { err.textContent = input.value.trim() ? "Twitch names are 3–25 letters, numbers or underscores." : "Type a Twitch channel name."; err.hidden = false; }
-          form.setAttribute("aria-invalid", "true");
-          input.focus();
-          return;
-        }
-        location.href = watchUrl(c);
-      });
-    });
-
     document.querySelectorAll("[data-signin]").forEach(function (el) {
       el.addEventListener("click", function (e) {
-        if (auth.user()) return;           // signed in: it is a link to the Streamers page
+        if (twitchAuth.user()) return;     // connected: it is a link to the Twitch page
         e.preventDefault();
-        auth.start();
+        twitchAuth.start();
       });
     });
     renderAuth();
     wireCopy();
+    loadAccount();
   }
 
-  root.NM = { CFG: CFG, ROOT: ROOT, LOCAL: LOCAL, parseChannel: parseChannel, watchUrl: watchUrl, auth: auth,
-    dotNum: dotNum, escapeHtml: escapeHtml, wireCopy: wireCopy, get: get, put: put };
+  /* ---- the account control: assets/auth.js mounts Sign in / the signed-in avatar into the header's
+     [data-account-slot] (or in place of an old header Twitch button). Pages need no script tag of their own. ---- */
+  function loadAccount() {
+    if (root.NM_ACCOUNT_SCRIPT || document.querySelector('script[src$="assets/auth.js"]')) return;
+    root.NM_ACCOUNT_SCRIPT = true;
+    var s = document.createElement("script");
+    s.src = ROOT + "assets/auth.js";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  // NM.auth stays as an alias of NM.twitchAuth for older page scripts; NM.account (auth.js) is the NashMax account.
+  var prev = root.NM || {};
+  root.NM = { CFG: CFG, ROOT: ROOT, LOCAL: LOCAL, RESERVED: RESERVED, parseChannel: parseChannel, twitchAuth: twitchAuth, auth: twitchAuth,
+    dotNum: dotNum, escapeHtml: escapeHtml, wireCopy: wireCopy, get: get, put: put, account: prev.account };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })(window);

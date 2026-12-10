@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
 <title>NashMax · Play like a pro</title>
-<meta name="description" content="NashMax reads the game live and shows the placement odds over the stream. Teamfight Tactics first.">
+<meta name="description" content="Daily 5 puzzles, browser positioning solvers, post-game review, and live Twitch placement odds for Teamfight Tactics.">
 <meta name="theme-color" content="#140c2e">
 <meta property="og:title" content="NashMax · Play like a pro">
-<meta property="og:description" content="Live placement odds over any Teamfight Tactics stream. Swap twitch.tv for nashmax.com.">
+<meta property="og:description" content="Daily 5 puzzles, browser positioning solvers, post-game review, and live Twitch placement odds for Teamfight Tactics.">
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -24,20 +24,19 @@
   <div class="wrap top__bar">
     <a class="logo" href="./" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="assets/brand/sprite.svg#wordmark"/></svg></a>
     <nav class="nav" aria-label="Main">
-      <a href="watch/">Watch</a>
+      <a href="daily/">Daily 5</a>
       <a href="#tutor">Tutor</a>
       <a href="solvers/">Solvers</a>
-      <a href="streamers/">Streamers</a>
+      <a href="twitch/">Twitch</a>
     </nav>
-    <a class="signin" href="streamers/" data-signin><svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-twitch"/></svg>Sign in with Twitch</a>
+    <div class="top__acct" data-account-slot></div>
     <details class="menu">
       <summary aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-menu"/></svg></summary>
       <div class="menu__sheet">
-        <a href="watch/">Watch</a>
+        <a href="daily/">Daily 5</a>
         <a href="#tutor">Tutor</a>
         <a href="solvers/">Solvers</a>
-        <a href="streamers/">Streamers</a>
-        <a href="streamers/" data-signin>Sign in with Twitch</a>
+        <a href="twitch/">Twitch</a>
       </div>
     </details>
   </div>
@@ -50,18 +49,24 @@
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap hero__lead">
       <h1 class="display" id="hero-title"><span class="play" data-hatch>Play</span> <em>like a pro</em></h1>
-      <form class="swap" data-swap novalidate>
-        <label><span class="swap__host" data-host>nashmax.com/</span><input name="channel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourchannel" aria-label="Twitch channel to watch"></label>
-        <button type="submit">Watch</button>
-        <p class="swap__err" role="alert" hidden></p>
-      </form>
+      <div class="hero__cta">
+        <a class="hero__btn hero__btn--primary" href="daily/">
+          <span class="daily-cta__pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Play Daily 5</span>
+          <svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg>
+        </a>
+        <a class="hero__btn hero__btn--secondary" href="solvers/">
+          <span>Positioning Solvers</span>
+          <svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Streamers: the bot and the overlay on your own channel. -->
-  <section class="sec sec--paper" id="streamers" aria-labelledby="streamers-title">
+  <!-- Twitch: the bot and the overlay on your own channel. -->
+  <section class="sec sec--paper" id="twitch" aria-labelledby="twitch-title">
     <div class="wrap">
-      <h2 class="h2 sec__head" id="streamers-title">Add NashMax to your channel</h2>
+      <h2 class="h2 sec__head" id="twitch-title">Add NashMax to your channel</h2>
       <div class="tiles crew">
         <article class="tile tile--k crew__chat">
           <p class="lbl">Your chat · sample</p>
@@ -97,8 +102,8 @@
         </article>
 
         <article class="tile tile--k crew__go">
-          <a class="signin signin--lg" href="streamers/" data-signin><svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-twitch"/></svg>Sign in with Twitch</a>
-          <a class="crew__hand" href="streamers/#by-hand">Set it up by hand<svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg></a>
+          <a class="signin signin--lg" href="twitch/"><svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-twitch"/></svg>Connect Twitch</a>
+          <a class="crew__hand" href="twitch/#by-hand">Set it up by hand<svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg></a>
         </article>
       </div>
     </div>
@@ -154,6 +159,11 @@
           <li><span class="review__n">3</span><span class="lbl">4-2 · AVP</span><p>Slammed the second item early</p><b class="good">−0<span class="pt"></span>31</b></li>
         </ol>
       </figure>
+      <a class="daily-cta" href="daily/">
+        <span class="daily-cta__pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="daily-cta__t">Play today’s Daily 5</span>
+        <svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg>
+      </a>
     </div>
   </section>
 
@@ -201,23 +211,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Close: the mark, the promise, the way in again. -->
-  <section class="close" aria-labelledby="close-title">
-    <canvas class="close__dunes" data-dunes-close aria-hidden="true"></canvas>
-    <div class="wrap close__in">
-      <svg class="close__mark" viewBox="0 0 50 70" aria-hidden="true">
-        <g fill="currentColor"><circle cx="5" cy="5" r="3.7"/><circle cx="45" cy="5" r="3.7"/><circle cx="5" cy="15" r="3.7"/><circle cx="45" cy="15" r="3.7"/><circle cx="15" cy="25" r="3.7"/><circle cx="35" cy="25" r="3.7"/><circle cx="15" cy="45" r="3.7"/><circle cx="35" cy="45" r="3.7"/><circle cx="5" cy="55" r="3.7"/><circle cx="45" cy="55" r="3.7"/><circle cx="5" cy="65" r="3.7"/><circle cx="45" cy="65" r="3.7"/></g>
-        <circle class="close__lit" cx="25" cy="35" r="3.7"/>
-      </svg>
-      <h2 class="h2" id="close-title"><em>Teamfight Tactics</em> is just the start</h2>
-      <form class="swap" data-swap novalidate>
-        <label><span class="swap__host" data-host>nashmax.com/</span><input name="channel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourchannel" aria-label="Twitch channel to watch"></label>
-        <button type="submit">Watch</button>
-        <p class="swap__err" role="alert" hidden></p>
-      </form>
-    </div>
-  </section>
 </main>
 
 <footer class="foot">
@@ -225,7 +218,7 @@
     <div class="foot__row">
       <a class="logo" href="./" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="assets/brand/sprite.svg#wordmark"/></svg></a>
       <span>© 2026 NashMax</span>
-      <nav class="foot__links" aria-label="Footer"><a href="watch/">Watch</a><a href="#tutor">Tutor</a><a href="solvers/">Solvers</a><a href="streamers/">Streamers</a></nav>
+      <nav class="foot__links" aria-label="Footer"><a href="daily/">Daily 5</a><a href="#tutor">Tutor</a><a href="solvers/">Solvers</a><a href="twitch/">Twitch</a></nav>
     </div>
     <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. Numbers marked sample are demonstrations, not real games.</p>
   </div>

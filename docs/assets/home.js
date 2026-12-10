@@ -1,4 +1,4 @@
-/* Home page: the dune fields, the sample stream, the widgets. Everything numeric here is sample data. */
+/* Home page: the dune field, the review chart, the widgets. Everything numeric here is sample data. */
 (function () {
   "use strict";
   var S = window.NM_SAMPLE;
@@ -15,13 +15,6 @@
     var fs = parseFloat(getComputedStyle(el).fontSize);
     NMHatch.mount(el, { color: el.dataset.hatchColor || "#ff3d8b", gap: Math.max(4, fs / 25), width: Math.max(1.4, fs / 72) });
   });
-
-  /* Close: the same dunes seen low, backlit by a pink horizon. */
-  var close = document.querySelector("[data-dunes-close]");
-  if (close) Dune.field(close, {
-    preset: "backlit", horizon: 0.74, bottom: 1.15, ridges: 34, step: 3, amp: 0.12, lift: 0.4, speed: 0.3, swell: 0.14,
-    dot: 1.1, grain: 0.3, probs: S[2].probs,
-  }, 30);
 
   /* The OBS tile shows the overlay itself, holding one sample frame. */
   var still = document.querySelector("[data-nmo-static]");

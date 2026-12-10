@@ -11,6 +11,9 @@
    Dune.terrain(ctx, W, H, t, opts)   -> draws the layered ridges
    Dune.profile(probs)                -> smooth 0..1 height function over u in [0, 1]
 
+   Dune.field(...) returns { set(patch) }: set({ probs }) glides the terrain to a new placement
+   distribution over about a second (instantly with reduced motion); other keys apply at once.
+
    This file also runs inside the worker (dune-worker.js imports it), so the drawing core touches
    no DOM. */
 (function (root) {
@@ -128,8 +131,25 @@
     },
   };
 
+  /* A field's odds can change while it runs: the terrain eases from the old shape to the new one. */
+  function retarget(o, patch, now) {
+    for (var k in patch) {
+      if (k === "dur") continue;
+      if (k === "probs" && o.probs && !o.reduced) o.tween = { from: probsAt(o, now), t0: now, dur: patch.dur || 1100 };
+      o[k] = patch[k];
+    }
+  }
+  function probsAt(o, now) {
+    var tw = o.tween;
+    if (!tw || !o.probs) return o.probs;
+    var p = Math.min(1, (now - tw.t0) / tw.dur);
+    if (p >= 1) { o.tween = null; return o.probs; }
+    var e = 1 - Math.pow(1 - p, 3);
+    return o.probs.map(function (v, i) { return tw.from[i] + (v - tw.from[i]) * e; });
+  }
+
   /* Draws one frame of a named field: optional glow, then the terrain. Shared by worker and fallback. */
-  function drawField(ctx, W, H, t, o) {
+  function drawField(ctx, W, H, t, o, now) {
     var preset = PRESETS[o.preset] || PRESETS.arcade;
     if (preset.glow) {
       var gl = preset.glow, g = ctx.createRadialGradient(W * gl[0], H * gl[1], 0, W * gl[0], H * gl[1], Math.max(W, H) * gl[2]);
@@ -139,6 +159,7 @@
     var tall = H > W * 1.1, opts = {};
     for (var k in o) opts[k] = o[k];
     if (tall && o.tall) for (var j in o.tall) opts[j] = o.tall[j];
+    if (o.tween) opts.probs = probsAt(o, now == null ? 0 : now);
     opts.ground = preset.ground; opts.crest = preset.crest;
     terrain(ctx, W, H, t, opts);
   }
@@ -181,22 +202,28 @@
     var worker = null;
     if (canvas.transferControlToOffscreen && root.Worker && SELF_URL) {
       try {
-        var off = canvas.transferControlToOffscreen();
+        // the worker first: if it is refused (a page opened from disk), the canvas keeps its own context
         worker = new Worker(SELF_URL.replace(/dune\.js(\?.*)?$/, "dune-worker.js"));
+        var off = canvas.transferControlToOffscreen();
         var sz = canvasSize(canvas);
         worker.postMessage({ type: "init", canvas: off, opts: opts, fps: fps || 30, reduced: REDUCED, W: sz.W, H: sz.H, dpr: sz.dpr }, [off]);
-      } catch (e) { worker = null; }
+      } catch (e) { if (worker) worker.terminate(); worker = null; }
     }
-    if (!worker) return run(canvas, function (ctx, W, H, t) { drawField(ctx, W, H, t, opts); }, fps);
+    if (!worker) {
+      opts.reduced = REDUCED;
+      var r = run(canvas, function (ctx, W, H, t) { drawField(ctx, W, H, t, opts, performance.now()); }, fps);
+      r.set = function (patch) { retarget(opts, patch, performance.now()); r.redraw(); };
+      return r;
+    }
     var send = function (m) { worker.postMessage(m); };
     new ResizeObserver(function () { var s = canvasSize(canvas); send({ type: "size", W: s.W, H: s.H, dpr: s.dpr }); }).observe(canvas);
     var vis = true, pause = function () { send({ type: "run", on: vis && !document.hidden }); };
     new IntersectionObserver(function (e) { vis = e[0].isIntersecting; pause(); }).observe(canvas);
     document.addEventListener("visibilitychange", pause);
-    return { worker: worker };
+    return { worker: worker, set: function (patch) { send({ type: "opts", patch: patch }); } };
   }
 
-  var api = { run: run, field: field, terrain: terrain, drawField: drawField, profile: profile, mix: mix, band: band, hex: hex,
+  var api = { run: run, field: field, terrain: terrain, drawField: drawField, retarget: retarget, probsAt: probsAt, profile: profile, mix: mix, band: band, hex: hex,
     presets: PRESETS, arcade: PRESETS.arcade, backlit: PRESETS.backlit, REDUCED: REDUCED };
   root.Dune = api;
 })(typeof window !== "undefined" ? window : self);
