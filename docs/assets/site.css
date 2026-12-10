@@ -84,15 +84,25 @@ input { caret-color: var(--ember); }
 .top__bar { display: flex; align-items: center; gap: 28px; height: 76px; }
 .logo { display: flex; align-items: center; color: var(--ink); }
 .logo svg { height: 19px; width: auto; aspect-ratio: 410 / 70; }
-.nav { display: flex; align-items: center; gap: 30px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--ink-2); }
-.nav a { transition: color .2s; }
+/* The bar speaks in the label voice (Geist Mono, upper case, tracked), the cabinet's control
+   legends. The current page is one lit dot under its name, the logo's dot language; hover shows
+   the same dot unlit. */
+.nav { display: flex; align-items: center; gap: 30px; margin-left: auto; font: 500 13px/1 var(--mono); letter-spacing: .11em; text-transform: uppercase; color: var(--ink-2); }
+.nav a { position: relative; padding: 12px 6px; margin: 0 calc(-6px - .11em) 0 -6px; border-radius: 10px; transition: color .2s; }
+.nav a::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 5px; height: 5px; margin-left: calc(-2.5px - .055em); border-radius: 50%; background: var(--ember); box-shadow: 0 0 8px var(--ember-glow); opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s var(--ease), background-color .2s, box-shadow .2s; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+.nav a:hover::after { opacity: 1; transform: none; background: var(--ink-3); box-shadow: none; }
+.nav a[aria-current="page"]::after { opacity: 1; transform: none; background: var(--ember); box-shadow: 0 0 8px var(--ember-glow); }
 .menu { display: none; margin-left: auto; position: relative; }
 .menu summary { list-style: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--shell-2); box-shadow: inset 0 0 0 1px var(--hair); cursor: pointer; }
 .menu summary::-webkit-details-marker { display: none; }
-.menu__sheet { position: absolute; right: 0; top: 54px; width: 220px; padding: 8px; border-radius: 22px; background: var(--shell-2); box-shadow: inset 0 0 0 1px var(--hair), 0 24px 60px rgb(0 0 0 / .6); display: grid; }
-.menu__sheet a { padding: 12px 14px; border-radius: 14px; font-weight: 500; }
-.menu__sheet a:hover { background: var(--shell-3); }
+.menu__sheet { position: absolute; right: 0; top: 54px; width: 232px; padding: 8px; border-radius: 22px; background: var(--shell-2); box-shadow: inset 0 0 0 1px var(--hair), 0 24px 60px rgb(0 0 0 / .6); display: grid; }
+/* the sheet is a select list: a dot column, lit beside the current page */
+.menu__sheet a { display: flex; align-items: center; gap: 12px; padding: 14px 14px; border-radius: 14px; font: 500 13px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); overflow: hidden; }
+.menu__sheet a::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #3b2d78; }
+.menu__sheet a:hover { background: var(--shell-3); color: var(--ink); }
+.menu__sheet a[aria-current="page"] { color: var(--ink); }
+.menu__sheet a[aria-current="page"]::before { background: var(--ember); box-shadow: 0 0 8px var(--ember-glow); }
 
 /* Twitch sign-in, and the signed-in chip that replaces it */
 .signin { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 14px; border-radius: var(--r-pill); background: var(--ink); color: var(--black); font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform .2s var(--ease), background-color .2s; }
@@ -254,12 +264,13 @@ input { caret-color: var(--ember); }
 /* ---------- account control (assets/auth.js mounts it into [data-account-slot]) ---------- */
 .top__acct { display: flex; align-items: center; flex: none; }
 .nav + .top__acct { margin-left: -6px; }
-.acct { display: inline-flex; align-items: center; gap: 10px; height: 44px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px; white-space: nowrap;
+/* Same label voice as the nav, one weight up; the name reads like a high-score entry. */
+.acct { display: inline-flex; align-items: center; gap: 10px; height: 44px; border-radius: var(--r-pill); font: 600 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
   transition: background-color .2s, box-shadow .2s, transform .2s var(--ease); }
-.acct--out { padding: 0 20px; background: var(--ink); color: var(--black); }
-.acct--out:hover { background: #fff; }
+.acct--out { padding: 0 calc(22px - .1em) 0 22px; background: var(--ink); color: var(--black); }
+.acct--out:hover { background: #fff; box-shadow: 0 6px 22px rgb(255 61 139 / .28); }
 .acct--out:active { transform: scale(.98); }
-.acct--in { padding: 0 16px 0 5px; background: var(--shell-2); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); max-width: 220px; }
+.acct--in { padding: 0 calc(18px - .1em) 0 5px; background: var(--shell-2); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); max-width: 240px; font-weight: 500; }
 .acct--in:hover { background: var(--shell-3); }
 .acct--in[aria-current="page"] { box-shadow: inset 0 0 0 1.5px rgb(255 61 139 / .55); }
 .acct__name { overflow: hidden; text-overflow: ellipsis; }
@@ -272,8 +283,8 @@ input { caret-color: var(--ember); }
 @media (max-width: 880px) {
   .top__bar > .top__acct { margin-left: auto; }
   .top__acct + .menu { margin-left: -14px; }
-  .acct { height: 40px; font-size: 14px; }
-  .acct--out { padding: 0 16px; }
+  .acct { height: 40px; font-size: 12.5px; }
+  .acct--out { padding: 0 calc(17px - .1em) 0 17px; }
   .acct--in { padding: 0 4px; width: 40px; justify-content: center; }
   .acct--in .acct__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .acct__av { width: 32px; height: 32px; font-size: 12px; }
