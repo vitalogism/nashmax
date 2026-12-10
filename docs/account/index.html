@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
 <title>Account · NashMax</title>
-<meta name="description" content="Sign in to NashMax, manage your profile, connected accounts and sessions, and sign in to NashMax Capture for Mac.">
+<meta name="description" content="Sign in to NashMax, manage your profile, connected accounts and sessions, and sign in to NashMax Capture for Mac and Windows.">
 <meta name="theme-color" content="#140c2e">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -63,8 +63,8 @@
     <div class="wrap gate__in">
       <div class="gate__head">
         <div class="appask" data-appask hidden>
-          <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="56" height="56">
-          <p><b>NashMax Capture for Mac</b> is asking to sign in<span data-appask-device></span>. Sign in first, then approve it.</p>
+          <span class="appmark"><img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="56" height="56"><span class="appmark__os" aria-hidden="true"><svg class="ico"><use data-app-os href="../assets/brand/sprite.svg#i-apple"/></svg></span></span>
+          <p><b data-app-name>NashMax Capture for Mac</b> is asking to sign in<span data-appask-device></span>. Sign in first, then approve it.</p>
         </div>
         <h1 class="display gate__title" data-title tabindex="-1">Sign <em>in</em></h1>
       </div>
@@ -172,14 +172,14 @@
   <section class="wrap mac" data-v="mac" hidden>
     <div class="mac__card">
       <div class="mac__pair" aria-hidden="true">
-        <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="72" height="72">
+        <span class="appmark appmark--lg"><img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="72" height="72"><span class="appmark__os"><svg class="ico"><use data-app-os href="../assets/brand/sprite.svg#i-apple"/></svg></span></span>
         <span class="mac__wire"><i></i><i></i><i></i><i></i><i></i></span>
         <span class="av av--lg" data-mac-av></span>
       </div>
       <h1 class="mac__title" tabindex="-1" data-mac-title>Sign in to NashMax Capture</h1>
 
       <div data-mac-step="ask">
-        <p class="mac__lead"><b>NashMax Capture for Mac</b><span data-mac-device></span> wants to use your NashMax account. It will see your profile and stay signed in until you sign it out.</p>
+        <p class="mac__lead"><b data-app-name>NashMax Capture for Mac</b><span data-mac-device></span> wants to use your NashMax account. It will see your profile and stay signed in until you sign it out.</p>
         <div class="mac__who" data-mac-who></div>
         <p class="msg msg--err" data-mac-err role="alert" hidden></p>
         <div class="mac__acts">
@@ -280,15 +280,25 @@
         <div class="tile tile--y plan">
           <span class="lbl">Plan</span>
           <b class="dotnum plan__name" data-plan></b>
-          <p>Daily 5, the solvers, the Twitch overlay and NashMax Capture for Mac, with this one account.</p>
+          <p>Daily 5, the solvers, the Twitch overlay and NashMax Capture for Mac and Windows, with this one account.</p>
         </div>
         <div class="tile tile--k macapp">
-          <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="52" height="52">
-          <div><b>NashMax Capture for Mac</b><p data-macapp-state></p></div>
+          <div class="macapp__head">
+            <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="52" height="52">
+            <div>
+              <b>NashMax Capture</b>
+              <span class="macapp__os"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-apple"/></svg>Mac<svg class="ico ico--win" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-windows"/></svg>Windows</span>
+            </div>
+          </div>
+          <p data-macapp-state></p>
+          <div class="macapp__dl" data-macapp-dl hidden>
+            <a class="alt alt--sm" data-dl="mac" href="https://github.com/vitalogism/nashmax/releases/latest" rel="noopener" aria-label="Download NashMax Capture for Mac"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-apple"/></svg>Mac</a>
+            <a class="alt alt--sm" data-dl="windows" href="https://github.com/vitalogism/nashmax/releases/latest" rel="noopener" aria-label="Download NashMax Capture for Windows"><svg class="ico ico--win" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-windows"/></svg>Windows</a>
+          </div>
         </div>
         <section class="danger" aria-labelledby="h-del">
           <h2 class="danger__h" id="h-del">Delete account</h2>
-          <p>Removes your profile, connected accounts and every session, here and in the Mac app. This can’t be undone.</p>
+          <p>Removes your profile, connected accounts and every session, here and in the desktop app. This can’t be undone.</p>
           <button type="button" class="alt alt--sm alt--bad" data-del-open>Delete account…</button>
           <form class="form" data-del-form novalidate hidden>
             <input type="text" name="username" autocomplete="username" data-username hidden aria-hidden="true" tabindex="-1">
@@ -318,7 +328,7 @@
       <span>© 2026 NashMax</span>
       <nav class="foot__links" aria-label="Footer"><a href="../daily/">Daily 5</a><a href="../#tutor">Tutor</a><a href="../solvers/">Solvers</a><a href="../twitch/">Twitch</a></nav>
     </div>
-    <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. Google, Discord and Apple are trademarks of their owners.</p>
+    <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. Google, Discord, Apple, Mac and Windows are trademarks of their owners.</p>
   </div>
 </footer>
 

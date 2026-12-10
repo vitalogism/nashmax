@@ -5,8 +5,8 @@
 
 Starts the server on a free port with a throwaway SQLite database in /tmp (removed afterwards) and
 walks every flow: register, verify email, sign in, wrong password, magic code, forgot and reset,
-change password, profile and Riot ID, provider connect and disconnect (sandbox OAuth), the Mac app's
-PKCE S256 hand-off (including a wrong verifier and code reuse), refresh rotation and reuse
+change password, profile and Riot ID, provider connect and disconnect (sandbox OAuth), the Mac and Windows
+apps' PKCE S256 hand-off (including a wrong verifier and code reuse), refresh rotation and reuse
 detection, sessions and revoke, sign-out everywhere, and account deletion.
 """
 import base64
@@ -88,6 +88,25 @@ def oauth_sandbox(cl, start_status, start_json, verified=False, email="sandbox@e
     return st, page.decode(), st2, hdrs.get("Location", "")
 
 
+def migration_check(tmp):
+    """An auth database from before the Windows app gains desktop_codes.platform, and its codes read as Mac codes."""
+    print("schema migration")
+    sys.path.insert(0, HERE)
+    import auth_server
+    old = os.path.join(tmp, "old.sqlite3")
+    with sqlite3.connect(old) as c:
+        c.execute("CREATE TABLE desktop_codes (code_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, challenge TEXT NOT NULL, state TEXT NOT NULL, "
+                  "redirect_uri TEXT NOT NULL, device_label TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, used_at INTEGER)")
+        c.execute("INSERT INTO desktop_codes VALUES ('h', 'u', 'c', 's', 'nashmax://auth/callback', 'Old Mac', 1, 2, NULL)")
+    auth_server.Store(old)
+    auth_server.Store(old)    # a second start must not try to add the column again
+    with sqlite3.connect(old) as c:
+        row = c.execute("SELECT platform FROM desktop_codes WHERE code_hash='h'").fetchone()
+    check("an old database gains desktop_codes.platform, defaulting to mac", row == ("mac",), row)
+    check("platform aliases resolve", [auth_server.desktop_platform(b, None) for b in ({"platform": "Windows"}, {"client": "win32"}, {"client": "mac"}, {"client": "web"}, {})]
+          == ["windows", "windows", "mac", None, None])
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="nashmax-auth-test-", dir="/tmp")
     db = os.path.join(tmp, "auth.sqlite3")
@@ -107,6 +126,7 @@ def main():
                     break
             except OSError:
                 time.sleep(0.05)
+        migration_check(tmp)
         run(cl, db)
     finally:
         proc.terminate()
@@ -298,13 +318,56 @@ def run(cl, db):
     st, j, *_ = cl.call("POST", "/api/auth/desktop/token", {"code": auth["code"], "code_verifier": verifier}, origin=None)
     check("authorization code is single use", st == 400, j)
 
+    st, j, *_ = cl.call("POST", "/api/auth/desktop/authorize", {**req, "platform": "linux"}, token=tok)
+    check("an unknown platform falls back to the Mac app", st == 200 and j["platform"] == "mac", j)
+
+    print("Windows app PKCE S256 hand-off")
+    wverifier = base64.urlsafe_b64encode(secrets.token_bytes(48)).rstrip(b"=").decode()
+    wchallenge = base64.urlsafe_b64encode(hashlib.sha256(wverifier.encode()).digest()).rstrip(b"=").decode()
+    wstate = secrets.token_urlsafe(16)
+    wreq = {"code_challenge": wchallenge, "code_challenge_method": "S256", "state": wstate, "redirect_uri": "nashmax://auth/callback",
+            "device_label": "DESKTOP-TFT", "platform": "windows"}
+    st, j, *_ = cl.call("POST", "/api/auth/desktop/authorize", {**wreq, "code_challenge_method": "plain"}, token=tok)
+    check("Windows authorize refuses plain PKCE too", st == 400, j)
+    st, wauth, *_ = cl.call("POST", "/api/auth/desktop/authorize", wreq, token=tok)
+    check("Windows authorize mints a code for the Windows app", st == 200 and wauth["platform"] == "windows" and re.fullmatch(r"NMX-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}", wauth["code"]), wauth)
+    check("Windows redirect uses the same nashmax:// callback", wauth["redirect"].startswith("nashmax://auth/callback?code=") and "state=" + urllib.parse.quote(wstate) in wauth["redirect"], wauth["redirect"])
+    with sqlite3.connect(db) as c:
+        stored = c.execute("SELECT platform, device_label FROM desktop_codes WHERE used_at IS NULL ORDER BY created_at DESC, rowid DESC LIMIT 1").fetchone()
+    check("the code row remembers the Windows platform", stored == ("windows", "DESKTOP-TFT"), stored)
+    st, j, *_ = cl.call("POST", "/api/auth/desktop/token", {"code": wauth["code"], "code_verifier": verifier}, origin=None, ua="NashMaxCapture/0.1 (Windows)")
+    check("Windows token exchange rejects the Mac app's verifier", st == 400 and j["error"]["code"] == "invalid_grant", j)
+    st, wauth, *_ = cl.call("POST", "/api/auth/desktop/authorize", {**wreq, "platform": None, "client": "windows"}, token=tok)
+    check("authorize also accepts client: windows", st == 200 and wauth["platform"] == "windows", wauth)
+    st, win, *_ = cl.call("POST", "/api/auth/desktop/token", {"code": wauth["code"], "code_verifier": wverifier, "redirect_uri": "nashmax://auth/callback"}, origin=None, ua="NashMaxCapture/0.1 (Windows)")
+    check("Windows token exchange returns tokens and the profile", st == 200 and win["access_token"] and win["refresh_token"].startswith("nmr_") and win["user"]["email"] == email, win)
+    st, j, *_ = cl.call("POST", "/api/auth/desktop/token", {"code": wauth["code"], "code_verifier": wverifier}, origin=None)
+    check("Windows authorization code is single use", st == 400, j)
+    st, j, *_ = cl.call("GET", "/api/auth/me", token=win["access_token"])
+    check("Windows access token works and its session is a windows client", st == 200 and j["session"]["client"] == "windows" and j["session"]["device_label"] == "NashMax Capture (Windows) · DESKTOP-TFT", j)
+    with sqlite3.connect(db) as c:
+        ttl = c.execute("SELECT expires_at - created_at FROM sessions WHERE id=?", (win["session_id"],)).fetchone()[0]
+    check("Windows sessions get the long desktop refresh lifetime", ttl == 90 * 24 * 3600, ttl)
+    st, wr, *_ = cl.call("POST", "/api/auth/refresh", {"refresh_token": win["refresh_token"]}, origin=None)
+    check("Windows refresh rotates", st == 200 and wr["refresh_token"] != win["refresh_token"], wr)
+    st, wpw, *_ = cl.call("POST", "/api/auth/login", {"email": email, "password": pw3, "client": "windows", "device_label": "GAMING-RIG"}, ua="NashMaxCapture/0.1 (Windows)")
+    check("the Windows app can sign in directly with a password", st == 200 and wpw["user"]["email"] == email, wpw)
+
     print("sessions")
     st, j, *_ = cl.call("GET", "/api/auth/sessions", token=tok)
     kinds = [s["kind"] for s in j["sessions"]]
     macs = [s for s in j["sessions"] if s["client"] == "mac"]
+    wins = {s["device_label"]: s for s in j["sessions"] if s["client"] == "windows"}
     check("sessions list both web and Mac app sessions", st == 200 and "Web browser" in kinds and "NashMax Capture for Mac" in kinds, j)
     check("Mac session is labelled with the device", macs and macs[0]["device_label"] == "NashMax Capture (macOS) · Ada's MacBook Pro", macs)
+    check("sessions list the Windows app sessions by kind", set(wins) == {"NashMax Capture (Windows) · DESKTOP-TFT", "NashMax Capture (Windows) · GAMING-RIG"}
+          and all(s["kind"] == "NashMax Capture for Windows" for s in wins.values()), wins)
     check("exactly one session is marked current", sum(s["current"] for s in j["sessions"]) == 1, j)
+    st, j, *_ = cl.call("DELETE", "/api/auth/sessions/" + win["session_id"], token=tok)
+    check("revoke the Windows session from the web", st == 200 and j["current"] is False, j)
+    st, j, *_ = cl.call("POST", "/api/auth/refresh", {"refresh_token": wr["refresh_token"]}, origin=None)
+    check("revoked Windows refresh token stops working", st == 401, j)
+    cl.call("POST", "/api/auth/logout", {"refresh_token": wpw["refresh_token"]}, origin=None)
 
     print("refresh rotation")
     st, r1, *_ = cl.call("POST", "/api/auth/refresh", {"refresh_token": mac["refresh_token"]}, origin=None)

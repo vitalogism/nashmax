@@ -1,4 +1,4 @@
-/* Account page controller: every signed-out flow, the Mac app hand-off, and the signed-in account.
+/* Account page controller: every signed-out flow, the desktop app (Mac and Windows) hand-off, and the signed-in account.
    All requests go through NM.account (assets/auth.js). */
 (function () {
   "use strict";
@@ -11,14 +11,37 @@
   var params = new URLSearchParams(location.search);
   var frag = new URLSearchParams(location.hash.slice(1));
 
-  /* ------------------------------------------------------------------ the Mac app request, if any */
-  var APP = params.get("app") === "mac" ? {
-    state: params.get("state") || "",
-    code_challenge: params.get("code_challenge") || "",
-    code_challenge_method: params.get("code_challenge_method") || "S256",
-    redirect_uri: params.get("redirect_uri") || "nashmax://auth/callback",
-    device_label: (params.get("device") || "").slice(0, 40),
-  } : null;
+  /* ------------------------------------------------------------------ the desktop app request, if any
+     ?app=mac | windows | desktop. "desktop" names the platform with ?platform=, else this browser's OS. */
+  var DESKTOP = {
+    mac: { name: "NashMax Capture for Mac", device: "Mac", icon: "i-apple" },
+    windows: { name: "NashMax Capture for Windows", device: "Windows PC", icon: "i-windows" },
+  };
+  function platformOf(v) {
+    v = String(v || "").toLowerCase();
+    return /^(windows|win|win32|win64)$/.test(v) ? "windows" : /^(mac|macos|darwin|osx)$/.test(v) ? "mac" : "";
+  }
+  // download links (data-dl) follow NASHMAX_CONFIG.downloads; the releases page in the HTML is the fallback
+  var DL = (window.NASHMAX_CONFIG && window.NASHMAX_CONFIG.downloads) || {};
+  $$("[data-dl]").forEach(function (a) {
+    var url = String(DL[a.dataset.dl] || "").trim();
+    if (/^https?:\/\/\S+$/i.test(url)) a.href = url;
+  });
+
+  var APP = (function () {
+    var app = String(params.get("app") || "").toLowerCase();
+    var platform = platformOf(app) || (app === "desktop" ? platformOf(params.get("platform")) || (/Windows/.test(navigator.userAgent) ? "windows" : "mac") : "");
+    if (!platform) return null;
+    return {
+      platform: platform,
+      name: DESKTOP[platform].name,
+      state: params.get("state") || "",
+      code_challenge: params.get("code_challenge") || "",
+      code_challenge_method: params.get("code_challenge_method") || "S256",
+      redirect_uri: params.get("redirect_uri") || "nashmax://auth/callback",
+      device_label: (params.get("device") || params.get("device_label") || "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 40),
+    };
+  })();
   var APP_OK = !!APP && APP.state.length >= 8 && /^[A-Za-z0-9_-]{43}$/.test(APP.code_challenge) && APP.code_challenge_method === "S256" && APP.redirect_uri === "nashmax://auth/callback";
 
   // where to go after signing in: a path on this site only
@@ -95,7 +118,7 @@
   }
   function cleanUrl(keepApp) {
     var q = new URLSearchParams();
-    if (keepApp && APP) ["app", "state", "code_challenge", "code_challenge_method", "redirect_uri", "device"].forEach(function (k) { if (params.get(k)) q.set(k, params.get(k)); });
+    if (keepApp && APP) ["app", "platform", "state", "code_challenge", "code_challenge_method", "redirect_uri", "device", "device_label"].forEach(function (k) { if (params.get(k)) q.set(k, params.get(k)); });
     if (NEXT) q.set("next", NEXT);
     var s = q.toString();
     history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
@@ -362,6 +385,7 @@
     if (!u) { showAuth(); return; }
     avatar($("[data-mac-av]"), u);
     $("[data-mac-device]").textContent = APP.device_label ? " on “" + APP.device_label + "”" : "";
+    appNames();
     $("[data-mac-who]").innerHTML = '<span class="av av--md" data-tone="' + ((u.avatar_hue || 0) % 5) + '">' + esc(u.initials) + "</span><div><b>" + esc(u.display_name) + "</b><span>" + esc(u.email || "No email on this account") + "</span></div>";
     $("[data-mac-err]").hidden = true;
     macStep("ask");
@@ -369,7 +393,7 @@
   $("[data-mac-allow]").addEventListener("click", function () {
     var btn = this, err = $("[data-mac-err]");
     busy(btn, true); err.hidden = true;
-    A.desktopAuthorize({ code_challenge: APP.code_challenge, code_challenge_method: "S256", state: APP.state, redirect_uri: APP.redirect_uri, device_label: APP.device_label || "Mac" })
+    A.desktopAuthorize({ code_challenge: APP.code_challenge, code_challenge_method: "S256", state: APP.state, redirect_uri: APP.redirect_uri, device_label: APP.device_label || DESKTOP[APP.platform].device, platform: APP.platform, client: APP.platform })
       .then(function (res) {
         $("[data-mac-code]").textContent = res.code;
         $("[data-mac-open]").href = res.redirect;
@@ -396,12 +420,18 @@
   });
   $("[data-mac-switch]").addEventListener("click", function () { A.signOut().then(function () { showAuth(); }); });
 
+  // the app's name and OS mark wherever the hand-off mentions it
+  function appNames() {
+    $$("[data-app-name]").forEach(function (el) { el.textContent = APP.name; });
+    $$("[data-app-os]").forEach(function (el) { el.setAttribute("href", "../assets/brand/sprite.svg#" + DESKTOP[APP.platform].icon); });
+  }
+
   /* ------------------------------------------------------------------ signed in: the account */
   function showAuth(m) {
     show("auth", true);
     var ask = $("[data-appask]");
     ask.hidden = !(APP && APP_OK);
-    if (APP) $("[data-appask-device]").textContent = APP.device_label ? " on “" + APP.device_label + "”" : "";
+    if (APP) { $("[data-appask-device]").textContent = APP.device_label ? " on “" + APP.device_label + "”" : ""; appNames(); }
     providerNote();
     setMode(m || "signin", { keepErr: true });
   }
@@ -525,12 +555,16 @@
   function loadSessions() {
     var list = $("[data-sessions]");
     return A.sessions().then(function (r) {
-      var macs = r.sessions.filter(function (s) { return s.client === "mac"; }).length;
-      $("[data-macapp-state]").textContent = macs ? "Signed in on " + macs + (macs === 1 ? " Mac." : " Macs.") : "Not signed in on a Mac yet. In NashMax Capture, choose Sign in.";
+      var n = function (k) { return r.sessions.filter(function (s) { return s.client === k; }).length; };
+      var macs = n("mac"), wins = n("windows"), parts = [];
+      if (macs) parts.push(macs + (macs === 1 ? " Mac" : " Macs"));
+      if (wins) parts.push(wins + (wins === 1 ? " Windows PC" : " Windows PCs"));
+      $("[data-macapp-state]").textContent = parts.length ? "Signed in on " + parts.join(" and ") + "." : "Not signed in on desktop yet. Install it, then choose Sign in.";
+      $("[data-macapp-dl]").hidden = !!parts.length;
       $("[data-signout-others]").hidden = r.sessions.length < 2;
       list.innerHTML = r.sessions.map(function (s) {
-        var mac = s.client === "mac";
-        return '<li class="row"><span class="row__ic"><svg class="ico" aria-hidden="true"><use href="' + (mac ? "#i-laptop" : "#i-globe") + '"/></svg></span>' +
+        var app = DESKTOP[s.client];
+        return '<li class="row"><span class="row__ic"><svg class="ico" aria-hidden="true"><use href="' + (app ? "../assets/brand/sprite.svg#" + app.icon : "#i-globe") + '"/></svg></span>' +
           '<div class="row__t"><b>' + esc(s.device_label) + "</b><span>" + esc(s.kind) + " · " + (s.current ? '<span class="is-here">this browser</span>' : esc(ago(s.last_seen))) + "</span></div>" +
           '<button type="button" class="alt" data-sess="' + esc(s.id) + '" data-current="' + (s.current ? 1 : 0) + '" aria-label="Sign out ' + esc(s.device_label) + '">Sign out</button></li>';
       }).join("") || '<li class="rows__empty">No active sessions.</li>';

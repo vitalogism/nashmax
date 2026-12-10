@@ -64,6 +64,11 @@ CODE_TTL = {"verify": 24 * 3600, "magic": 15 * 60, "reset": 30 * 60}
 CODE_ATTEMPTS = 5
 DESKTOP_CODE_TTL = 120
 DESKTOP_REDIRECT = "nashmax://auth/callback"
+# NashMax Capture desktop apps: session client -> (OS name in the session label, session kind, default device label)
+DESKTOP_APPS = {
+    "mac": ("macOS", "NashMax Capture for Mac", "Mac"),
+    "windows": ("Windows", "NashMax Capture for Windows", "Windows PC"),
+}
 OAUTH_STATE_TTL = 10 * 60
 HANDOFF_TTL = 60
 MAX_BODY = 64 * 1024
@@ -187,6 +192,23 @@ def password_problem(pw, email: str | None = None) -> str | None:
     return None
 
 
+def desktop_platform(body, default: str | None = "mac") -> str | None:
+    """Which NashMax Capture build is asking: "platform" or "client" of "mac" | "windows" (a few aliases accepted).
+    Returns `default` when neither names a desktop app (older Mac builds send nothing, so desktop routes default to "mac")."""
+    body = body or {}
+    for key in ("platform", "client"):
+        v = str(body.get(key) or "").strip().lower()
+        if v in ("mac", "macos", "darwin", "osx"):
+            return "mac"
+        if v in ("windows", "win", "win32", "win64"):
+            return "windows"
+    return default
+
+
+def desktop_label(platform: str, device: str) -> str:
+    return f"NashMax Capture ({DESKTOP_APPS[platform][0]}) · {device}"
+
+
 def initials(name: str, email: str | None) -> str:
     parts = [p for p in re.split(r"[\s._-]+", name or "") if p]
     if len(parts) >= 2:
@@ -281,6 +303,7 @@ CREATE TABLE IF NOT EXISTS handoffs (
 CREATE TABLE IF NOT EXISTS desktop_codes (
   code_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   challenge TEXT NOT NULL, state TEXT NOT NULL, redirect_uri TEXT NOT NULL, device_label TEXT NOT NULL,
+  platform TEXT NOT NULL DEFAULT 'mac',
   created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, used_at INTEGER);
 CREATE TABLE IF NOT EXISTS outbox (
   id INTEGER PRIMARY KEY AUTOINCREMENT, to_email TEXT NOT NULL, purpose TEXT NOT NULL, subject TEXT NOT NULL,
@@ -294,6 +317,9 @@ class Store:
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
         with self.conn() as c:
             c.executescript(SCHEMA)
+            # databases made before the Windows app have no desktop_codes.platform: every code there was a Mac's
+            if "platform" not in {r["name"] for r in c.execute("PRAGMA table_info(desktop_codes)")}:
+                c.execute("ALTER TABLE desktop_codes ADD COLUMN platform TEXT NOT NULL DEFAULT 'mac'")
 
     def conn(self) -> sqlite3.Connection:
         c = sqlite3.connect(self.path, timeout=10, isolation_level=None)
@@ -408,7 +434,7 @@ class Auth:
         sid = "s_" + uuid.uuid4().hex[:20]
         secret = secrets.token_urlsafe(32)
         t = now()
-        ttl = REFRESH_TTL_MAC if client == "mac" else REFRESH_TTL_WEB
+        ttl = REFRESH_TTL_MAC if client in DESKTOP_APPS else REFRESH_TTL_WEB
         c.execute("INSERT INTO sessions (id, user_id, client, device_label, user_agent, ip, refresh_hash, created_at, last_seen, expires_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
                   (sid, uid, client, label[:80], (req.headers.get("User-Agent") or "")[:300], req.client_ip, sha256_hex(secret), t, t, t + ttl))
         return self.tokens(c, uid, sid, secret, client)
@@ -421,9 +447,10 @@ class Auth:
                 "user": self.user_json(c, self.get_user(c, uid))}
 
     def web_label(self, req, body) -> tuple[str, str]:
-        if (body or {}).get("client") == "mac":
-            dev = str(body.get("device_label") or "Mac").strip()[:40]
-            return "mac", f"NashMax Capture (macOS) · {dev}"
+        plat = desktop_platform(body, None)
+        if plat:
+            dev = re.sub(r"[\x00-\x1f]", "", str(body.get("device_label") or "")).strip()[:40] or DESKTOP_APPS[plat][2]
+            return plat, desktop_label(plat, dev)
         ua = req.headers.get("User-Agent") or ""
         browser = next((n for k, n in (("Edg/", "Edge"), ("OPR/", "Opera"), ("Firefox/", "Firefox"), ("Chrome/", "Chrome"), ("Safari/", "Safari")) if k in ua), "Web browser")
         osname = next((n for k, n in (("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android"), ("Mac OS X", "macOS"), ("Windows", "Windows"), ("Linux", "Linux")) if k in ua), "")
@@ -771,7 +798,7 @@ class Routes:
                     raise ApiError(401, "refresh_reused", "This session was signed out for safety because an old token was reused. Sign in again.")
                 raise ApiError(401, "invalid_refresh", "Sign in again.")
             new = secrets.token_urlsafe(32)
-            ttl = REFRESH_TTL_MAC if s["client"] == "mac" else REFRESH_TTL_WEB
+            ttl = REFRESH_TTL_MAC if s["client"] in DESKTOP_APPS else REFRESH_TTL_WEB
             c.execute("UPDATE sessions SET prev_refresh_hash=refresh_hash, refresh_hash=?, rotated_at=?, last_seen=?, ip=?, expires_at=? WHERE id=?",
                       (sha256_hex(new), now(), now(), req.client_ip, now() + ttl, sid))
             out = a.tokens(c, s["user_id"], sid, new, s["client"])
@@ -808,7 +835,7 @@ class Routes:
         u, s = self.a.auth(c, req)
         rows = c.execute("SELECT id, client, device_label, ip, created_at, last_seen FROM sessions WHERE user_id=? AND revoked_at IS NULL AND expires_at>? ORDER BY last_seen DESC", (u["id"], now())).fetchall()
         return {"sessions": [{"id": r["id"], "client": r["client"],
-                              "kind": "NashMax Capture for Mac" if r["client"] == "mac" else "Web browser",
+                              "kind": DESKTOP_APPS[r["client"]][1] if r["client"] in DESKTOP_APPS else "Web browser",
                               "device_label": r["device_label"], "ip": r["ip"], "created_at": r["created_at"],
                               "last_seen": r["last_seen"], "current": r["id"] == s["id"]} for r in rows]}
 
@@ -1120,7 +1147,8 @@ class Routes:
         profile = {"subject": subject, "username": username, "email": email, "email_verified": body.get("verified") == "1", "name": username}
         return self.finish_oauth(req, c, st, profile, sandbox=True)
 
-    # --- desktop (NashMax Capture for Mac): OAuth 2.0 authorization code + PKCE S256
+    # --- desktop (NashMax Capture for Mac and Windows): OAuth 2.0 authorization code + PKCE S256.
+    # The app names itself with "platform" (or "client"): "mac" | "windows"; older Mac builds send neither.
     def desktop_authorize(self, req, c, body):
         a = self.a
         u, _ = a.auth(c, req)
@@ -1136,14 +1164,15 @@ class Routes:
         redirect = str(body.get("redirect_uri") or DESKTOP_REDIRECT)
         if redirect != DESKTOP_REDIRECT:
             raise ApiError(400, "invalid_request", "That redirect isn't allowed.")
-        label = re.sub(r"[\x00-\x1f]", "", str(body.get("device_label") or "Mac")).strip()[:40] or "Mac"
+        plat = desktop_platform(body)
+        label = re.sub(r"[\x00-\x1f]", "", str(body.get("device_label") or "")).strip()[:40] or DESKTOP_APPS[plat][2]
         alphabet = "ABCDEFGHJKMNPQRSTVWXYZ23456789"
         raw = "".join(secrets.choice(alphabet) for _ in range(12))
         code = f"NMX-{raw[:4]}-{raw[4:8]}-{raw[8:]}"
         c.execute("DELETE FROM desktop_codes WHERE expires_at < ?", (now() - 3600,))
-        c.execute("INSERT INTO desktop_codes (code_hash, user_id, challenge, state, redirect_uri, device_label, created_at, expires_at) VALUES (?,?,?,?,?,?,?,?)",
-                  (sha256_hex(code), u["id"], challenge, state, redirect, label, now(), now() + DESKTOP_CODE_TTL))
-        return {"code": code, "state": state, "expires_in": DESKTOP_CODE_TTL,
+        c.execute("INSERT INTO desktop_codes (code_hash, user_id, challenge, state, redirect_uri, device_label, platform, created_at, expires_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                  (sha256_hex(code), u["id"], challenge, state, redirect, label, plat, now(), now() + DESKTOP_CODE_TTL))
+        return {"code": code, "state": state, "expires_in": DESKTOP_CODE_TTL, "platform": plat,
                 "redirect": f"{redirect}?" + urllib.parse.urlencode({"code": code, "state": state})}
 
     def desktop_token(self, req, c, body):
@@ -1171,7 +1200,9 @@ class Routes:
             if str(body.get("redirect_uri") or row["redirect_uri"]) != row["redirect_uri"]:
                 c.execute("COMMIT")
                 raise ApiError(400, "invalid_grant", "Redirect mismatch. Start again from the app.")
-            out = a.new_session(c, row["user_id"], "mac", f"NashMax Capture (macOS) · {row['device_label']}", req)
+            # the app itself knows best what it runs on; otherwise use what the approving browser was told
+            plat = desktop_platform(body, None) or (row["platform"] if row["platform"] in DESKTOP_APPS else "mac")
+            out = a.new_session(c, row["user_id"], plat, desktop_label(plat, row["device_label"]), req)
             c.execute("COMMIT")
             return out
         except ApiError:

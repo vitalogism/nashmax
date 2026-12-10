@@ -63,6 +63,45 @@
     </div>
   </section>
 
+  <!-- NashMax Capture, the desktop app: a coin-yellow marquee with the real app windows tilting out of it.
+       Hrefs come from NASHMAX_CONFIG.downloads (assets/config.js); the releases page written here is the
+       fallback if that file never loads. home.js leads with the visitor's own OS. -->
+  <section class="cap" id="capture" aria-labelledby="cap-title" data-cap>
+    <div class="cap__band" aria-hidden="true"></div>
+    <div class="wrap cap__grid">
+      <div class="cap__copy">
+        <h2 class="cap__title" id="cap-title"><span class="play cap__hatch" data-hatch data-hatch-color="#1d1446">Capture</span> <em>every game</em></h2>
+        <p class="cap__lead"><b>NashMax Capture</b> watches your TFT window. Placement odds while you play, a full review when it ends, and never a move while it counts.</p>
+        <div class="cap__dl" role="group" aria-label="Download NashMax Capture">
+          <a class="cap__btn is-primary" data-dl="windows" href="https://github.com/vitalogism/nashmax/releases/latest" rel="noopener">
+            <svg class="ico cap__os cap__os--win" aria-hidden="true"><use href="assets/brand/sprite.svg#i-windows"/></svg>
+            <span>Download for <b>Windows</b></span>
+            <svg class="ico cap__go" aria-hidden="true"><use href="assets/brand/sprite.svg#i-download"/></svg>
+          </a>
+          <a class="cap__btn" data-dl="mac" href="https://github.com/vitalogism/nashmax/releases/latest" rel="noopener">
+            <svg class="ico cap__os" aria-hidden="true"><use href="assets/brand/sprite.svg#i-apple"/></svg>
+            <span>Download for <b>Mac</b></span>
+            <svg class="ico cap__go" aria-hidden="true"><use href="assets/brand/sprite.svg#i-download"/></svg>
+          </a>
+        </div>
+        <p class="lbl cap__note" data-cap-note>Windows &amp; Mac · runs beside the game</p>
+      </div>
+      <figure class="cap__shots">
+        <div class="cap__stage">
+          <div class="cap__win cap__win--back">
+            <div class="cap__bar" aria-hidden="true"><i></i><i></i><i></i><span>Review</span></div>
+            <img src="assets/capture-review.webp" width="980" height="700" loading="lazy" decoding="async" alt="NashMax Capture review screen: a sample Set 19 game finished 2nd, with average placement by round, augments picked and passed, and turning points.">
+          </div>
+          <div class="cap__win cap__win--front">
+            <div class="cap__bar" aria-hidden="true"><i></i><i></i><i></i><span>Capture</span></div>
+            <img src="assets/capture-live.webp" width="980" height="700" loading="lazy" decoding="async" alt="NashMax Capture live screen: a sample Set 19 board at stage 4-2 with average placement 3.46, 70% top 4, and the capture feed.">
+          </div>
+        </div>
+        <figcaption class="lbl cap__cap">Sample screens · Set 19</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- Twitch: the bot and the overlay on your own channel. -->
   <section class="sec sec--paper" id="twitch" aria-labelledby="twitch-title">
     <div class="wrap">
@@ -220,7 +259,7 @@
       <span>© 2026 NashMax</span>
       <nav class="foot__links" aria-label="Footer"><a href="daily/">Daily 5</a><a href="#tutor">Tutor</a><a href="solvers/">Solvers</a><a href="twitch/">Twitch</a></nav>
     </div>
-    <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. Numbers marked sample are demonstrations, not real games.</p>
+    <p class="foot__legal">NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. Apple and Mac are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Numbers marked sample are demonstrations, not real games.</p>
   </div>
 </footer>
 

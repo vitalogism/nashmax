@@ -16,6 +16,67 @@
 .hero__btn--secondary { background: rgb(27 18 64 / .9); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair-2), 0 18px 46px rgb(5 0 20 / .45); }
 .hero__btn--secondary:hover { background: var(--shell-2); box-shadow: inset 0 0 0 1.5px var(--cyan), 0 0 28px rgb(79 227 240 / .24), 0 18px 46px rgb(5 0 20 / .45); }
 
+/* ---------- NashMax Capture: the desktop app on a coin-yellow marquee ----------
+   An angled yellow band on the night ground; the real app windows tilt out of its top edge. */
+.cap { position: relative; isolation: isolate; overflow-x: clip; padding-block: clamp(150px, 16vw, 228px) clamp(84px, 9vw, 128px); --cap-ink: var(--paper-ink); }
+.cap__band { position: absolute; inset: clamp(56px, 6vw, 88px) 0 clamp(28px, 3vw, 44px); z-index: -1; background: var(--yellow);
+  clip-path: polygon(0 clamp(56px, 7vw, 110px), 100% 0, 100% calc(100% - clamp(40px, 5vw, 76px)), 0 100%); }
+/* a faint dot screen over the marquee, the same dots the readouts are made of */
+.cap__band::after { content: ""; position: absolute; inset: 0; opacity: .09;
+  background: radial-gradient(circle, var(--cap-ink) 1.15px, transparent 1.6px) 0 0 / 11px 11px; }
+.cap__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 3vw, 48px); }
+.cap__copy { position: relative; z-index: 1; color: var(--cap-ink); }
+.cap__title { font-size: clamp(54px, 7vw, 104px); line-height: .9; }
+.cap__title .play { display: inline-block; }
+.cap__title em { display: block; margin-top: .1em; font: normal 700 .5em/.95 var(--dot); font-variation-settings: "ROND" 100; text-transform: uppercase; color: var(--cap-ink); }
+.cap__lead { max-width: 38ch; margin-top: clamp(18px, 2vw, 26px); font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.5; font-weight: 500; color: #2b1f5c; }
+.cap__lead b { font-weight: 700; color: var(--cap-ink); }
+.cap__dl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(24px, 2.6vw, 32px); }
+/* the other OS is a quiet ink link beside the big button */
+.cap__btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-radius: var(--r-pill); font-weight: 550; font-size: 15.5px; white-space: nowrap;
+  color: var(--cap-ink); transition: transform .2s var(--ease), box-shadow .2s, background-color .2s, color .2s; }
+.cap__btn b { font-weight: 750; }
+.cap__btn:not(.is-primary) span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: rgb(29 20 70 / .4); }
+.cap__btn:not(.is-primary):hover { background: rgb(29 20 70 / .08); }
+.cap__btn:not(.is-primary):hover span { text-decoration-color: var(--cap-ink); }
+.cap__btn:active { transform: scale(.97); }
+.cap__btn:focus-visible { outline: 2px solid var(--cap-ink); outline-offset: 3px; }
+.cap__btn.is-primary { order: -1; height: 62px; padding: 0 26px 0 22px; font-size: 17.5px; background: var(--cap-ink); color: var(--ink);
+  box-shadow: 0 14px 30px -12px rgb(29 20 70 / .7); }
+.cap__btn.is-primary:hover { background: #2a1d66; box-shadow: 0 18px 36px -12px rgb(29 20 70 / .8); }
+.cap__os { width: 20px; height: 20px; }
+.cap__os--win { width: 18px; height: 18px; margin-inline: 1px; }
+.cap__btn.is-primary .cap__os { width: 23px; height: 23px; color: var(--yellow); }
+.cap__btn.is-primary .cap__os--win { width: 20px; height: 20px; }
+.cap__go { width: 18px; height: 18px; margin-left: 2px; transition: transform .2s var(--ease); }
+.cap__btn:hover .cap__go { transform: translateY(2px); }
+.cap__note { margin-top: 16px; color: rgb(29 20 70 / .78); }
+
+/* the windows: two app frames in perspective, the review behind, the live capture in front */
+.cap__shots { position: relative; margin: calc(-1 * clamp(110px, 12vw, 170px)) 0 0; perspective: 2200px; perspective-origin: 30% 40%; }
+.cap__stage { position: relative; aspect-ratio: 980 / 700; width: 92%; margin-left: auto; margin-right: 2%; transform-style: preserve-3d;
+  transform: rotateX(9deg) rotateY(-19deg) rotateZ(4deg); }
+.cap__win { position: absolute; width: 100%; border-radius: 14px; overflow: hidden; background: var(--black);
+  box-shadow: 0 0 0 1px rgb(200 185 255 / .2), 0 40px 80px -24px rgb(10 4 30 / .75), 0 18px 34px -18px rgb(10 4 30 / .6);
+  transition: transform .9s var(--ease), opacity .9s var(--ease); }
+.cap__win img { width: 100%; height: auto; }
+.cap__win--back { top: 0; left: 0; transform: translate3d(-14%, -30%, -120px); }
+.cap__win--front { top: 0; left: 0; transform: translate3d(4%, 0, 0); box-shadow: 0 0 0 1px rgb(200 185 255 / .24), 0 0 0 7px rgb(29 20 70 / .9), 0 50px 90px -26px rgb(10 4 30 / .8), 0 22px 40px -20px rgb(10 4 30 / .65); }
+.cap__bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; background: #100a26; border-bottom: 1px solid var(--hair); }
+.cap__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(200 185 255 / .22); }
+.cap__bar i:first-child { background: var(--ember); } .cap__bar i:nth-child(2) { background: var(--yellow); } .cap__bar i:nth-child(3) { background: var(--cyan); }
+.cap__bar span { margin-left: auto; margin-right: auto; padding-right: 38px; font: 500 10.5px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.cap__cap { position: relative; z-index: 1; margin-top: clamp(56px, 5.4vw, 76px); text-align: right; padding-right: 2%; color: rgb(29 20 70 / .8); }
+
+/* the windows slide up out of the marquee once it scrolls in (home.js adds .is-pre, then .is-in) */
+.cap.is-pre:not(.is-in) .cap__win--front { transform: translate3d(4%, 14%, 0); opacity: 0; }
+.cap.is-pre:not(.is-in) .cap__win--back { transform: translate3d(-14%, -12%, -120px); opacity: 0; }
+.cap.is-in .cap__win--back { transition-delay: .12s; }
+@media (hover: hover) {
+  .cap__shots:hover .cap__win--back { transform: translate3d(-17%, -34%, -120px); }
+  .cap__shots:hover .cap__win--front { transform: translate3d(5%, -2%, 30px); }
+}
+
 /* ---------- chat logs (Twitch section) ---------- */
 .chatlog { border-radius: 26px; background: var(--shell); box-shadow: inset 0 0 0 1px var(--hair); padding: 22px; display: flex; flex-direction: column; }
 .chatlog__head { padding-bottom: 14px; border-bottom: 1px solid var(--hair); }
@@ -124,9 +185,18 @@
   .rules__after { grid-column: 7 / 13; }
   .rules__never { grid-column: 7 / 9; } .rules__abstain { grid-column: 9 / 11; } .rules__delay { grid-column: 11 / 13; }
   .model__stat { grid-column: 1 / 7; }
+  .cap__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
   .model__nash, .model__engine { grid-column: 7 / 13; }
 }
 @media (max-width: 880px) {
+  /* stacked: the windows lead, tilting out of the band's top edge, the copy and buttons below */
+  .cap { padding-block: 40px 64px; }
+  .cap__band { inset: clamp(120px, 26vw, 220px) 0 20px; clip-path: polygon(0 52px, 100% 0, 100% calc(100% - 36px), 0 100%); }
+  .cap__grid { grid-template-columns: 1fr; gap: 8px; }
+  .cap__shots { order: -1; margin-top: 0; padding-top: 14%; }
+  .cap__cap { margin-top: 30px; }
+  .cap__stage { width: 84%; margin-right: 3%; }
+  .cap__copy { padding-bottom: 8px; padding-top: 30px; }
   .rules__live, .rules__after { grid-column: 1 / -1; grid-row: auto; min-height: 0; }
   .rules__live { gap: 0; }
   .rules__avp { margin-top: 40px; }
@@ -139,6 +209,15 @@
   .hero .display { font-size: clamp(60px, 19vw, 96px); }
   .hero__cta { flex-direction: column; align-items: stretch; }
   .hero__btn { width: 100%; height: 56px; font-size: 16px; }
+  .cap__title { font-size: clamp(50px, 15.5vw, 72px); }
+  .cap__dl { flex-direction: column; align-items: stretch; gap: 4px; }
+  .cap__btn { justify-content: center; }
+  .cap__btn.is-primary { height: 58px; font-size: 17px; }
+  .cap__stage { transform: rotateX(8deg) rotateY(-16deg) rotateZ(3deg); }
+  .cap__bar { height: 16px; gap: 4px; padding: 0 7px; }
+  .cap__bar i { width: 5px; height: 5px; }
+  .cap__bar span { display: none; }
+  .cap__win { border-radius: 9px; }
   .rules__never-t { font-size: 14.5px; }
   .rules__never .ico, .rules__abstain .ico { width: 30px; height: 30px; margin-bottom: 6px; }
   .moves li { grid-template-columns: 44px 1fr auto; }

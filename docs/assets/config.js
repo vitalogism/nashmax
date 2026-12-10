@@ -27,7 +27,16 @@
                    plays the labelled Set 19 sample pool.
    modelGames      Verified self-play games count for the home page's self-play section (for
                    example "4M+"). Leave empty until training completes; pass ?model=1 on the home
-                   page to preview the staged section locally. */
+                   page to preview the staged section locally.
+   downloads       Where "Download for Mac" and "Download for Windows" point, on the home page and the
+                   Account page (every link marked data-dl="mac" or data-dl="windows"). Either the GitHub
+                   releases page, or a direct release asset so the click starts the download, for example
+                   mac:     "https://github.com/vitalogism/nashmax/releases/latest/download/NashMax-Capture.dmg"
+                   windows: "https://github.com/vitalogism/nashmax/releases/latest/download/NashMax-Capture-Setup.msi"
+                            (or the NSIS "...-setup.exe"). /releases/latest/download/<file> always serves the
+                   newest release's asset with that exact file name, so keep asset names stable between
+                   releases. Only http(s) addresses are used; an empty or bad value keeps the releases page
+                   that is written into the HTML, so the buttons work even before this file loads. */
 window.NASHMAX_CONFIG = {
   twitchClientId: "cnx9e8dm11n5wtz0dvs862qng5h018",
   apiBase: "",
@@ -37,4 +46,8 @@ window.NASHMAX_CONFIG = {
   displayHost: "nashmax.com",
   modelGames: "",
   dailyUrl: "",
+  downloads: {
+    mac: "https://github.com/vitalogism/nashmax/releases/latest",
+    windows: "https://github.com/vitalogism/nashmax/releases/latest",
+  },
 };

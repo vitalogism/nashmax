@@ -3,6 +3,37 @@
   "use strict";
   var S = window.NM_SAMPLE;
 
+  /* Desktop app downloads: every data-dl link takes its address from NASHMAX_CONFIG.downloads.
+     A missing config or a non-http(s) value leaves the releases page written in the HTML. */
+  var dls = (window.NASHMAX_CONFIG && window.NASHMAX_CONFIG.downloads) || {};
+  document.querySelectorAll("[data-dl]").forEach(function (a) {
+    var url = String(dls[a.dataset.dl] || "").trim();
+    if (/^https?:\/\/\S+$/i.test(url)) a.href = url;
+  });
+
+  /* Capture band: lead with the visitor's own OS (Windows when it can't tell), keep the other one
+     a click away, and slide the app windows up out of the marquee when it scrolls in. */
+  var cap = document.querySelector("[data-cap]");
+  if (cap) {
+    var uad = navigator.userAgentData, plat = ((uad && uad.platform) || navigator.platform || "").toLowerCase(), ua = navigator.userAgent;
+    var touch = (navigator.maxTouchPoints || 0) > 1;
+    var phone = (uad && uad.mobile) || /iphone|ipad|ipod|android/i.test(ua) || (/mac/.test(plat) && touch);
+    var os = phone ? "" : /mac/.test(plat) || (!plat && /Macintosh/.test(ua)) ? "mac" : /win/.test(plat) || /Windows/.test(ua) ? "windows" : "";
+    cap.dataset.os = os || "other";
+    cap.querySelectorAll(".cap__btn").forEach(function (b) { b.classList.toggle("is-primary", b.dataset.dl === (os || "windows")); });
+    var note = cap.querySelector("[data-cap-note]");
+    if (note && phone) note.textContent = "Desktop app · open on your PC or Mac";
+
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still && "IntersectionObserver" in window) {
+      cap.classList.add("is-pre");
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { cap.classList.add("is-in"); io.disconnect(); }
+      }, { threshold: 0.2 });
+      io.observe(cap);
+    }
+  }
+
   /* Hero: the dune field at arcade night, pink far ridges to cyan in front (drawn in a worker). */
   var hero = document.querySelector("[data-dunes]");
   if (hero) Dune.field(hero, {

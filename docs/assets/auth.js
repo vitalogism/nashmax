@@ -481,7 +481,7 @@
         case route === "GET /api/auth/sessions": {
           if (needMe()) return needMe();
           return Promise.resolve({ sessions: Object.keys(d.sessions).map(function (k) { return d.sessions[k]; }).filter(function (s) { return s.uid === me.u.id; })
-            .map(function (s) { return { id: s.id, client: s.client, kind: s.client === "mac" ? "NashMax Capture for Mac" : "Web browser", device_label: s.label + " · this browser only", created_at: s.created, last_seen: s.seen, current: s.id === me.s.id }; }) });
+            .map(function (s) { return { id: s.id, client: s.client, kind: s.client === "mac" ? "NashMax Capture for Mac" : s.client === "windows" ? "NashMax Capture for Windows" : "Web browser", device_label: s.label + " · this browser only", created_at: s.created, last_seen: s.seen, current: s.id === me.s.id }; }) });
         }
         case !!(m = route.match(/^DELETE \/api\/auth\/sessions\/(.+)$/)): {
           if (needMe()) return needMe();
@@ -524,7 +524,7 @@
           var so = session(d, pu); so.provider = prov; so.preview = true; put(d); return Promise.resolve(so);
         }
         case route === "POST /api/auth/desktop/authorize":
-          return fail(503, "server_required", "Signing in to the Mac app needs the NashMax account server. This page is in preview mode, so nothing could reach the app.");
+          return fail(503, "server_required", "Signing in to the desktop app needs the NashMax account server. This page is in preview mode, so nothing could reach the app.");
         default:
           return fail(404, "not_found", "Preview mode doesn't support that yet.");
       }
