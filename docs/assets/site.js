@@ -143,7 +143,7 @@
         e.preventDefault();
         var c = parseChannel(input.value);
         if (!c) {
-          if (err) { err.textContent = input.value.trim() ? "Twitch names are 4–25 letters, numbers or underscores." : "Type a Twitch channel name."; err.hidden = false; }
+          if (err) { err.textContent = input.value.trim() ? "Twitch names are 3–25 letters, numbers or underscores." : "Type a Twitch channel name."; err.hidden = false; }
           form.setAttribute("aria-invalid", "true");
           input.focus();
           return;

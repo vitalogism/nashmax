@@ -38,17 +38,21 @@
     el.innerHTML = html;
   });
 
-  /* A dial of 40 ticks; the lit share is the Top 4 odds. */
-  document.querySelectorAll("[data-dial]").forEach(function (svg) {
-    var pct = +svg.dataset.dial / 100, n = 40, out = "";
-    for (var i = 0; i < n; i++) {
-      var a = (i / n) * Math.PI * 2 - Math.PI / 2, on = i < Math.round(n * pct);
-      out += '<line x1="' + (60 + 44 * Math.cos(a)).toFixed(1) + '" y1="' + (60 + 44 * Math.sin(a)).toFixed(1) + '" x2="' + (60 + 56 * Math.cos(a)).toFixed(1) + '" y2="' + (60 + 56 * Math.sin(a)).toFixed(1) +
-        '" stroke="' + (on ? "#1d1446" : "rgba(29,20,70,.2)") + '" stroke-width="3.4" stroke-linecap="round"/>';
+  /* Model: staged post-training self-play section. Stays hidden until NASHMAX_CONFIG.modelGames is
+     set (or ?model=1 / ?model=4.5M%2B is passed in the URL to preview it). */
+  var modelSec = document.querySelector("#model");
+  if (modelSec) {
+    var qp = (new URLSearchParams(location.search).get("model") || "").trim();
+    var games = (qp === "1" || qp === "preview" ? "" : qp) || (window.NASHMAX_CONFIG && window.NASHMAX_CONFIG.modelGames) || "";
+    games = String(games).trim().slice(0, 16);
+    if (games || qp) {
+      var countEl = modelSec.querySelector("[data-model-games]");
+      if (countEl && games) countEl.innerHTML = NM.dotNum(games);
+      modelSec.hidden = false;
+      var tutorSec = document.querySelector("#tutor");
+      if (tutorSec) tutorSec.classList.add("sec--banded");
     }
-    out += '<text x="60" y="73" text-anchor="middle" font-family="Doto" font-weight="700" font-size="38" fill="#1d1446" style="font-variation-settings:\'ROND\' 100">70%</text>';
-    svg.innerHTML = out;
-  });
+  }
 
   /* Tutor: average placement by round, drawn in dots, with the three marked decisions.
      Phones get a narrower drawing so the labels stay legible. */

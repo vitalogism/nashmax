@@ -10,7 +10,7 @@ build step.
 
 | Path | What it is |
 |---|---|
-| `/` | Home: the dune hero, the watch demo, the odds-versus-lessons rule, the tutor review, the streamer setup |
+| `/` | Home: the dune hero, the streamer setup, the staged self-play model section, the tutor review, and the odds-versus-lessons rule |
 | `/<channel>` | Watch any Twitch channel with the NashMax overlay on top. Swap `twitch.tv` for the NashMax address. `404.html` routes these to the watch page |
 | `/watch/?c=<channel>` | The same watch page, addressed directly |
 | `/streamers/` | Sign in with Twitch, mod the bot, add the OBS overlay |
@@ -20,7 +20,7 @@ build step.
 
 ## Switching on the live parts
 
-Two values in [`docs/assets/config.js`](docs/assets/config.js) connect the site to the rest of NashMax:
+Three values in [`docs/assets/config.js`](docs/assets/config.js) connect the site to the rest of NashMax:
 
 - `twitchClientId`: the Client ID of a Twitch application
   (<https://dev.twitch.tv/console/apps>) with `<site>/streamers/` added as an OAuth redirect URL.
@@ -31,6 +31,9 @@ Two values in [`docs/assets/config.js`](docs/assets/config.js) connect the site 
   to `<apiBase>/api/channels/<channel>/join` with the streamer's Twitch token; the bot server
   needs that endpoint. Until `apiBase` is set, the watch page plays sample odds and labels them
   as a preview.
+- `modelGames`: the verified self-play games count (for example `"4M+"`) shown in the home page's
+  `#model` section right after "Add NashMax to your channel". While empty, the section stays hidden
+  on the live site; append `?model=1` on the home page to preview it locally.
 
 Riot's rules bind what the overlay shows: placement odds only, never what to play, and board
 links stay locked for three rounds.

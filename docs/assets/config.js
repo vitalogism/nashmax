@@ -13,11 +13,15 @@
                    <feedBase>/api/fights and adds new ones live from <feedBase>/api/fights/stream.
                    While empty, it shows the published docs/solvers/data/pro_presets.json.
    botLogin        Twitch login of the bot account that streamers mod.
-   displayHost     The address shown in "nashmax.com/<channel>". */
+   displayHost     The address shown in "nashmax.com/<channel>".
+   modelGames      Verified self-play games count for the home page's self-play section (for
+                   example "4M+"). Leave empty until training completes; pass ?model=1 on the home
+                   page to preview the staged section locally. */
 window.NASHMAX_CONFIG = {
   twitchClientId: "cnx9e8dm11n5wtz0dvs862qng5h018",
   apiBase: "",
   feedBase: "https://feed.nashmax.com",
   botLogin: "nashmaxbot",
   displayHost: "nashmax.com",
+  modelGames: "",
 };

@@ -68,15 +68,15 @@
           <ol class="chatlog__lines">
             <li><b class="c4">benchwarmer</b> gl today!</li>
             <li><b class="c1">firstcarousel</b> !avp</li>
-            <li class="is-bot"><b>NashMax</b> [3-2] AVP 4.62 | Top 4 47% | 1st 9%</li>
+            <li class="is-bot"><b>NashMax</b> [3-2] AVP: 4.62 | Top 4: 47% | 1st: 9%</li>
             <li><b class="c5">pixelpenguin</b> coinflip lobby</li>
             <li><b class="c2">mod_marisol</b> !nashmax cooldown 30</li>
-            <li class="is-bot"><b>NashMax</b> Cooldown set to 30 s.</li>
+            <li class="is-bot"><b>NashMax</b> Cooldown set to 30s.</li>
             <li><b class="c3">augment_andy</b> !nash</li>
-            <li class="is-bot"><b>NashMax</b> [4-2] AVP 3.40 | Top 4 70% | 1st 22%</li>
+            <li class="is-bot"><b>NashMax</b> [4-2] AVP: 3.40 | Top 4: 70% | 1st: 22%</li>
             <li><b class="c1">firstcarousel</b> climbing</li>
             <li><b class="c4">benchwarmer</b> !avp</li>
-            <li class="is-bot"><b>NashMax</b> [5-1] AVP 2.18 | Top 4 88% | 1st 41%</li>
+            <li class="is-bot"><b>NashMax</b> [5-1] AVP: 2.18 | Top 4: 88% | 1st: 41%</li>
             <li><b class="c5">pixelpenguin</b> 41% LETS GO</li>
           </ol>
         </article>
@@ -89,7 +89,7 @@
         <article class="tile tile--c crew__cmds">
           <p class="lbl"><svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-chat"/></svg>Commands</p>
           <dl class="cmds">
-            <div><dt>!avp</dt><dd>Odds for the board on screen</dd></div>
+            <div><dt>!avp · !spot · !nash</dt><dd>Odds for the board on screen</dd></div>
             <div><dt>!nashmax status</dt><dd>What the bot sees</dd></div>
             <div><dt>!nashmax cooldown</dt><dd>Seconds between replies</dd></div>
             <div><dt>!nashmax watch</dt><dd>Overlay on or off</dd></div>
@@ -104,20 +104,54 @@
     </div>
   </section>
 
+  <!-- Model: staged until training finishes; enabled by NASHMAX_CONFIG.modelGames (or ?model=1 to preview). -->
+  <section class="sec model" id="model" aria-labelledby="model-title" hidden>
+    <div class="wrap">
+      <h2 class="h2 sec__head" id="model-title">AlphaZero for <em>your game</em></h2>
+      <div class="tiles model__grid">
+        <article class="tile tile--s model__stat">
+          <p class="lbl">Self-play AI</p>
+          <div class="model__count">
+            <span class="dotnum lit" data-model-games>4M+</span>
+            <p class="model__lead">Games played against itself</p>
+          </div>
+          <p class="model__copy">Built like AlphaZero for eight-player strategy. No crowd-sourced stats or meta tier lists — NashMax learns the full game through self-play, then evaluates your board live.</p>
+          <dl class="model__facts">
+            <div><dt class="dotnum">8</dt><dd class="lbl">Players per simulated lobby</dd></div>
+            <div><dt class="dotnum">1–8</dt><dd class="lbl">Live placement odds only</dd></div>
+          </dl>
+        </article>
+
+        <article class="tile tile--s model__nash">
+          <p class="lbl">Nash equilibrium</p>
+          <h3 class="model__t">Trained to beat the whole field</h3>
+          <p class="model__copy">Each new model learns to counter every strategy before it, then joins the league — uncovering lines human lobbies miss.</p>
+        </article>
+
+        <article class="tile tile--s model__engine">
+          <p class="lbl">Exact combat engine</p>
+          <h3 class="model__t">Patch-accurate fights, not stat averages</h3>
+          <p class="model__copy">The same Rust simulator behind the AI runs right in your browser.</p>
+          <a class="model__link" href="solvers/">Try the positioning solver<svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Tutor: the game, reviewed after it ends. -->
   <section class="sec" id="tutor" aria-labelledby="tutor-title">
     <div class="wrap">
       <h2 class="h2 sec__head" id="tutor-title">Every game <em>reviewed</em></h2>
       <figure class="tile tile--s review">
         <div class="review__head">
-          <span class="lbl">Sample game · average placement by round</span>
+          <span class="lbl">Sample game · average placement by round · lower is better</span>
           <span class="review__final"><span class="lbl">Finished</span><span class="dotnum">2nd</span></span>
         </div>
         <svg class="review__chart" data-review viewBox="0 0 1200 360" role="img" aria-label="Average placement fell from 4.9 at round 2-1 to 1.9 by round 5-5, with three marked decisions."></svg>
         <ol class="review__moments">
-          <li><span class="review__n">1</span><span class="lbl">2-5</span><p>Sold a pair to hit interest</p><b class="bad">+0<span class="pt"></span>18</b></li>
-          <li><span class="review__n">2</span><span class="lbl">3-5</span><p>Rolled to 20 gold at level 7</p><b class="good">−0<span class="pt"></span>96</b></li>
-          <li><span class="review__n">3</span><span class="lbl">4-2</span><p>Put the second item on early</p><b class="good">−0<span class="pt"></span>31</b></li>
+          <li><span class="review__n">1</span><span class="lbl">2-5 · AVP</span><p>Sold a pair to hit interest</p><b class="bad">+0<span class="pt"></span>18</b></li>
+          <li><span class="review__n">2</span><span class="lbl">3-5 · AVP</span><p>Rolled to 20 gold at level 7</p><b class="good">−0<span class="pt"></span>96</b></li>
+          <li><span class="review__n">3</span><span class="lbl">4-2 · AVP</span><p>Slammed the second item early</p><b class="good">−0<span class="pt"></span>31</b></li>
         </ol>
       </figure>
     </div>
@@ -141,24 +175,27 @@
         <article class="tile tile--w rules__after">
           <p class="lbl">After the game</p>
           <ol class="moves">
-            <li><span class="lbl">3-5</span><span class="moves__what">Rolled to 20 gold at level 7</span><span class="moves__d good">−0<span class="pt"></span>96</span></li>
-            <li><span class="lbl">4-2</span><span class="moves__what">Put the second item on early</span><span class="moves__d good">−0<span class="pt"></span>31</span></li>
-            <li><span class="lbl">2-5</span><span class="moves__what">Sold a pair to hit interest</span><span class="moves__d bad">+0<span class="pt"></span>18</span></li>
+            <li><span class="lbl">4-1</span><span class="moves__what">Swapped carry to the opposite corner</span><span class="moves__d good">−0<span class="pt"></span>54</span></li>
+            <li><span class="lbl">4-5</span><span class="moves__what">Pushed level 8 on 30 gold</span><span class="moves__d good">−0<span class="pt"></span>42</span></li>
+            <li><span class="lbl">3-2</span><span class="moves__what">Held three components on bench</span><span class="moves__d bad">+0<span class="pt"></span>29</span></li>
           </ol>
-          <p class="lbl rules__note">Sample review · change in average placement</p>
+          <div class="rules__foot">
+            <p class="lbl">Sample review · change in average placement</p>
+            <a class="rules__solver" href="solvers/">Try the positioning solver<svg class="ico sm" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg></a>
+          </div>
         </article>
 
         <article class="tile tile--r tile--round rules__never">
           <div><svg class="ico big" aria-hidden="true"><use href="assets/brand/sprite.svg#i-noadvice"/></svg><p class="rules__never-t">No move advice</p><span class="lbl">Live</span></div>
         </article>
 
-        <article class="tile tile--y tile--round rules__dial">
-          <div><svg viewBox="0 0 120 120" class="dial" data-dial="70" aria-hidden="true"></svg><span class="lbl">Top 4 · sample</span></div>
+        <article class="tile tile--y tile--round rules__abstain">
+          <div><svg class="ico big" aria-hidden="true"><use href="assets/brand/sprite.svg#i-shield"/></svg><p class="rules__never-t">Skips unclear boards</p><span class="lbl">Never guesses</span></div>
         </article>
 
         <article class="tile tile--o rules__delay">
           <svg class="ico big" aria-hidden="true"><use href="assets/brand/sprite.svg#i-clock"/></svg>
-          <p class="rules__delay-t">Board links open three rounds later</p>
+          <p class="rules__delay-t">Shared board links open three rounds later</p>
           <span class="lbl">No live scouting</span>
         </article>
       </div>
