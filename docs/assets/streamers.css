@@ -22,7 +22,7 @@
 .who { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 8px; border-radius: var(--r-pill); background: var(--shell); box-shadow: inset 0 0 0 1px var(--hair); }
 .who img { width: 44px; height: 44px; border-radius: 50%; }
 .who b { display: block; font-weight: 650; }
-.ghost { border: 0; background: var(--shell-3); color: var(--ink); padding: 10px 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 550; margin-left: 10px; }
+.ghost { height: 38px; border: 0; background: var(--shell-3); color: var(--ink); padding: 0 calc(16px - .1em) 0 16px; border-radius: var(--r-pill); font: 550 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; margin-left: 10px; }
 .ghost:hover { background: #3a2c78; }
 
 .field { display: flex; align-items: center; height: 56px; width: min(100%, 420px); padding: 0 20px; border-radius: 16px; background: var(--shell); box-shadow: inset 0 0 0 1px var(--hair-2); transition: box-shadow .2s; }
@@ -34,7 +34,7 @@
 .code { display: flex; align-items: center; gap: 8px; max-width: 100%; height: 56px; padding: 0 8px 0 20px; border-radius: 16px; background: var(--black); box-shadow: inset 0 0 0 1px var(--hair-2); }
 .code code { font: 500 15.5px var(--mono); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .code:not(:has(.copy)) { padding-right: 20px; }
-.copy { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 11px; border: 0; border-radius: 12px; background: var(--shell-2); font-size: 14px; font-weight: 550; flex: none; }
+.copy { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 calc(14px - .1em) 0 11px; border: 0; border-radius: 12px; background: var(--shell-2); font: 550 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; flex: none; }
 .copy:hover { background: var(--shell-3); }
 .copy .ico { width: 16px; height: 16px; }
 .copy.is-done { color: var(--good); }
