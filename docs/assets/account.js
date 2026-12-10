@@ -526,7 +526,8 @@
     var list = $("[data-sessions]");
     return A.sessions().then(function (r) {
       var macs = r.sessions.filter(function (s) { return s.client === "mac"; }).length;
-      $("[data-macapp-state]").textContent = macs ? "Signed in on " + macs + (macs === 1 ? " Mac." : " Macs.") : "Not signed in on a Mac yet. In NashMax Capture, choose Sign in.";
+      var macState = $("[data-macapp-state]");
+      if (macState) macState.textContent = macs ? "Signed in on " + macs + (macs === 1 ? " Mac." : " Macs.") : "Not signed in on a Mac yet. In NashMax Capture, choose Sign in.";
       $("[data-signout-others]").hidden = r.sessions.length < 2;
       list.innerHTML = r.sessions.map(function (s) {
         var mac = s.client === "mac";

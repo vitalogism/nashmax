@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
 <title>Account · NashMax</title>
-<meta name="description" content="Sign in to NashMax, manage your profile, connected accounts and sessions, and sign in to NashMax Capture for Mac.">
+<meta name="description" content="Sign in to NashMax and manage your profile, connected accounts and sessions.">
 <meta name="theme-color" content="#140c2e">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -276,19 +276,15 @@
         </section>
       </div>
 
-      <aside class="dash__side" aria-label="Plan and apps">
+      <aside class="dash__side" aria-label="Plan and account">
         <div class="tile tile--y plan">
           <span class="lbl">Plan</span>
           <b class="dotnum plan__name" data-plan></b>
-          <p>Daily 5, the solvers, the Twitch overlay and NashMax Capture for Mac, with this one account.</p>
-        </div>
-        <div class="tile tile--k macapp">
-          <img src="../assets/brand/nashmax-app-icon-512.png" alt="" width="52" height="52">
-          <div><b>NashMax Capture for Mac</b><p data-macapp-state></p></div>
+          <p>Daily 5, the solvers and the Twitch overlay, with this one account.</p>
         </div>
         <section class="danger" aria-labelledby="h-del">
           <h2 class="danger__h" id="h-del">Delete account</h2>
-          <p>Removes your profile, connected accounts and every session, here and in the Mac app. This can’t be undone.</p>
+          <p>Removes your profile, connected accounts and every session. This can’t be undone.</p>
           <button type="button" class="alt alt--sm alt--bad" data-del-open>Delete account…</button>
           <form class="form" data-del-form novalidate hidden>
             <input type="text" name="username" autocomplete="username" data-username hidden aria-hidden="true" tabindex="-1">
