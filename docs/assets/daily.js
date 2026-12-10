@@ -150,7 +150,7 @@
     var mode = r.mode === "daily" ? (r.n === now ? "daily" : "past") : saved && saved.mode === "practice" ? "practice" : "seed";
     run = { seed: seed, mode: mode, n: r.n, ids: r.ids, vs: vs || null, vsPk: vsPk || null, pinned: !!pinned, notice: notice || "",
       source: "sample", pk: SAMPLE, pack: null, spots: Object.create(null), raw: Object.create(null), picks: [], at: null, end: false, start: 0, ready: false };
-    var title = mode === "daily" || mode === "past" ? "Daily #" + pad3(r.n) : mode === "practice" ? "Practice" : "Challenge";
+    var title = mode === "daily" || mode === "past" ? "Spot Check #" + pad3(r.n) : mode === "practice" ? "Practice" : "Challenge";
     titleEl.textContent = title;
     document.title = title + " · NashMax";
     // a run already under way keeps the spots it started on (its saved model pack, or the sample pool),
@@ -164,7 +164,7 @@
       if (pack) { run.source = "model"; run.pack = pack; run.pk = D.packDigest(pack); run.ids = pack.map(function (s) { return s.id; }); }
       (pack || D.POOL).forEach(function (s) { if (run.ids.indexOf(s.id) >= 0 && !D.validateSpot(s).length) { run.raw[s.id] = s; run.spots[s.id] = D.derive(s); } });
       if (!run.ids.every(function (id) { return run.spots[id]; })) {
-        stage.innerHTML = '<p class="stage__msg">These five spots could not be loaded. <a class="lnk" href="' + esc(todayHref()) + '" data-today>Play today’s Daily 5</a></p>';
+        stage.innerHTML = '<p class="stage__msg">These five spots could not be loaded. <a class="lnk" href="' + esc(todayHref()) + '" data-today>Play today’s Spot Check</a></p>';
         return;
       }
       var rec = own(store.runs, seed);
@@ -213,7 +213,7 @@
       // every pack has a VOD spot, and its preset must exist for "Inspect in Solvers" to open the right fight
       return within(presets(), 5000).then(function (list) {
         var errs = list ? D.validatePack(j, { presets: list }) : ["pro_presets.json unavailable within 5 s, so the VOD spot can't be checked"];
-        if (errs.length) { console.warn("Daily 5: live pack rejected", errs); return null; }
+        if (errs.length) { console.warn("Spot Check: live pack rejected", errs); return null; }
         return j.spots;
       });
     });
@@ -304,7 +304,7 @@
   }
   function rollover() {
     var d = today();
-    start("d" + d, null, null, false, "A new day began: today’s Daily #" + pad3(d) + " is live, so this is its first spot.");
+    start("d" + d, null, null, false, "A new day began: today’s Spot Check #" + pad3(d) + " is live, so this is its first spot.");
   }
   function mismatch() { return !!run.vs && run.vsPk !== run.pk; }
   function mismatchText() {
@@ -838,7 +838,7 @@
     var score = verdicts.filter(function (v) { return v === "opt" || v === "mix"; }).length;
     return { verdicts: verdicts, loss100: loss100, score: score };
   }
-  function runTitle() { return run.mode === "daily" || run.mode === "past" ? "DAILY #" + pad3(run.n) : run.mode === "practice" ? "PRACTICE" : "CHALLENGE"; }
+  function runTitle() { return run.mode === "daily" || run.mode === "past" ? "SPOT CHECK #" + pad3(run.n) : run.mode === "practice" ? "PRACTICE" : "CHALLENGE"; }
   /* Where shared links point. A friend can't open a file on this disk, a localhost, LAN or tailnet
      address, so those use the public site; a real deployment uses its own root, which carries any GitHub
      Pages project path (owner.github.io/project/). */
@@ -859,7 +859,7 @@
   }
   /* The link a friend opens. */
   function shareUrl(withVs) {
-    var res = results(), u = new URL("daily/", siteBase());
+    var res = results(), u = new URL("spot-check/", siteBase());
     u.searchParams.set("seed", run.seed);
     if (withVs) u.searchParams.set("vs", D.encodeVs(res.verdicts, res.loss100));
     if (run.pk !== SAMPLE) u.searchParams.set("p", run.pk);
@@ -867,7 +867,7 @@
   }
   /* The address printed in the text receipt. */
   function textUrl() {
-    var s = displayBase() + "daily/";
+    var s = displayBase() + "spot-check/";
     return run.mode === "daily" ? s : s + "?seed=" + encodeURIComponent(run.seed);
   }
 
@@ -906,7 +906,7 @@
       '<button type="button" class="btn btn--ghost" data-act="duel">' + use("i-duel") + "<span>Challenge a friend</span></button></div>" +
       '<button type="button" class="lnk end__wide" data-act="wide">Save the wide card, 1200 × 630</button>' +
       '<div class="end__out" data-out hidden><p data-out-msg></p><textarea readonly rows="4" data-out-text aria-label="Text to copy"></textarea></div>' +
-      (daily ? '<p class="lbl end__next" data-next-daily>Next Daily 5 in <b data-countdown>–</b></p>' : '<a class="lnk" href="' + esc(todayHref()) + '" data-today>Play today’s Daily 5' + use("i-arrow") + "</a>") +
+      (daily ? '<p class="lbl end__next" data-next-daily>Next Spot Check in <b data-countdown>–</b></p>' : '<a class="lnk" href="' + esc(todayHref()) + '" data-today>Play today’s Spot Check' + use("i-arrow") + "</a>") +
       practiceHtml() + "</article>";
     renderPips();
     var el = stage.firstChild;
@@ -944,7 +944,7 @@
       if (s === 0) {
         clearInterval(tick); tick = 0;
         var row = out.closest("[data-next-daily]");
-        if (row) row.outerHTML = '<a class="btn btn--go end__ready" href="' + esc(todayHref()) + '" data-today>Today’s new Daily 5 is ready' + use("i-arrow") + "</a>";
+        if (row) row.outerHTML = '<a class="btn btn--go end__ready" href="' + esc(todayHref()) + '" data-today>Today’s new Spot Check is ready' + use("i-arrow") + "</a>";
         return;
       }
       out.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function (n) { return ("0" + n).slice(-2); }).join(":");
@@ -972,7 +972,7 @@
       var url = shareUrl(true);
       var text = "Same five Set 19 spots (" + (run.source === "model" ? "model" : "sample") + " odds). I lost " + signed(res.loss100) + " AVP vs the best line. Beat it:";
       if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-        navigator.share({ title: "NashMax Daily 5", text: text, url: url }).then(function () { flash(btn, "Sent"); }).catch(function () {});
+        navigator.share({ title: "NashMax Spot Check", text: text, url: url }).then(function () { flash(btn, "Sent"); }).catch(function () {});
       } else {
         copy(text + " " + url, btn, "Link copied", "Send this. Your friend plays the same five spots and sees your score against theirs.", true);
       }
@@ -1022,8 +1022,8 @@
   function practiceHtml() {
     var free = canPractice(store);
     var copyTxt = store.pro ? "Pro preview is on: play as many practice runs as you like, each with its own seed."
-      : free ? "Five more Set 19 spots, none from today’s Daily 5. One free run a day."
-      : "Today’s free run is used. The next one comes with tomorrow’s Daily 5.";
+      : free ? "Five more Set 19 spots, none from today’s Spot Check. One free run a day."
+      : "Today’s free run is used. The next one comes with tomorrow’s Spot Check.";
     return '<div class="tile tile--s practice"><div><p class="practice__t">Practice run</p><p class="practice__d">' + copyTxt + "</p></div>" +
       '<div class="practice__go">' + (store.pro || free ? '<button type="button" class="btn btn--go" data-practice>Play a practice run</button>' : "") + "</div>" +
       '<div class="practice__mode"><span class="lbl">Mode · <b>' + (store.pro ? "Pro preview" : "Free") + '</b></span><button type="button" class="lnk" data-pro-open>' +
@@ -1203,19 +1203,19 @@
       var src = (run.source === "model" ? "MODEL" : "SAMPLE") + " · SET 19";
       if (!wide) {
         if (pts.length) drawMark(ctx, pts, L, 96, 380); else dotText(ctx, "NASHMAX", L, 96, 9, "#fff4f9");
-        dotText(ctx, runTitle(), L, 212, 10, "#4fe3f0", { glow: 18 });
+        dotText(ctx, runTitle(), L, 212, 8, "#4fe3f0", { glow: 18 });
         mono(src, L, 336, 26, "#b6abe8");
         dotText(ctx, score, L, 392, 34, "#ffd23f", { glow: 40 });
         dotText(ctx, "OPTIMAL", L, 662, 13, "#fff4f9");
         dotText(ctx, loss, L, 776, 9, "#4fe3f0", { glow: 14 });
         mono("LOST VS BEST LINE", L, 878, 24, "#b6abe8");
         orbs(ctx, res.verdicts, COLORS, L + 52, W - L - 52, 960, 50, 26);
-        mono(displayBase() + "daily", L, H - 64, 30, "#fff4f9");
+        mono(displayBase() + "spot-check", L, H - 64, 30, "#fff4f9");
         if (streakShown() != null) mono(streakShown() + "-DAY STREAK", W - L, H - 64, 26, "#ffd23f", "right");
       } else {
         if (pts.length) drawMark(ctx, pts, L, 60, 300); else dotText(ctx, "NASHMAX", L, 60, 7, "#fff4f9");
-        mono(displayBase() + "daily", W - L, 84, 22, "#dcd3ff", "right");
-        dotText(ctx, runTitle(), L, 150, 7, "#4fe3f0", { glow: 14 });
+        mono(displayBase() + "spot-check", W - L, 84, 22, "#dcd3ff", "right");
+        dotText(ctx, runTitle(), L, 150, 6, "#4fe3f0", { glow: 14 });
         var sw = dotText(ctx, score, L, 236, 24, "#ffd23f", { glow: 30 });
         dotText(ctx, "OPTIMAL", L + sw + 44, 262, 9, "#fff4f9");
         dotText(ctx, loss, L + sw + 44, 334, 6, "#4fe3f0", { glow: 10 });
