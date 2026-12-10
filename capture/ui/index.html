@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NashMax Capture</title>
+<link rel="preload" href="fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-state="standby" data-view="deck">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wordmark" fill="currentColor" viewBox="0 0 410 70"><circle cx="5" cy="5" r="3.7"/><circle cx="45" cy="5" r="3.7"/><circle cx="5" cy="15" r="3.7"/><circle cx="45" cy="15" r="3.7"/><circle cx="5" cy="25" r="3.7"/><circle cx="15" cy="25" r="3.7"/><circle cx="45" cy="25" r="3.7"/><circle cx="5" cy="35" r="3.7"/><circle cx="25" cy="35" r="3.7"/><circle cx="45" cy="35" r="3.7"/><circle cx="5" cy="45" r="3.7"/><circle cx="35" cy="45" r="3.7"/><circle cx="45" cy="45" r="3.7"/><circle cx="5" cy="55" r="3.7"/><circle cx="45" cy="55" r="3.7"/><circle cx="5" cy="65" r="3.7"/><circle cx="45" cy="65" r="3.7"/><circle cx="75" cy="5" r="3.7"/><circle cx="85" cy="5" r="3.7"/><circle cx="95" cy="5" r="3.7"/><circle cx="65" cy="15" r="3.7"/><circle cx="105" cy="15" r="3.7"/><circle cx="65" cy="25" r="3.7"/><circle cx="105" cy="25" r="3.7"/><circle cx="65" cy="35" r="3.7"/><circle cx="75" cy="35" r="3.7"/><circle cx="85" cy="35" r="3.7"/><circle cx="95" cy="35" r="3.7"/><circle cx="105" cy="35" r="3.7"/><circle cx="65" cy="45" r="3.7"/><circle cx="105" cy="45" r="3.7"/><circle cx="65" cy="55" r="3.7"/><circle cx="105" cy="55" r="3.7"/><circle cx="65" cy="65" r="3.7"/><circle cx="105" cy="65" r="3.7"/><circle cx="135" cy="5" r="3.7"/><circle cx="145" cy="5" r="3.7"/><circle cx="155" cy="5" r="3.7"/><circle cx="125" cy="15" r="3.7"/><circle cx="165" cy="15" r="3.7"/><circle cx="125" cy="25" r="3.7"/><circle cx="135" cy="35" r="3.7"/><circle cx="145" cy="35" r="3.7"/><circle cx="155" cy="35" r="3.7"/><circle cx="165" cy="45" r="3.7"/><circle cx="125" cy="55" r="3.7"/><circle cx="165" cy="55" r="3.7"/><circle cx="135" cy="65" r="3.7"/><circle cx="145" cy="65" r="3.7"/><circle cx="155" cy="65" r="3.7"/><circle cx="185" cy="5" r="3.7"/><circle cx="225" cy="5" r="3.7"/><circle cx="185" cy="15" r="3.7"/><circle cx="225" cy="15" r="3.7"/><circle cx="185" cy="25" r="3.7"/><circle cx="225" cy="25" r="3.7"/><circle cx="185" cy="35" r="3.7"/><circle cx="195" cy="35" r="3.7"/><circle cx="205" cy="35" r="3.7"/><circle cx="215" cy="35" r="3.7"/><circle cx="225" cy="35" r="3.7"/><circle cx="185" cy="45" r="3.7"/><circle cx="225" cy="45" r="3.7"/><circle cx="185" cy="55" r="3.7"/><circle cx="225" cy="55" r="3.7"/><circle cx="185" cy="65" r="3.7"/><circle cx="225" cy="65" r="3.7"/><circle cx="245" cy="5" r="3.7"/><circle cx="285" cy="5" r="3.7"/><circle cx="245" cy="15" r="3.7"/><circle cx="255" cy="15" r="3.7"/><circle cx="275" cy="15" r="3.7"/><circle cx="285" cy="15" r="3.7"/><circle cx="245" cy="25" r="3.7"/><circle cx="265" cy="25" r="3.7"/><circle cx="285" cy="25" r="3.7"/><circle cx="245" cy="35" r="3.7"/><circle cx="265" cy="35" r="3.7"/><circle cx="285" cy="35" r="3.7"/><circle cx="245" cy="45" r="3.7"/><circle cx="285" cy="45" r="3.7"/><circle cx="245" cy="55" r="3.7"/><circle cx="285" cy="55" r="3.7"/><circle cx="245" cy="65" r="3.7"/><circle cx="285" cy="65" r="3.7"/><circle cx="315" cy="5" r="3.7"/><circle cx="325" cy="5" r="3.7"/><circle cx="335" cy="5" r="3.7"/><circle cx="305" cy="15" r="3.7"/><circle cx="345" cy="15" r="3.7"/><circle cx="305" cy="25" r="3.7"/><circle cx="345" cy="25" r="3.7"/><circle cx="305" cy="35" r="3.7"/><circle cx="315" cy="35" r="3.7"/><circle cx="325" cy="35" r="3.7"/><circle cx="335" cy="35" r="3.7"/><circle cx="345" cy="35" r="3.7"/><circle cx="305" cy="45" r="3.7"/><circle cx="345" cy="45" r="3.7"/><circle cx="305" cy="55" r="3.7"/><circle cx="345" cy="55" r="3.7"/><circle cx="305" cy="65" r="3.7"/><circle cx="345" cy="65" r="3.7"/><circle cx="365" cy="5" r="3.7"/><circle cx="405" cy="5" r="3.7"/><circle cx="365" cy="15" r="3.7"/><circle cx="405" cy="15" r="3.7"/><circle cx="375" cy="25" r="3.7"/><circle cx="395" cy="25" r="3.7"/><circle cx="385" cy="35" r="3.7" class="lit" fill="var(--nashmax-lit, currentColor)"/><circle cx="375" cy="45" r="3.7"/><circle cx="395" cy="45" r="3.7"/><circle cx="365" cy="55" r="3.7"/><circle cx="405" cy="55" r="3.7"/><circle cx="365" cy="65" r="3.7"/><circle cx="405" cy="65" r="3.7"/></symbol>
+<symbol id="monogram" fill="currentColor" viewBox="0 0 50 70"><circle cx="5" cy="5" r="3.7"/><circle cx="45" cy="5" r="3.7"/><circle cx="5" cy="15" r="3.7"/><circle cx="45" cy="15" r="3.7"/><circle cx="15" cy="25" r="3.7"/><circle cx="35" cy="25" r="3.7"/><circle cx="25" cy="35" r="3.7" class="lit" fill="var(--nashmax-lit, currentColor)"/><circle cx="15" cy="45" r="3.7"/><circle cx="35" cy="45" r="3.7"/><circle cx="5" cy="55" r="3.7"/><circle cx="45" cy="55" r="3.7"/><circle cx="5" cy="65" r="3.7"/><circle cx="45" cy="65" r="3.7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></g></symbol>
+<symbol id="i-noadvice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6.5v11M15 6.5v11"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8.5 6.2v11.6L18 12Z"/></g></symbol>
+<symbol id="i-step" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11L14.5 12Z"/><path d="M17.5 6.5v11"/></g></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 12a7.2 7.2 0 1 0 2.1-5.1"/><path d="M4.5 4.5v3.9h3.9"/></g></symbol>
+<symbol id="i-window" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17"/></g></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5V5.5A1.5 1.5 0 0 1 5.5 4h3M15.5 4h3A1.5 1.5 0 0 1 20 5.5v3M20 15.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-dock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M13.5 4.5v15"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></g></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.2 3.9-5 7-5s5.8 1.8 7 5"/></g></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.2"/><path d="m11 12 8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/></g></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 15.5v2A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></g></symbol>
+<symbol id="i-win-min" viewBox="0 0 12 12"><path d="M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+<symbol id="i-win-max" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+<symbol id="i-win-close" viewBox="0 0 12 12"><path d="M2.2 2.2 9.8 9.8M9.8 2.2 2.2 9.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="strip" data-drag>
+  <span class="brand" aria-label="NashMax Capture"><svg class="wm" viewBox="0 0 410 70" aria-hidden="true" data-wordmark></svg></span>
+  <div class="strip__state">
+    <span class="rec" role="status" aria-live="polite"><i aria-hidden="true"></i><b class="lbl" id="recLabel">Standby</b></span>
+    <span class="sample">Dummy capture · Set 19 sample</span>
+  </div>
+  <div class="seg" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabDeck" aria-selected="true" aria-controls="deck">Capture</button>
+    <button type="button" role="tab" id="tabReview" aria-selected="false" aria-controls="review" title="Opens the post-game review. A game still running finishes first.">Review</button>
+  </div>
+  <div class="acct" id="acct"><button type="button" class="acct__btn" id="acctBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="acctPop">Sign in</button></div>
+  <button type="button" class="key key--sm" id="sizeBtn" aria-label="Switch to compact companion" title="Compact companion / full studio"><svg class="ico" aria-hidden="true"><use href="#i-dock"/></svg></button>
+  <div class="win-ctrls" aria-label="Window controls">
+    <button type="button" class="win-btn" id="winMinBtn" aria-label="Minimize" title="Minimize"><svg class="ico ico--win" aria-hidden="true"><use href="#i-win-min"/></svg></button>
+    <button type="button" class="win-btn" id="winMaxBtn" aria-label="Maximize" title="Maximize"><svg class="ico ico--win" aria-hidden="true"><use href="#i-win-max"/></svg></button>
+    <button type="button" class="win-btn win-btn--close" id="winCloseBtn" aria-label="Close to tray" title="Close to tray"><svg class="ico ico--win" aria-hidden="true"><use href="#i-win-close"/></svg></button>
+  </div>
+</header>
+
+<div class="pop" id="acctPop" role="dialog" aria-labelledby="popTitle" hidden></div>
+
+<main class="deck" id="deck" role="tabpanel" aria-labelledby="tabDeck">
+  <div class="col col--a">
+    <section class="card target" aria-label="Game window and transport">
+      <div class="target__row">
+        <div class="scan" id="scan" data-found="false">
+          <i class="scan__led" aria-hidden="true"></i>
+          <div class="scan__txt">
+            <span class="lbl">TFT window</span>
+            <b id="tftStatus">Scanning the window list…</b>
+          </div>
+        </div>
+        <div class="target__keys">
+          <button type="button" class="key" id="scanBtn" aria-label="Scan for the TFT window" title="Scan the window list"><svg class="ico" aria-hidden="true"><use href="#i-window"/></svg></button>
+          <button type="button" class="key" id="frameBtn" aria-label="Capture a test frame" title="Capture a test frame"><svg class="ico" aria-hidden="true"><use href="#i-frame"/></svg></button>
+        </div>
+      </div>
+      <div class="frame" id="frame" hidden></div>
+      <div class="transport">
+        <button type="button" class="go" id="goBtn"><i class="go__dot" aria-hidden="true"></i><span id="goLabel">Simulate live Set 19 game</span></button>
+        <div class="transport__keys">
+          <button type="button" class="key" id="pauseBtn" aria-label="Pause" disabled><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <div class="speed" role="radiogroup" aria-label="Replay speed">
+            <button type="button" role="radio" aria-checked="true" data-speed="1">1×</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="4">4×</button>
+          </div>
+          <button type="button" class="key" id="stepBtn" aria-label="Step one round" title="Step one round"><svg class="ico" aria-hidden="true"><use href="#i-step"/></svg></button>
+          <button type="button" class="key" id="resetBtn" aria-label="Reset" title="Reset" disabled><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel device" aria-label="Captured board">
+      <dl class="hud">
+        <div><dt class="lbl">Stage</dt><dd class="num" id="hStage">–</dd></div>
+        <div><dt class="lbl">HP</dt><dd class="num" id="hHp">–</dd></div>
+        <div><dt class="lbl">Gold</dt><dd class="num" id="hGold">–</dd></div>
+        <div><dt class="lbl">Level</dt><dd class="num" id="hLvl">–</dd></div>
+        <div><dt class="lbl">Streak</dt><dd class="num" id="hStreak">–</dd></div>
+      </dl>
+      <div class="board">
+        <div class="board__fit"><div class="board__grid" id="board"></div></div>
+        <p class="board__empty lbl" id="boardEmpty">No board read yet</p>
+      </div>
+      <div class="bench">
+        <ol class="bench__slots" id="bench" aria-label="Bench"></ol>
+        <ul class="rack" id="rack" aria-label="Item rack"></ul>
+      </div>
+      <p class="augline lbl" id="augline"></p>
+    </section>
+
+    <section class="card pipe" aria-label="Capture pipeline">
+      <div class="cell" data-cell="enc"><div class="cell__head"><i class="cell__led" aria-hidden="true"></i><span class="cell__n">Encounter</span><b class="cell__v" data-v>2.4 ms</b></div><span class="cell__s" data-s>Waiting for 1-1</span></div>
+      <div class="cell" data-cell="shop"><div class="cell__head"><i class="cell__led" aria-hidden="true"></i><span class="cell__n">Shop</span><b class="cell__v" data-v>0.65 ms</b></div><span class="cell__s" data-s>99.9% · R0 B0</span></div>
+      <div class="cell" data-cell="arm"><div class="cell__head"><i class="cell__led" aria-hidden="true"></i><span class="cell__n">Armory</span><b class="cell__v" data-v>1.7 ms</b></div><span class="cell__s" data-s>100% · 2-1 3-2 4-2</span></div>
+      <div class="cell" data-cell="item"><div class="cell__head"><i class="cell__led" aria-hidden="true"></i><span class="cell__n">Item CNN</span><b class="cell__v" data-v>6.9 ms</b></div><span class="cell__s" data-s>98.2% local · sticky lock</span></div>
+      <div class="cell" data-cell="car"><div class="cell__head"><i class="cell__led" aria-hidden="true"></i><span class="cell__n">Carousel &amp; bench</span><b class="cell__v" data-v>3.2 ms</b></div><span class="cell__s" data-s>9-slot + rack</span></div>
+    </section>
+  </div>
+
+  <div class="col col--b">
+    <div class="nmo nmo--wait" id="odds" data-state="standby" aria-label="Sample odds">
+      <div class="nmo__top"><span class="nmo__state lbl"><i></i><b id="oState">Standby</b></span><span class="lbl" id="oStage">Stage –</span></div>
+      <div class="nmo__avp"><span class="dotnum lit" id="oAvp">–</span><span class="nmo__delta" id="oDelta"></span></div>
+      <span class="lbl">Average placement · sample</span>
+      <div class="nmo__odds">
+        <div><span class="num" id="oTop4">–</span><span class="lbl">Top 4</span></div>
+        <div><span class="num" id="oFirst">–</span><span class="lbl">1st</span></div>
+      </div>
+      <div class="nmo__dist" id="oDist" aria-hidden="true"></div>
+      <p class="nmo__rule"><svg class="ico ico--xs" aria-hidden="true"><use href="#i-noadvice"/></svg><span>Passive capture. No move advice while live; lessons after the game.</span></p>
+    </div>
+
+    <section class="card feed" aria-label="Capture feed">
+      <div class="feed__head"><h2 class="h">Capture feed</h2><span class="lbl" id="feedCount">0 events</span></div>
+      <ol class="feed__list" id="feed"></ol>
+      <p class="feed__empty" id="feedEmpty">Waiting for a game. Press <b>Simulate live Set 19 game</b> to replay the sample capture round by round.</p>
+    </section>
+  </div>
+</main>
+
+<main class="review" id="review" role="tabpanel" aria-labelledby="tabReview" hidden>
+  <section class="card receipt" aria-label="Finish against plan">
+    <div class="receipt__head"><h2 class="h">Receipt · Set 19 sample</h2><span class="lbl" id="rMeta"></span></div>
+    <div class="receipt__main">
+      <div class="fin">
+        <span class="dotnum" id="rFinish"></span>
+        <span class="lbl">Finish</span>
+      </div>
+      <div class="plan">
+        <span class="num" id="rPlan"></span>
+        <span class="lbl" id="rPlanLbl"></span>
+        <span class="plan__d good" id="rDelta"></span>
+      </div>
+      <div class="pdist" id="rDist" aria-label="Plan distribution and finish"></div>
+    </div>
+    <figure class="trend">
+      <figcaption class="h h--sub">Average placement by round · lower is better</figcaption>
+      <svg id="rTrend" role="img"></svg>
+      <p class="trend__key lbl" aria-hidden="true"><span class="k k--aug">Augment pick</span><span class="k k--turn">Turning point</span></p>
+    </figure>
+    <div class="final"><h3 class="h h--sub">Final board</h3><ol class="final__row" id="rBoard"></ol></div>
+    <p class="legal">Sample data: a hand-authored Set 19 game, not a recorded match or model output. NashMax isn’t endorsed by Riot Games. Champion and item portraits appear under Riot Games’ fan-content policy.</p>
+  </section>
+
+  <section class="card decisions" aria-label="Captured decisions">
+    <div class="dec">
+      <h3 class="h h--sub">Encounter</h3>
+      <p class="dec__enc"><b id="rEnc"></b><span class="lbl">Locked 1-1</span></p>
+    </div>
+    <div class="dec">
+      <h3 class="h h--sub">Augments · picked and passed</h3>
+      <ol class="augs" id="rAugs"></ol>
+    </div>
+    <div class="dec">
+      <h3 class="h h--sub">Shop</h3>
+      <dl class="shop" id="rShop"></dl>
+    </div>
+    <div class="dec">
+      <h3 class="h h--sub">Turning points · after the game</h3>
+      <ol class="moves" id="rMoves"></ol>
+    </div>
+  </section>
+
+  <div class="review__bar">
+    <div class="acts">
+      <button type="button" class="go go--sm" id="saveBtn"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span>Save trace JSON</span></button>
+      <button type="button" class="btn" id="dailyBtn"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span>Open Daily 5</span></button>
+      <button type="button" class="btn" id="againBtn"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span>Simulate another game</span></button>
+    </div>
+    <p class="acts__msg" id="actMsg" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

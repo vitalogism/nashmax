@@ -1,0 +1,5 @@
+build/
+src-tauri/target/
+src-tauri/gen/
+.impeccable/review/
+.DS_Store
