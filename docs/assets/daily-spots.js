@@ -5,7 +5,7 @@
    policy spots at NASHMAX_CONFIG.dailyUrl (see validatePack: the same spot shape, nothing else changes).
 
    Spot shape
-     id, arc (1 augment · 2 slam or greed · 3 tempo · 4 rolldown · 5 pro VOD), stage "2-1", q (the headline)
+     id, arc (1 opener · 2 slam or greed · 3 tempo · 4 rolldown · 5 pro VOD), stage "2-1", q (the headline)
      hud     { hp (1-100 or null when unknown), gold, lvl, streak (+ wins, - losses, null unknown),
                xp (optional: [xp into this level, XP_TO_NEXT[lvl]]; null at level 10 or when unknown) }
      board   [[champion, slot 0-27 (row 0 is the front row), star 1-3, [items]], ...]
@@ -22,7 +22,9 @@
      pro     { preset (id in solvers/data/pro_presets.json), player, vod }   required on arc 5 and only there; boards
              and summons copied from the preset
      choices [{ label, detail, icon, nash (σ* %, all choices sum to 100), probs (1st..8th %, sum 100), why }]
-             Lines tied for the most σ* weight are all top lines and all score Optimal.
+             Lines tied for the most σ* weight are all top lines and all score Optimal. icon is { t: "item" | "champ"
+             | "g", k }. Never an augment: no spot offers augments or scores them (see checkSpot), so no augment
+             placement, Top 4, 1st or σ* number can appear anywhere on the site.
    Every optional field may be left out: a live pack without them plays exactly as before.
    References are schema ids or api names from solvers/data/set19_schema.json (the "DA_" prefix optional).
    AVP, Top 4 and 1st are never stored: derive() computes them from probs. */
@@ -36,16 +38,16 @@
 
   var POOL = [
   {
-    id: "a1-hyperpop", arc: 1, stage: "2-1", q: "Which augment?",
+    id: "a1-slam-ziggs", arc: 1, stage: "2-1", q: "Slam Void Staff on Ziggs?",
     hud: {hp: 100,gold: 10,lvl: 4,streak: 0,xp: [2,10]},
     board: [["Kobuko19",2,1,[]],["Elise19",3,1,[]],["Ziggs19",22,2,[]],["Lulu19",24,1,[]]],
     champBench: [["Tristana19",0,1,[]],["Kobuko19",1,1,[]]],
     bench: ["Component_RecurveBow","Component_TearOfTheGoddess"], augs: [],
     shop: ["Ziggs19","Yunara19","Kennen19","Taric19","Zoe19"],
     choices: [
-      {label: "Backup Bows",detail: "Silver · a Recurve Bow now, more bows after enough attacks",icon: {t: "aug",k: "BackupBows"},nash: 58,probs: [6,12,18,21,19,13,8,3],why: "Extra bows feed a Swiftstriker carry, Ziggs now and Ashe or Kayle later, without bending the comp."},
-      {label: "Called Shot",detail: "Silver · start on a win streak and take gold now",icon: {t: "aug",k: "CalledShot"},nash: 37,probs: [7,12,17,20,18,14,8,4],why: "A 2★ Ziggs at 2-1 wins most early fights, so a banked streak is worth almost as much as the bows."},
-      {label: "Patience Is A Virtue",detail: "Silver · 5 rerolls now, then a free reroll after any round you bought no champion",icon: {t: "aug",k: "PatienceIsAVirtue"},nash: 5,probs: [4,9,15,19,20,16,11,6],why: "The free reroll only comes after a round with no champion bought, and a Hyperpop opener buys every round."},
+      {label: "Slam Void Staff on Ziggs",detail: "Recurve Bow and Tear; the 2★ Ziggs casts faster from 2-1",icon: {t: "item",k: ["VoidStaff"]},nash: 52,probs: [6,12,18,21,19,13,8,3],why: "A 2★ Ziggs is the strongest 2-1 board here, and an item now turns it into an early win streak."},
+      {label: "Hold both components",detail: "Keep Recurve Bow and Tear open for a later carry",icon: {t: "item",k: ["Component_RecurveBow","Component_TearOfTheGoddess"]},nash: 41,probs: [7,12,17,20,18,14,8,4],why: "Holding keeps Guinsoo's and Blue Buff open, and σ* still holds often while the carry isn't settled."},
+      {label: "Roll at 10 gold for Ziggs",detail: "Hunt the 3★ before stage 3",icon: {t: "champ",k: "Ziggs19"},nash: 7,probs: [4,9,15,19,20,16,11,6],why: "Rolling at 10 gold spends the interest that pays for level 5; the 3★ comes cheaper later."},
     ],
     lobby: [
       {name: "Tempo Tess",hp: 100,lvl: 3,xp: [2,6],gold: 8,streak: 0,board: [["Kayn19",10,2,[]],["Sett19",3,2,[]],["Ezreal19",27,2,[]]],champBench: [["Ezreal19",0,1,[]]],bench: ["Component_ChainVest"]},
@@ -59,16 +61,16 @@
     ],
   },
   {
-    id: "a1-rock", arc: 1, stage: "2-1", q: "Rock is live. Which augment?",
+    id: "a1-level-rock", arc: 1, stage: "2-1", q: "Buy XP at 9 gold?",
     hud: {hp: 100,gold: 9,lvl: 4,streak: 0,xp: [2,10]},
     board: [["Camille19",2,1,[]],["Olaf19",3,2,[]],["Varus19",23,1,[]],["Gnar19",24,1,[]]],
     champBench: [["Camille19",0,1,[]],["Varus19",1,1,[]]],
     bench: ["Component_BFSword","Component_ChainVest"], augs: [],
     shop: ["Gnar19","Kayn19","Swain19","Elise19","Karthus19"],
     choices: [
-      {label: "Rock All Nite",detail: "Gold · Rock champions gain Attack Damage and Ability Power",icon: {t: "aug",k: "DemonVision19_RockAllNite"},nash: 46,probs: [7,13,19,21,18,12,7,3],why: "Rock is already at 3, and the trait augment grows with every Swain and Vayne you add."},
-      {label: "Warpath",detail: "Gold · a 2★ 2-cost now, more after you deal player damage",icon: {t: "aug",k: "Warpath"},nash: 44,probs: [8,13,18,20,18,13,7,3],why: "A free 2★ 2-cost buys the early streak and keeps paying, which leaves it nearly tied with the trait."},
-      {label: "Money Hungry",detail: "Gold · gold now, then gold at the start of each stage",icon: {t: "aug",k: "MoneyHungry_NotBroken"},nash: 10,probs: [5,10,16,20,19,15,10,5],why: "Gold now is fine, but this board wants to win streak, not sit on interest."},
+      {label: "Hold and reach 10 gold",detail: "Take interest next round, level at 2-5",icon: {t: "g",k: "hold"},nash: 55,probs: [6,11,17,20,19,14,9,4],why: "One more round of income reaches the first interest step, and level 5 still lands on time at 2-5."},
+      {label: "Buy XP to level 5 now",detail: "8 gold for a fifth unit at 2-1",icon: {t: "g",k: "level"},nash: 38,probs: [7,12,17,20,18,13,9,4],why: "A fifth unit beside a 2★ Olaf wins early fights, which is worth nearly as much as the interest."},
+      {label: "Buy Gnar and Kayn",detail: "Two more 1-costs on the bench",icon: {t: "champ",k: "Gnar19"},nash: 7,probs: [4,9,15,19,20,17,10,6],why: "Bench units that don't pair yet spend the gold that buys tempo or interest."},
     ],
     lobby: [
       {name: "Little Legend",hp: 100,lvl: 3,xp: [0,6],gold: 9,streak: 0,board: [["Lucian19",27,1,[]],["Ezreal19",21,1,[]],["Tristana19",26,1,[]]],champBench: [["Tristana19",0,1,[]],["Lucian19",1,1,[]]],bench: ["Component_ChainVest"]},
@@ -82,16 +84,16 @@
     ],
   },
   {
-    id: "a1-beachpop", arc: 1, stage: "2-1", q: "Which prismatic?",
+    id: "a1-pair-beachpop", arc: 1, stage: "2-1", q: "Buy the Renekton or hold?",
     hud: {hp: 100,gold: 7,lvl: 4,streak: 0,xp: [2,10]},
     board: [["Renekton19",2,1,[]],["Taric19",3,1,[]],["Zoe19",22,1,[]],["Ashe19",24,1,[]]],
     champBench: [["Zoe19",0,1,[]],["Taric19",1,1,[]]],
     bench: ["Component_SparringGloves","Component_NegatronCloak"], augs: [],
     shop: ["Renekton19","Lillia19","Syndra19","Sett19","Varus19"],
     choices: [
-      {label: "Beach Pop Crown",detail: "Prismatic · Beach Pop Emblem, a Blue Buff and a Syndra",icon: {t: "aug",k: "19_OceanSongCrown"},nash: 81,probs: [10,16,21,21,16,10,4,2],why: "Four Beach Pop on board already; the crown puts 5 Beach Pop in reach at level 7 and hands you a finished Blue Buff."},
-      {label: "Hedge Fund",detail: "Prismatic · gold now and a higher interest cap",icon: {t: "aug",k: "HedgeFund"},nash: 13,probs: [9,14,19,20,17,12,6,3],why: "Strong economy, but it pays out at stage 4, and this opener can win streak right now."},
-      {label: "Radiant Relics",detail: "Prismatic · choose 1 of 5 Radiant items",icon: {t: "aug",k: "RadiantRelic"},nash: 6,probs: [8,13,18,20,18,13,7,3],why: "One Radiant item is strong, but there's no carry to hold it yet."},
+      {label: "Buy Renekton",detail: "A second copy; the 2★ is one more away",icon: {t: "champ",k: "Renekton19"},nash: 47,probs: [6,11,17,20,19,14,9,4],why: "A Renekton pair is the cheapest upgrade in the shop, and it fronts the Beach Pop board."},
+      {label: "Hold 7 gold",detail: "Head toward 10 for interest",icon: {t: "g",k: "hold"},nash: 45,probs: [5,11,17,21,19,14,9,4],why: "Interest at 10 compounds through stage 2; σ* takes it almost as often as the copy."},
+      {label: "Roll once for Zoe",detail: "2 gold for a shot at the Zoe pair",icon: {t: "champ",k: "Zoe19"},nash: 8,probs: [4,9,15,19,20,17,10,6],why: "One roll rarely finds a single named 1-cost, and it costs the interest step."},
     ],
     lobby: [
       {name: "Tempo Tess",hp: 100,lvl: 4,xp: [8,10],gold: 4,streak: 0,board: [["Kennen19",3,2,[]],["Qiyana19",10,1,[]],["Jax19",9,1,[]],["Nasus19",2,1,[]]],champBench: [["Jax19",0,1,[]]],bench: ["Component_NegatronCloak","Component_RecurveBow"]},
@@ -105,16 +107,16 @@
     ],
   },
   {
-    id: "a1-kda", arc: 1, stage: "2-1", q: "K/DA start. Which augment?",
+    id: "a1-slam-kda", arc: 1, stage: "2-1", q: "Archangel's now on Neeko?",
     hud: {hp: 100,gold: 8,lvl: 4,streak: 0,xp: [2,10]},
     board: [["Gragas19",2,1,[]],["Lillia19",3,1,[]],["Neeko19",23,1,[]],["Lux19",24,1,[]]],
     champBench: [["Neeko19",0,1,[]],["Lillia19",1,1,[]]],
     bench: ["Component_NeedlesslyLargeRod","Component_TearOfTheGoddess"], augs: [],
     shop: ["Gragas19","Neeko19","Kennen19","Olaf19","Annie19"],
     choices: [
-      {label: "Star Power",detail: "Gold · each K/DA two-star brings a free K/DA champion",icon: {t: "aug",k: "KDA19_StarPower"},nash: 89,probs: [8,14,20,21,18,11,6,2],why: "With three K/DA already fielded, every two-star prints another unit, and that compounds all game."},
-      {label: "Cry Me A River",detail: "Gold · a Tear of the Goddess and team Mana Regen",icon: {t: "aug",k: "CryMeARiver"},nash: 8,probs: [6,12,17,20,19,14,8,4],why: "Mana regen is good on Neeko and Ahri, but it doesn't grow your board."},
-      {label: "Clear Mind",detail: "Gold · XP after combat while your bench is empty",icon: {t: "aug",k: "ClearMind"},nash: 3,probs: [5,10,15,19,19,16,10,6],why: "Clear Mind needs an empty bench, and K/DA reroll needs that bench for copies."},
+      {label: "Slam Archangel's Staff on Neeko",detail: "Rod and Tear; it stacks Ability Power from 2-1",icon: {t: "item",k: ["ArchangelsStaff"]},nash: 61,probs: [8,13,19,21,18,12,6,3],why: "Archangel's grows every round it's held, so on a K/DA caster the earliest slam is worth the most."},
+      {label: "Hold the Rod and the Tear",detail: "Wait to see Ahri or Kai'Sa",icon: {t: "item",k: ["Component_NeedlesslyLargeRod","Component_TearOfTheGoddess"]},nash: 30,probs: [7,12,18,20,18,13,8,4],why: "Holding keeps Blue Buff and Shojin open, but every round unslammed costs Archangel's stacks."},
+      {label: "Sell Lillia for gold",detail: "Bank toward 10 interest",icon: {t: "g",k: "hold"},nash: 9,probs: [4,9,15,19,20,17,10,6],why: "Selling a K/DA unit drops the trait early, and a 1-cost refunds only 1 gold."},
     ],
     lobby: [
       {name: "Sixth Sense",hp: 100,lvl: 3,xp: [0,6],gold: 6,streak: 0,board: [["Lillia19",3,1,[]],["Neeko19",27,2,[]],["Gragas19",2,1,[]]],champBench: [["Lillia19",0,1,[]],["Neeko19",1,1,[]]],bench: ["Component_SparringGloves"]},
@@ -204,7 +206,7 @@
     bench: ["Component_TearOfTheGoddess","Component_TearOfTheGoddess","Component_NeedlesslyLargeRod","Component_BFSword"], augs: ["FlowingTears"],
     shop: ["Yunara19","Annie19","Zoe19","Swain19","Kayn19"],
     choices: [
-      {label: "Slam Archangel's Staff on Lux",detail: "Rod and Tear; it starts stacking Ability Power now",icon: {t: "item",k: ["ArchangelsStaff"]},nash: 47,probs: [6,11,17,20,19,14,9,4],why: "Archangel's stacks from today, and every round you hold it is free AP for an Ionic Spark caster."},
+      {label: "Slam Archangel's Staff on Lux",detail: "Rod and Tear; it starts stacking Ability Power now",icon: {t: "item",k: ["ArchangelsStaff"]},nash: 47,probs: [6,11,17,20,19,14,9,4],why: "Archangel's stacks from 2-1, and every round you hold it is free AP for an Ionic Spark caster."},
       {label: "Slam Spear of Shojin",detail: "B.F. Sword and Tear; fits any caster you find later",icon: {t: "item",k: ["SpearOfShojin"]},nash: 38,probs: [6,11,17,20,19,14,9,4],why: "Shojin fits almost any caster you find later; it's nearly as strong and more flexible."},
       {label: "Slam Blue Buff",detail: "Both Tears into one item",icon: {t: "item",k: ["BlueBuff"]},nash: 11,probs: [5,10,15,19,19,16,10,6],why: "Blue Buff locks both Tears into one carry before you know who that carry is."},
       {label: "Hold all four",detail: "Keep every recipe open",icon: {t: "g",k: "hold"},nash: 4,probs: [4,9,14,18,19,17,12,7],why: "Holding four components at 2-5 costs HP you'll want back at stage 4."},
@@ -549,6 +551,8 @@
   /* team size: Cursed Crown (max_team_size_bonus 2); Tactician's Cape, Crown and Shield (bonus_team_size 1) on a fielded unit */
   var TEAM_AUGS = { 339: 2 };
   var TEAM_ITEMS = { 129: 1, 130: 1, 131: 1 };
+  /* Spot Check never offers or scores augments (Riot's Red Lines): a question or line that names one is refused */
+  var AUG_WORDS = /\baugment|\bprismatic\b|\bsilver augment|\bgold augment/i;
   /* keys that would reach Object.prototype if a pack were ever copied into a plain object */
   var RESERVED = ["__proto__", "constructor", "prototype"];
 
@@ -632,7 +636,9 @@
     var rk = reservedPath(s);
     if (rk) { bad("reserved key " + rk); return e; }
     if (typeof s.id !== "string" || !/^[a-z0-9-]{2,40}$/.test(s.id) || RESERVED.indexOf(s.id) >= 0) bad("id");
-    if (!isInt(s.arc) || s.arc < 1 || s.arc > 5) bad("arc");
+    if (s.arc === "augment") bad("arc: augment spots are not allowed");
+    else if (!isInt(s.arc) || s.arc < 1 || s.arc > 5) bad("arc");
+    if (typeof s.q === "string" && AUG_WORDS.test(s.q)) bad("question: augment choices are not allowed");
     if (typeof s.stage !== "string" || !/^[1-7]-[1-7]$/.test(s.stage)) bad("stage");
     if (typeof s.q !== "string" || !s.q.trim() || s.q.length > 48) bad("question");
     var h = s.hud && typeof s.hud === "object" ? s.hud : {};
@@ -672,6 +678,8 @@
       var w = "choice " + i + " ";
       if (!ch || typeof ch !== "object" || Array.isArray(ch)) { bad(w + "shape"); return; }
       ["label", "detail", "why"].forEach(function (k) { if (typeof ch[k] !== "string" || !ch[k].trim() || ch[k].length > 160) bad(w + k); });
+      if ((typeof ch.label === "string" && AUG_WORDS.test(ch.label)) || (typeof ch.detail === "string" && AUG_WORDS.test(ch.detail)) || ch.augment != null || ch.aug != null)
+        bad(w + "is an augment: augment choices are not allowed");
       if (!isInt(ch.nash) || ch.nash < 0 || ch.nash > 100) bad(w + "nash");
       nash.push(ch.nash);
       if (!Array.isArray(ch.probs) || ch.probs.length !== 8 || !ch.probs.every(function (p) { return isInt(p) && p >= 0 && p <= 100; })) bad(w + "probs");
@@ -679,7 +687,7 @@
       var ic = ch.icon;
       if (ic != null) {
         if (typeof ic !== "object") bad(w + "icon");
-        else if (ic.t === "aug") { if (!aug(ic.k)) bad(w + "icon augment " + ic.k); }
+        else if (ic.t === "aug") bad(w + "icon is an augment: augment choices are not allowed");
         else if (ic.t === "item") { if (!Array.isArray(ic.k) || !ic.k.length || ic.k.length > 2 || !ic.k.every(function (k) { return item(k); })) bad(w + "icon items"); }
         else if (ic.t === "champ") { if (!champ(ic.k)) bad(w + "icon champion " + ic.k); }
         else if (ic.t === "g") { if (GLYPHS.indexOf(ic.k) < 0) bad(w + "icon glyph " + ic.k); }
@@ -1194,7 +1202,7 @@
   /* ---- saved state: anything malformed falls back to defaults, field by field ---- */
   /* runs is a prototype-free map: a seed such as "constructor" can never match an inherited property */
   /* rev counts committed writes, so the newer of two copies (IndexedDB and localStorage) can be told apart */
-  function freshStore() { return { v: 1, rev: 0, runs: Object.create(null), streak: { last: 0, count: 0, best: 0 }, practice: { day: 0, used: 0 }, pro: false }; }
+  function freshStore() { return { v: 1, rev: 0, runs: Object.create(null), streak: { last: 0, count: 0, best: 0 } }; }
   /* the answers that can still be trusted: everything up to the first invalid one, never a filtered list
      (filtering would slide a later answer onto an earlier spot) */
   function pickPrefix(picks, sizes) {
@@ -1214,9 +1222,6 @@
     var st = j.streak;
     if (st && typeof st === "object" && isInt(st.last) && isInt(st.count) && isInt(st.best) && st.last >= 0 && st.count >= 0 && st.best >= st.count)
       out.streak = { last: st.last, count: st.count, best: st.best };
-    var pr = j.practice;
-    if (pr && typeof pr === "object" && isInt(pr.day) && isInt(pr.used) && pr.used >= 0) out.practice = { day: pr.day, used: pr.used };
-    out.pro = j.pro === true;
     if (isInt(j.rev) && j.rev >= 0) out.rev = j.rev;
     if (j.runs && typeof j.runs === "object" && !Array.isArray(j.runs)) {
       var keep = [];
@@ -1284,13 +1289,13 @@
      never compared or mixed. References are resolved to schema ids first, so "Kobuko19", "DA_Kobuko19"
      and 5 name the same pack; any change to a question, board, kit, line or odds names a new one.
      Call only on valid spots. */
-  var SAMPLE_PK = "sample-v1";
+  var SAMPLE_PK = "sample-v2";   // v2: arc 1 openers replaced the augment spots; v1 runs no longer resolve
   function canonSpot(s) {
     var ids = function (list, fn) { return list.map(function (r) { return fn(r).id; }); };
     var h = s.hud, ic = function (c) {
       var i = c.icon;
       if (!i) return null;
-      return [i.t, i.t === "aug" ? aug(i.k).id : i.t === "item" ? ids(i.k, item) : i.t === "champ" ? champ(i.k).id : i.k];
+      return [i.t, i.t === "item" ? ids(i.k, item) : i.t === "champ" ? champ(i.k).id : i.k];
     };
     var units = function (list) { return arr(list).map(function (u) { return [champ(u[0]).id, u[1], u[2], ids(u[3], item)]; }); };
     var summ = function (list) { return arr(list).map(function (m) { return [m[0], m[1], m[2]]; }); };

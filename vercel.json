@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "docs"
+  "outputDirectory": "docs",
+  "rewrites": [
+    { "source": "/channel/:login", "destination": "/tutor/index.html" },
+    { "source": "/channel/:login/", "destination": "/tutor/index.html" },
+    { "source": "/channel/:login/games/:id", "destination": "/tutor/index.html" },
+    { "source": "/channel/:login/games/:id/", "destination": "/tutor/index.html" }
+  ]
 }

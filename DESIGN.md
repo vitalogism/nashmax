@@ -72,6 +72,29 @@ rhythm. There is no light-mode switch.
   code in coin yellow. The header's account control is a pill: white **Sign in**, or the avatar and
   name on a night chip.
 
+- **Tutor** (`tutor/`, also `/channel/<login>[/games/<id>]`; `assets/tutor.css`, `tutor.js`, `tutor-samples.js`,
+  `set19-catalog.js`, `set19-board.js`): the post-game recap, a Read page driven by one round cursor. A rail of cartridge
+  "tapes" (a placement disc in Doto, channel, game and age; the current one ringed in hot pink; a dotted tape for a game
+  still on stream) sits under a channel picker and a Live feed / Samples switch; one short note appears only when it says
+  something the switch doesn't (samples and why, or an orange "Custom feed"). The result is the Doto headline: channel,
+  then "finished 2nd" with the placement lit by role (1st coin yellow, 2nd-4th hot pink, 5th-8th ink, Unconfirmed
+  tape-deck orange; "left near" for an HP estimate), one quiet mono line for how it was read (cyan or orange dot) and the
+  Riot check (hollow dot pending, yellow verified), and six Doto readouts three to a row (stage, level, HP, minutes,
+  rounds read, shop-luck percentile in mint or soft pink). No confidence card above the chart: the details live in "How
+  this was read". Then the tape: the chart on the left (three synchronised panels on one x axis, never two y scales: the
+  cyan average-placement line over a field of cyan dots, a pink dashed 4.5 lobby average; Top 4 pink and 1st yellow on
+  0-100; HP as dot columns with level-ups), and beside it the **round panel, the only board on the page**: stage, Doto
+  AVP and odds, HP / level / gold, that round's dotted hex board with traits and items, Copy Team Planner and one quiet
+  pink-outlined solver link. At the last round it shows the final board; earlier rounds show their own board with a
+  cyan "Back to the final board". Hover previews a round in a tooltip; click, tap or the arrow keys select it. Turning
+  points are buttons (mint or soft-pink Doto deltas, labelled by the size of the swing, with what changed) that select
+  their round; they carry no links. Shop luck is a dotted cold-to-hot scale with the composite σ marker, seen vs expected
+  4/5-costs and held-unit hits, and the sample size; a quiet dotted note when too few shops were read. Boards, Team
+  Planner and solver links appear only for local samples or when the feed sets `solver_unlocked: true`; otherwise an
+  orange-dotted note says when they open. "How this was read" closes on periwinkle. Samples carry a yellow Sample dot.
+- **Terms and Privacy** (`terms/`, `privacy/`, `assets/legal.css`): Read pages. One Doto headline, four night
+  tiles of commitments, then numbered Geist clauses at about 70ch beside a contents rail.
+
 ## Rules
 
 - Sample numbers are always labelled as sample or preview; live odds appear only from the model.

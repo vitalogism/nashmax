@@ -15,6 +15,9 @@ build step.
 | `/watch/?c=<channel>` | The same watch page, addressed directly |
 | `/streamers/` | Sign in with Twitch, mod the bot, add the OBS overlay |
 | `/daily/` | Daily 5: five Set 19 calls a day (augment, slam or greed, tempo, rolldown, a pro VOD board), the equilibrium revealed after each, a shareable receipt and PNG card, seeded challenge links (`?seed=`), and practice runs. Sample odds until `dailyUrl` is set |
+| `/tutor/` | Tutor: free end-of-game recaps read from public Twitch streams (`NASHMAX_CONFIG.feedBase`, or `?feed=`): the round-by-round AVP / Top 4 / 1st chart, turning points with positioning-solver links, the final board, and how the placement was read. Labelled Set 19 samples when the feed can't be reached or has no full games yet (`?src=sample`) |
+| `/channel/<login>`, `/channel/<login>/games/<id>` | A channel's recaps and one game's permanent recap. `vercel.json` rewrites them to `/tutor/`; on GitHub Pages `404.html` forwards them to `/tutor/?c=&g=` |
+| `/terms/`, `/privacy/` | Terms of service and privacy policy |
 | `/solvers/` | The positioning solver: simulate a Teamfight Tactics fight in the browser with the Rust combat engine (WebAssembly), then search the repositions, item swaps and upgrades that would have won it. Build output; see below |
 | `/overlay/?c=<channel>` | Transparent OBS browser source (240 × 280). It stays blank until the model sends a live reading; `&demo=1` plays sample odds |
 | `/explorations/` | The design studies behind the site |

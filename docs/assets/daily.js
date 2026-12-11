@@ -1,8 +1,8 @@
 /* NashMax Daily 5: five Set 19 calls, the equilibrium after each, a receipt to share.
 
-   Runs:   today's Daily (seed "d<n>", #001 on the epoch), a practice run (seed "p…", one free a day,
-           unlimited in Pro preview), or a friend's seed from ?seed=… (&vs=… carries their result, &p=… the
-           model pack they played when it wasn't the sample pool).
+   Runs:   today's Daily (seed "d<n>", #001 on the epoch), a practice run (seed "p…", free and unlimited,
+           five spots that avoid today's Daily), or a friend's seed from ?seed=… (&vs=… carries their result,
+           &p=… the model pack they played when it wasn't the sample pool). Spot Check is free: no plans, no quota.
    Data:   NM_DAILY (daily-spots.js). With NASHMAX_CONFIG.dailyUrl set, today's five spots come from
            that JSON instead ({ version: 1, spots: [...] }, "{n}" in the URL is the daily number); a
            pack that fails validation is ignored and the sample pool plays. A run keeps the pack it
@@ -10,8 +10,8 @@
    State:  "nm.daily.v1", parsed defensively (NM_DAILY.parseStore). Every change is one serialized
            read-modify-write (see mutate): a Web Lock shared by every tab, around an IndexedDB transaction
            that holds the authoritative copy, mirrored to localStorage for the "storage" event that keeps
-           open tabs in step. The screen re-renders from what the write committed, so two tabs never spend
-           the free practice twice, overwrite an earlier answer, or replace a run already under way. */
+           open tabs in step. The screen re-renders from what the write committed, so two tabs never
+           overwrite an earlier answer or replace a run already under way. */
 (function () {
   "use strict";
   var D = window.NM_DAILY, NM = window.NM, UI = window.NMStitch && window.NMStitch.ui;
@@ -26,7 +26,6 @@
   var titleEl = document.querySelector("[data-title]");
   var pipsEl = document.querySelector("[data-pips]");
   var liveEl = document.querySelector("[data-live]");
-  var proDlg = document.querySelector("[data-pro]");
   if (!stage) return;
 
   var esc = NM.escapeHtml;
@@ -344,10 +343,6 @@
   })();
 
   function img(src, name, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + esc(ICONS + src) + '" alt="" width="64" height="64" decoding="async" data-fb="' + esc(initials(name)) + '">'; }
-  function augGlyph(a) {
-    return '<svg class="ag ag--' + a.tier + '" viewBox="0 0 40 44" aria-hidden="true"><polygon class="ag__core" points="20,8 33,15.5 33,28.5 20,36 7,28.5 7,15.5"/>' +
-      '<polygon class="ag__edge" points="20,2 38,12.5 38,31.5 20,42 2,31.5 2,12.5"/><text x="20" y="26.4" text-anchor="middle">' + esc(initials(a.name)) + "</text></svg>";
-  }
 
   function at(slot) {
     var p = centre(slot), dist = Math.hypot(p[0] - BW / 2, (p[1] - BH / 2) * 1.6) / (BW / 2);
@@ -574,7 +569,6 @@
 
   function icoHtml(ic) {
     if (!ic) return '<span class="g">' + use("g-position") + "</span>";
-    if (ic.t === "aug") return augGlyph(D.aug(ic.k));
     if (ic.t === "item") return ic.k.map(function (k) { var it = D.item(k); return img(it.icon, it.name, "it"); }).join("");
     if (ic.t === "champ") { var c = D.champ(ic.k); return '<span class="pc" data-cost="' + c.cost + '">' + img(c.icon, c.name) + "</span>"; }
     return '<span class="g">' + use("g-" + ic.k) + "</span>";
@@ -1017,90 +1011,34 @@
     setTimeout(function () { btn.classList.remove("is-done"); span.textContent = prevT; var s = btn.querySelector("svg"); if (s) s.outerHTML = prevS; }, 1900);
   }
 
-  /* ---- practice and the Pro preview ---- */
-  function canPractice(s) { var d = today(); return s.pro || s.practice.day !== d || s.practice.used < 1; }
+  /* ---- practice: free and unlimited, five spots that avoid today's Daily ---- */
   function practiceHtml() {
-    var free = canPractice(store);
-    var copyTxt = store.pro ? "Pro preview is on: play as many practice runs as you like, each with its own seed."
-      : free ? "Five more Set 19 spots, none from today’s Spot Check. One free run a day."
-      : "Today’s free run is used. The next one comes with tomorrow’s Spot Check.";
-    return '<div class="tile tile--s practice"><div><p class="practice__t">Practice run</p><p class="practice__d">' + copyTxt + "</p></div>" +
-      '<div class="practice__go">' + (store.pro || free ? '<button type="button" class="btn btn--go" data-practice>Play a practice run</button>' : "") + "</div>" +
-      '<div class="practice__mode"><span class="lbl">Mode · <b>' + (store.pro ? "Pro preview" : "Free") + '</b></span><button type="button" class="lnk" data-pro-open>' +
-      (store.pro ? "Switch back to Free" : "Unlimited practice · Pro preview") + "</button></div></div>";
+    return '<div class="tile tile--s practice"><div><p class="practice__t">Practice run</p><p class="practice__d">Five more Set 19 spots, none from today’s Spot Check. Play as many as you like.</p></div>' +
+      '<div class="practice__go"><button type="button" class="btn btn--go" data-practice>Play a practice run</button></div></div>';
   }
   function wirePractice(scope) {
-    var go = scope.querySelector("[data-practice]"), open = scope.querySelector("[data-pro-open]");
+    var go = scope.querySelector("[data-practice]");
     if (go) go.addEventListener("click", startPractice);
-    if (open) open.addEventListener("click", openPro);
   }
-  function refreshPractice() {
-    var old = stage.querySelector(".practice");
-    if (!old) return;
-    var wrap = document.createElement("div");
-    wrap.innerHTML = practiceHtml();
-    var fresh = wrap.firstChild;
-    var had = old.contains(document.activeElement) && document.activeElement.hasAttribute("data-pro-open");
-    old.replaceWith(fresh);
-    wirePractice(fresh);
-    if (had) fresh.querySelector("[data-pro-open]").focus({ preventScroll: true });
-  }
-  /* The free run is claimed against the quota as saved right now, so a second tab can't claim it again. */
   function startPractice(e) {
     var btn = e && e.currentTarget, r = run;
     if (btn) btn.disabled = true;
     mutate(function (s) {
-      if (!canPractice(s)) return null;
-      var d = today(), sd = D.practiceSeed(D.dailyIds(d));
-      if (!s.pro) s.practice = { day: d, used: (s.practice.day === d ? s.practice.used : 0) + 1 };
+      var sd = D.practiceSeed(D.dailyIds(today()));
       s.runs[sd] = { ids: D.seedIds(sd), picks: [], mode: "practice", n: 0, t: Date.now(), pk: SAMPLE, at: null, end: false, credit: 0, start: 0 };
       return sd;
     }).then(function (seed) {
       if (run !== r) return;
-      if (!seed) { refreshPractice(); openPro(); return; }
+      if (!seed) { if (btn) btn.disabled = false; return; }
       history.pushState(null, "", "?seed=" + seed);
       glide(function () { start(seed, null, null, true); });
     }, function () { if (btn) btn.disabled = false; });
-  }
-
-  var opener = null, openerSel = "", bodyOverflow = "";
-  function openPro() {
-    if (!proDlg || proDlg.open) return;
-    opener = document.activeElement;
-    openerSel = opener && opener.hasAttribute && opener.hasAttribute("data-practice") ? "[data-practice]" : "[data-pro-open]";
-    store = load();
-    syncPlan();
-    bodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    if (proDlg.showModal) proDlg.showModal(); else proDlg.setAttribute("open", "");
-  }
-  function syncPlan() {
-    Array.prototype.forEach.call(proDlg.querySelectorAll('input[name="plan"]'), function (r) { r.checked = (r.value === "pro") === store.pro; });
-    Array.prototype.forEach.call(proDlg.querySelectorAll("[data-for]"), function (row) { row.classList.toggle("is-on", (row.dataset.for === "pro") === store.pro); });
-  }
-  if (proDlg) {
-    proDlg.addEventListener("change", function (e) {
-      if (e.target.name !== "plan") return;
-      var on = e.target.value === "pro";
-      var redraw = function () { syncPlan(); refreshPractice(); };
-      mutate(function (s) { s.pro = on; }).then(redraw, redraw);
-    });
-    proDlg.addEventListener("click", function (e) { if (e.target === proDlg) proDlg.close(); });
-    // Done, the close button and Escape all land here. Switching plans re-renders the practice tile,
-    // so focus goes back to the same control in the new tile when the one that opened this is gone.
-    proDlg.addEventListener("close", function () {
-      document.body.style.overflow = bodyOverflow;
-      var back = opener && opener.isConnected && opener !== document.body ? opener : stage.querySelector(openerSel) || stage.querySelector("[data-pro-open]");
-      opener = null;
-      if (back && back.focus) back.focus({ preventScroll: true });
-    });
   }
 
   /* ---- other tabs, and the calendar ---- */
   window.addEventListener("storage", function (e) {
     if (e.key !== KEY && e.key !== null) return;
     store = D.parseStore(NM.get("local", KEY));
-    if (proDlg && proDlg.open) syncPlan();
     if (!run || !run.ready) return;
     var rec = own(store.runs, run.seed);
     // another tab started this seed on other spots: its run is the real one, unless this tab is mid-answer
@@ -1116,7 +1054,6 @@
         else renderPips();
       }
     }
-    refreshPractice();
     showStreak();
   });
   function wake() {
@@ -1125,8 +1062,7 @@
     shownDay = d;
     store = load();
     // yesterday's Daily, untouched: today's replaces it. Anything under way stays on screen.
-    if (expired()) { rollover(); return; }
-    refreshPractice();
+    if (expired()) rollover();
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) wake(); });
   window.addEventListener("focus", wake);
@@ -1290,7 +1226,7 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || (proDlg && proDlg.open)) return;
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target, tag = t && t.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
     var dig = /^Digit([1-8])$/.exec(e.code || "");

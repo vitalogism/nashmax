@@ -7,13 +7,24 @@
 (function () {
   var s = location.pathname.split("/").filter(Boolean), gh = /\.github\.io$/.test(location.hostname);
   window.NM_ROOT = "/" + (gh && s.length ? s[0] + "/" : "");
-  if (location.protocol !== "file:") document.write('<base href="' + location.origin + window.NM_ROOT + '">');
+  // a game recap's clean address on a host without rewrites (GitHub Pages): /channel/<login>[/games/<id>]
+  var c = (gh ? s.slice(1) : s), q;
+  if (c[0] === "channel" && /^[A-Za-z0-9_]{3,25}$/.test(c[1] || "") && (c.length === 2 || (c.length === 4 && c[2] === "games" && /^[A-Za-z0-9_.:-]{1,120}$/.test(c[3])))) {
+    q = new URLSearchParams(location.search);
+    q.set("c", c[1].toLowerCase());
+    if (c[3]) q.set("g", c[3]);
+    window.NM_SCRIPTS = function () {};
+    location.replace(window.NM_ROOT + "tutor/?" + q.toString());
+    return;
+  }
+  // assets are written from the root, not linked, so the preload scanner never fetches them against a deep path
+  var r = location.protocol !== "file:" ? location.origin + window.NM_ROOT : "";
+  document.write((r ? '<base href="' + r + '">' : "") + '<link rel="icon" type="image/svg+xml" href="' + r + 'favicon.svg"><link rel="stylesheet" href="' + r + 'assets/site.css">');
+  window.NM_SCRIPTS = function (list) { list.forEach(function (f) { document.write('<script src="' + r + "assets/" + f + '"><\/script>'); }); };
 })();
 </script>
 <title>Not found · NashMax</title>
 <meta name="theme-color" content="#140c2e">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/site.css">
 <style>
   .lost { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; display: grid; align-content: center;
     background: linear-gradient(#2b1c66, #1a1042 52%, #120a2c); }
@@ -35,10 +46,9 @@
     <a class="home" href="./">Back to NashMax<svg class="ico" aria-hidden="true"><use href="assets/brand/sprite.svg#i-arrow"/></svg></a>
   </div>
 </main>
-<script src="assets/sample.js"></script>
-<script src="assets/dune.js"></script>
+<script>NM_SCRIPTS(["sample.js", "dune.js"]);</script>
 <script>
-  Dune.field(document.querySelector("[data-dunes]"), { preset: "arcade", horizon: 0.6, bottom: 1.1, ridges: 56, step: 3, amp: 0.14,
+  if (window.Dune) Dune.field(document.querySelector("[data-dunes]"), { preset: "arcade", horizon: 0.6, bottom: 1.1, ridges: 56, step: 3, amp: 0.14,
     lift: 0.3, speed: 0.36, swell: 0.14, dot: 1.05, grain: 0.4, probs: NM_SAMPLE[0].probs }, 30);
 </script>
 </body>

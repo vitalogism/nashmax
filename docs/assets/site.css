@@ -244,6 +244,10 @@ input { caret-color: var(--ember); }
 .foot__links a:last-child { margin-right: -.11em; }
 .foot__links a:hover { color: var(--ink); }
 .foot__legal { margin-top: 28px; max-width: 86ch; font-size: 12.5px; line-height: 1.6; color: #9d92d4; }
+/* the legal links under the notice, in the footer's label voice */
+.foot__fine { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 20px; font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.foot__fine a { padding-block: 6px; color: var(--ink-2); transition: color .2s; }
+.foot__fine a:hover, .foot__fine a[aria-current="page"] { color: var(--ink); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 880px) {

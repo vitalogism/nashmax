@@ -98,13 +98,6 @@
 .panel__foot .is-src::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--yellow); vertical-align: 0; }
 .panel__foot .is-model::before { background: var(--ember); box-shadow: 0 0 8px var(--ember); }
 
-/* augment glyph: a dotted hex in the tier's colour with the augment's initials */
-.ag { display: block; color: var(--t-silver); flex: none; overflow: visible; }
-.ag--2 { color: var(--t-gold); } .ag--3 { color: var(--t-prism); }
-.ag .ag__edge { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0 4.6; }
-.ag .ag__core { fill: currentColor; opacity: .16; }
-.ag text { fill: currentColor; font: 700 12.5px var(--mono); letter-spacing: .02em; }
-
 /* ---------- choices ---------- */
 .choices { display: grid; gap: 10px; }
 .ch { position: relative; display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: auto 0fr; align-items: center; column-gap: 14px;
@@ -125,7 +118,6 @@
 
 .ch__key { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font: 600 12px var(--mono); color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--hair-2); }
 .ch__ico { position: relative; display: grid; place-items: center; width: 46px; height: 46px; }
-.ch__ico .ag { width: 42px; height: 46px; }
 .ch__ico .g { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--cyan); background: var(--screen); box-shadow: inset 0 0 0 1px var(--hair); }
 .ch__ico .g svg { width: 26px; height: 26px; }
 .ch__ico .it { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 2px var(--shell-2); }
@@ -248,34 +240,11 @@
 .end__wide { color: var(--ink-3); font-size: 13.5px; }
 .end__ready .ico { width: 18px; height: 18px; }
 
-/* the practice tile and the pro preview */
+/* the practice tile: free and unlimited */
 .practice { width: min(100%, 760px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 24px; text-align: left; margin-top: 8px; }
 .practice__t { font-weight: 650; font-size: 19px; }
 .practice__d { margin-top: 4px; color: var(--ink-2); font-size: 15px; }
 .practice__go { display: grid; justify-items: end; gap: 6px; }
-.practice__mode { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding-top: 14px; border-top: 1px solid var(--hair); }
-.practice__mode .lbl b { color: var(--ink); font-weight: 600; }
-
-.pro { width: min(100% - 32px, 460px); margin: auto; padding: 0; border: 0; border-radius: var(--r-tile); background: var(--shell-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair-2), 0 40px 90px rgb(0 0 0 / .65); }
-.pro::backdrop { background: rgb(10 5 26 / .7); }
-.pro[open] { animation: rise .35s var(--ease); }
-.pro__in { position: relative; display: grid; gap: 20px; padding: 28px; }
-.pro__x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--shell-3); }
-.pro__t { margin: 0; font-size: clamp(30px, 6vw, 40px); line-height: .96; padding-right: 40px; }
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0; border: 0; border-radius: var(--r-pill); background: var(--screen); box-shadow: inset 0 0 0 1px var(--hair); }
-.seg label { position: relative; }
-.seg input { position: absolute; opacity: 0; inset: 0; }
-.seg span { display: grid; place-items: center; height: 44px; padding-left: .1em; border-radius: var(--r-pill); font: 550 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: var(--ink-2); cursor: pointer; transition: background-color .25s var(--ease), color .2s, box-shadow .25s; }
-.seg input:checked + span { background: var(--ink); color: var(--black); }
-.seg input[value="pro"]:checked + span { background: var(--yellow); color: #2a1b00; box-shadow: 0 0 22px rgb(255 210 63 / .45); }
-.seg input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 2px; }
-.pro__list { display: grid; gap: 10px; margin: 0; }
-.pro__list > div { padding: 14px 16px; border-radius: 16px; background: var(--shell); box-shadow: inset 0 0 0 1px var(--hair); transition: box-shadow .25s var(--ease), opacity .25s; opacity: .62; }
-.pro__list > div.is-on { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
-.pro__list > div[data-for="pro"].is-on { box-shadow: inset 0 0 0 1.5px var(--yellow); }
-.pro__list dt { font-weight: 650; }
-.pro__list dd { margin: 3px 0 0; color: var(--ink-2); font-size: 14.5px; }
-.pro__done { justify-self: start; }
 
 /* ---------- the game screen (tft-stitch.css draws the HUD) ---------- */
 .panel.tftp { padding: 0; background: none; box-shadow: none; border-radius: 0; }
