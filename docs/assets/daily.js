@@ -618,10 +618,10 @@
         var scale = Math.max.apply(null, evShow.probs.concat(refProbs).concat([1]));
         var cols = "";
         for (var k = 0; k < 8; k++) {
-          var lit = evShow.probs[k] > 0 ? Math.max(1, Math.round(evShow.probs[k] / scale * 10)) : 0;
+          var lit = evShow.probs[k] > 0 ? Math.max(1, Math.round(evShow.probs[k] / scale * 6)) : 0;
           var dots = "";
-          for (var r = 0; r < 10; r++) dots += '<i style="--r:' + r + '"' + (9 - r < lit ? ' class="on"' : "") + "></i>";
-          var tickH = evBefore && evAfter && refProbs[k] > 0 ? Math.max(1, Math.round(refProbs[k] / scale * 10)) : 0;
+          for (var r = 0; r < 6; r++) dots += '<i style="--r:' + r + '"' + (5 - r < lit ? ' class="on"' : "") + "></i>";
+          var tickH = evBefore && evAfter && refProbs[k] > 0 ? Math.max(1, Math.round(refProbs[k] / scale * 6)) : 0;
           cols += '<div class="dcol" style="--c:' + k + '"><span class="dcol__dots">' + dots +
             '<b class="dcol__tick" style="--h:' + tickH + '"' + (tickH ? "" : " hidden") + '></b></span><span class="dcol__n">' + (k + 1) +
             '</span><span class="dcol__p">' + evShow.probs[k] + "%</span></div>";
@@ -662,8 +662,8 @@
         '<div class="rv__place" data-place="' + placeTone(p.placement) + '"><span class="lbl">Finished</span><b class="dotnum">' + esc(D.ordinal(p.placement)) + "</b></div>" +
       "</div>" +
       '<p class="rv__why"><span class="lbl">' + (matched ? "Matched " + esc(p.name) : esc(p.name) + "’s actual call") + "</span><span>" + esc(p.outcome) + "</span></p>" +
-      evalBlock +
-      '<div class="rv__act">' + acts + "</div>";
+      '<div class="rv__act">' + acts + "</div>" +
+      evalBlock;
     view.el.appendChild(panel);
     view.panel = panel;
     panel.querySelector("[data-next]").addEventListener("click", next);
