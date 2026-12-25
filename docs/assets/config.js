@@ -36,5 +36,5 @@ window.NASHMAX_CONFIG = {
   botLogin: "nashmaxbot",
   displayHost: "nashmax.com",
   modelGames: "",
-  dailyUrl: "",
+  dailyUrl: "https://feed.nashmax.com/api/daily/{date}.json",
 };
