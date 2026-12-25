@@ -116,7 +116,7 @@
 .crew__obs-frame { flex: 1; border-radius: 18px; display: grid; place-items: center; padding: 18px; min-height: 280px;
   background: #1d1446 repeating-conic-gradient(#261b58 0 25%, #1b1240 0 50%) 0 0 / 22px 22px; }
 .crew__obs-frame .nmo { width: min(100%, 300px); }
-.crew__cmds { grid-column: 10 / 13; grid-row: 1; }
+.crew__cmds { grid-column: 6 / 13; grid-row: 1; }
 .cmds { display: grid; gap: 14px; margin-top: 18px; }
 .cmds dt { font: 600 15px var(--mono); }
 .cmds dd { margin: 2px 0 0; font-size: 14px; color: var(--paper-ink-2); }

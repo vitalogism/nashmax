@@ -45,7 +45,8 @@
     err.hidden = !raw || !!ch;
     var c = ch || "yourchannel";
     $("[data-mod-cmd]").textContent = "/mod " + (CFG.botLogin || "nashmaxbot");
-    $("[data-obs-url]").textContent = NM.ROOT + "overlay/?c=" + c;
+    var obsUrlEl = $("[data-obs-url]");
+    if (obsUrlEl) obsUrlEl.textContent = NM.ROOT + "overlay/?c=" + c;
     var join = $("[data-join]"), u = auth ? auth.user() : null;
     join.hidden = !(CFG.apiBase && u && ch);
     $("[data-join-ch]").textContent = "#" + c;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){var s=location.pathname.split("/").filter(Boolean),gh=/\.github\.io$/.test(location.hostname);window.NM_ROOT="/"+(gh&&s.length?s[0]+"/":"");})();</script>
 <title>Twitch · NashMax</title>
-<meta name="description" content="Add the NashMax chat bot and overlay to your Twitch channel.">
+<meta name="description" content="Add the NashMax chat bot to your Twitch channel.">
 <meta name="theme-color" content="#140c2e">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -89,28 +89,19 @@
       <li class="step">
         <span class="step__n">4</span>
         <div class="step__body">
-          <h2 class="step__t">Add the overlay to OBS</h2>
-          <div class="code">
-            <code id="obs-url" data-obs-url>https://nashmax.com/overlay/?c=yourchannel</code>
-            <button type="button" class="copy" data-copy="obs-url"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-copy"/></svg><span data-copy-label>Copy</span></button>
-          </div>
-          <p class="lbl step__meta">Browser source · 240 × 280 · narrower hides detail · uncheck “Shutdown source when not visible”</p>
-        </div>
-      </li>
-
-      <li class="step">
-        <span class="step__n">5</span>
-        <div class="step__body">
           <h2 class="step__t">Ask chat</h2>
-          <div class="code"><code>!avp</code></div>
+          <div class="code"><code>!avp · !augments · !encounter</code></div>
         </div>
       </li>
     </ol>
 
     <aside class="setup__side" aria-label="Preview">
       <div class="tile tile--s preview">
-        <div class="preview__frame"><div data-preview-nmo></div></div>
         <ol class="chatlog__lines preview__chat">
+          <li><b class="c1">viewer</b> !encounter</li>
+          <li class="is-bot"><b>NashMax</b> Encounter: Scuttle Puddle — Crabs drop bonus loot.</li>
+          <li><b class="c1">viewer</b> !augments</li>
+          <li class="is-bot"><b>NashMax</b> [3-2] Augments: Portable Forge | Advanced Loan+</li>
           <li><b class="c1">viewer</b> !avp</li>
           <li class="is-bot"><b>NashMax</b> [4-2] AVP: 3.40 | Top 4: 70% | 1st: 22%</li>
         </ol>
@@ -141,7 +132,6 @@
 <script src="../assets/config.js"></script>
 <script src="../assets/site.js"></script>
 <script src="../assets/sample.js"></script>
-<script src="../assets/overlay.js"></script>
 <script src="../assets/streamers.js"></script>
 </body>
 </html>
