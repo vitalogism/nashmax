@@ -11,7 +11,7 @@
   })();
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
   // Top-level paths that are pages, never Twitch channel names.
-  var RESERVED = ["account", "twitch", "spot-check", "daily", "streamers", "solvers", "overlay", "assets", "explorations", "index", "404",
+  var RESERVED = ["account", "twitch", "spot-check", "proguess", "daily", "streamers", "solvers", "overlay", "assets", "explorations", "index", "404",
     "tutor", "channel", "terms", "privacy"];
 
   function store(kind) {
@@ -150,7 +150,26 @@
     });
     renderAuth();
     wireCopy();
+    wirePromoVideos();
     loadAccount();
+  }
+
+  function wirePromoVideos() {
+    document.querySelectorAll("[data-promo-vid]").forEach(function (box) {
+      var v = box.querySelector("video"), btn = box.querySelector("[data-promo-play]");
+      if (!v || !btn) return;
+      v.controls = false;
+      var showOverlay = function () { box.classList.remove("is-playing"); v.controls = false; };
+      var hideOverlay = function () { box.classList.add("is-playing"); v.controls = true; };
+      btn.addEventListener("click", function () {
+        hideOverlay();
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { if (v.paused) showOverlay(); });
+      });
+      v.addEventListener("play", hideOverlay);
+      v.addEventListener("pause", function () { if (v.currentTime === 0 || v.ended) showOverlay(); });
+      v.addEventListener("ended", showOverlay);
+    });
   }
 
   /* ---- the account control: assets/auth.js mounts Sign in / the signed-in avatar into the header's

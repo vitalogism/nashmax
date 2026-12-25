@@ -21,7 +21,7 @@
   <div class="wrap top__bar">
     <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="../assets/brand/sprite.svg#wordmark"/></svg></a>
     <nav class="nav" aria-label="Main">
-      <a href="../spot-check/">Spot Check</a>
+      <a href="../spot-check/">ProGuess</a>
       <a href="../tutor/">Tutor</a>
       <a href="../solvers/">Solvers</a>
       <a href="../twitch/" aria-current="page">Twitch</a>
@@ -31,7 +31,7 @@
       <summary aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="../assets/brand/sprite.svg#i-menu"/></svg></summary>
       <div class="menu__sheet">
         <a href="../">Home</a>
-        <a href="../spot-check/">Spot Check</a>
+        <a href="../spot-check/">ProGuess</a>
         <a href="../tutor/">Tutor</a>
         <a href="../solvers/">Solvers</a>
         <a href="../twitch/" aria-current="page">Twitch</a>
@@ -97,14 +97,16 @@
 
     <aside class="setup__side" aria-label="Preview">
       <div class="tile tile--s preview">
-        <ol class="chatlog__lines preview__chat">
-          <li><b class="c1">viewer</b> !encounter</li>
-          <li class="is-bot"><b>NashMax</b> Encounter: Scuttle Puddle — Crabs drop bonus loot.</li>
-          <li><b class="c1">viewer</b> !augments</li>
-          <li class="is-bot"><b>NashMax</b> [3-2] Augments: Portable Forge | Advanced Loan+</li>
-          <li><b class="c1">viewer</b> !avp</li>
-          <li class="is-bot"><b>NashMax</b> [4-2] AVP: 3.40 | Top 4: 70% | 1st: 22%</li>
-        </ol>
+        <div class="promo-vid" data-promo-vid>
+          <video controls playsinline preload="metadata" poster="../assets/twitch-promo-poster.jpg" aria-label="NashMax Twitch chat bot demo showing !encounter, !augments, and !avp in a live TFT game">
+            <source src="../assets/twitch-promo.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="promo-vid__play" data-promo-play aria-label="Play NashMax Twitch bot demo with sound">
+            <span class="promo-vid__ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="promo-vid__pill">Watch 34s demo</span>
+          </button>
+        </div>
+        <p class="lbl preview__cap">Real game · Real bot reads · 0:34</p>
       </div>
       <dl class="tile tile--c cmdlist">
         <div><dt>!avp · !spot · !nash</dt><dd>Odds for the board on screen</dd><dd class="lbl">Everyone</dd></div>
@@ -122,7 +124,7 @@
     <div class="foot__row">
       <a class="logo" href="../" aria-label="NashMax home"><svg viewBox="0 0 410 70" aria-hidden="true"><use href="../assets/brand/sprite.svg#wordmark"/></svg></a>
       <span>© 2026 NashMax</span>
-      <nav class="foot__links" aria-label="Footer"><a href="../spot-check/">Spot Check</a><a href="../tutor/">Tutor</a><a href="../solvers/">Solvers</a><a href="../twitch/">Twitch</a></nav>
+      <nav class="foot__links" aria-label="Footer"><a href="../spot-check/">ProGuess</a><a href="../tutor/">Tutor</a><a href="../solvers/">Solvers</a><a href="../twitch/">Twitch</a></nav>
     </div>
     <p class="foot__legal">NashMax was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project. NashMax isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, Teamfight Tactics and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Twitch is a trademark of Twitch Interactive, Inc. During a game NashMax shows placement odds only, never what to play.</p>
     <nav class="foot__fine" aria-label="Legal"><a href="../terms/">Terms of Service</a><a href="../privacy/">Privacy Policy</a></nav>
